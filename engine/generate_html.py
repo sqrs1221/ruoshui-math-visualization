@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "engine" / "html_assets"
 OUT = ROOT / "html"
 # 站内链接版本号:每次发布修复时递增,绕过浏览器对旧页面的缓存
-VERSION = "20261221d"
+VERSION = "20261221e"
 VQ = f"?v={VERSION}"
 sys.path.insert(0, str(ASSETS))
 from episodes_data import EP  # noqa: E402
@@ -84,6 +84,7 @@ def episode_page(row, css, engine_js, scenes_js):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{row['id']} {esc(row['title'])} · 数学视觉奇观</title>
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <meta name="description" content="{esc(row['hook'])}">
@@ -95,7 +96,7 @@ def episode_page(row, css, engine_js, scenes_js):
 <body>
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">三千弱水杂谈 · 数学视觉奇观</span>
+    <span class="brand"><img src="../logo.svg" alt="" width="28" height="28" style="border-radius:7px;vertical-align:-8px;margin-right:9px">三千弱水杂谈 · 数学视觉奇观</span>
     <nav><a href="index.html{VQ}">百集总览</a>
     <a href="https://github.com/sqrs1221/ruoshui-math-visualization">GitHub 仓库</a></nav>
   </div>
@@ -174,6 +175,7 @@ def index_page(rows, css):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数学视觉奇观 · 百集交互 HTML 总览</title>
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
 <meta name="description" content="100 集数学主题交互可视化:高维空间、分形、混沌、拓扑、复变、微积分、曲面、几何、数学物理与无限。">
 <style>
 {css}
@@ -182,7 +184,7 @@ def index_page(rows, css):
 <body>
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">三千弱水杂谈 · 数学视觉奇观</span>
+    <span class="brand"><img src="../logo.svg" alt="" width="28" height="28" style="border-radius:7px;vertical-align:-8px;margin-right:9px">三千弱水杂谈 · 数学视觉奇观</span>
     <nav><a href="https://github.com/sqrs1221/ruoshui-math-visualization">GitHub 仓库</a></nav>
   </div>
   <header class="hero">
