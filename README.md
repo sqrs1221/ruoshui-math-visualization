@@ -4,6 +4,7 @@
 
 ## 项目入口
 
+- [百集交互 HTML（EP001–EP100 单文件可交互可视化，总览入口）](html/index.html)
 - [百集详细总纲（100期选题、核心公式、分镜及数学专项质检）](docs/master-plan.md)
 - [制作与验收标准（LaTeX、3D、音视频、质量门）](docs/production-standard.md)
 - [单集执行模板](docs/episode-template.md)
@@ -30,6 +31,7 @@
 
 | 目录 | 职责 |
 |---|---|
+| [html/](html/) | 百集交互 HTML：`index.html` 总览 + `EP001.html`—`EP100.html` 单文件零依赖可视化，由 `engine/generate_html.py` 从总纲与场景源码生成；交互页不代表对应短片已完成 |
 | [episodes/](episodes/) | 固定 `EP001`—`EP100` 编号；每集按单集模板维护策划、公式、分镜、清单与质检，只按实际制作建立目录 |
 | [engine/](engine/) | 唯一公共生产引擎；Python 模块使用 `snake_case`，单集复用公共计算、渲染、合成和质检代码，不复制引擎 |
 | [episodes/EP001/vertex.sculta](episodes/EP001/vertex.sculta) | EP001 专用原始几何；单集资产随集维护，共享资产有实际需求时再建根 `assets/` |
