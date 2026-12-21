@@ -1705,7 +1705,10 @@ function frame(now) {
   const scene = SCENES[CFG.scene];
   if (scene) {
     try { scene(S, H, CFG.opts || {}); }
-    catch (err) { H.label("场景计算出错:" + err.message, 24, 40, "#fca5a5", 16); }
+    catch (err) {
+      if (window.console && console.error) console.error("[scene]", err);
+      H.label("场景计算出错:" + err.message, 24, 40, "#fca5a5", 16);
+    }
   } else H.label("场景未注册:" + CFG.scene, 24, 40, "#fca5a5", 16);
 }
 resize();
