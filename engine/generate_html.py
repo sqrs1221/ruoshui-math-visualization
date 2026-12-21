@@ -67,6 +67,7 @@ def episode_page(row, css, engine_js, scenes_js):
         "id": row["id"], "title": row["title"], "scene": scene, "opts": opts,
         "seed": 1000 + num * 37,
         "param": {"label": label, "min": pmin, "max": pmax, "def": pdef, "step": pstep},
+        "colors": {"c1": decade[2], "c2": decade[3], "c3": decade[4]},
     }
     prev_link = (f'<a href="EP{num-1:03d}.html">← EP{num-1:03d}</a>' if num > 1
                  else '<a href="index.html">← 百集总览</a>')
@@ -93,6 +94,7 @@ def episode_page(row, css, engine_js, scenes_js):
     <a href="https://github.com/sqrs1221/ruoshui-math-visualization">GitHub 仓库</a></nav>
   </div>
   <header class="hero">
+    <div class="bignum">{num:03d}</div>
     <div class="kicker">{row['id']} · {decade[0]}</div>
     <h1>{esc(row['title'])}</h1>
     <div class="hook">{esc(row['hook'])}</div>
@@ -100,6 +102,7 @@ def episode_page(row, css, engine_js, scenes_js):
   </header>
   <div class="stagebox">
     <canvas id="stage"></canvas>
+    <div class="stagetitle">{row['id']} · {decade[0]}</div>
     <div class="stagehint">拖动旋转 · 空格暂停</div>
   </div>
   <div class="controls">
@@ -110,6 +113,7 @@ def episode_page(row, css, engine_js, scenes_js):
       <input id="param" type="range" min="{pmin}" max="{pmax}" step="{pstep}" value="{pdef}">
       <output id="paramVal"></output>
     </div>
+    <button id="btnSpin">⟳ 自动旋转</button>
     <button id="btnFull">⛶ 全屏</button>
   </div>
   <div class="cards">
@@ -139,6 +143,8 @@ window.EP_CONFIG = {json.dumps(config, ensure_ascii=False)};
 
 def index_page(rows, css):
     esc = html.escape
+    decade_nav = "".join(
+        f'<a href="#decade{d+1}">{DECADES[d][0]}</a>' for d in range(10))
     sections = []
     for d in range(10):
         name, sub, c1, c2, c3 = DECADES[d]
@@ -176,6 +182,13 @@ def index_page(rows, css):
     <div class="kicker">MATHEMATICAL WONDERS · 100 EPISODES</div>
     <h1>数学视觉奇观</h1>
     <div class="hook">一百集、一百种数学之美——每一集都是可交互的真实数学计算,拖动旋转、拨动参数,亲手探索。</div>
+    <div class="stats">
+      <div class="stat"><b>100</b><span>集交互可视化</span></div>
+      <div class="stat"><b>10</b><span>大主题</span></div>
+      <div class="stat"><b>0</b><span>外部依赖</span></div>
+      <div class="stat"><b>∞</b><span>可探索的数学</span></div>
+    </div>
+    <nav class="decade-nav">{decade_nav}</nav>
   </header>
   <div class="search">
     <input id="q" type="search" placeholder="搜索集号、标题或钩子,如 EP021 / 洛伦兹 / 黑洞">

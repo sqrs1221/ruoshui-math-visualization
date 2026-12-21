@@ -41,10 +41,17 @@ const ctx = canvas.getContext("2d");
 const S = {
   t: 0, playing: true, speed: 1, p: CFG.param.def,
   rotX: -0.48, rotY: 0.62, state: {}, w: 960, h: 600, dpr: 1, frame: 0,
+  autoRot: true, lastDrag: -1e9,
 };
+const hexRgb = hx => { const n = parseInt((hx || "#7dd3fc").slice(1), 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const COL = { c1: hexRgb(CFG.colors && CFG.colors.c1),
+              c2: hexRgb(CFG.colors && CFG.colors.c2),
+              c3: hexRgb(CFG.colors && CFG.colors.c3) };
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 function resize() {
   const r = canvas.getBoundingClientRect();
-  S.dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
   S.w = Math.max(320, r.width); S.h = Math.max(300, r.height);
   canvas.width = Math.round(S.w * S.dpr); canvas.height = Math.round(S.h * S.dpr);
 }
@@ -54,6 +61,7 @@ let dragging = false, lastX = 0, lastY = 0;
 canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener("pointermove", e => {
   if (!dragging) return;
+  S.lastDrag = performance.now();
   S.rotY += (e.clientX - lastX) * 0.008;
   S.rotX = clamp(S.rotX + (e.clientY - lastY) * 0.008, -1.45, 1.45);
   lastX = e.clientX; lastY = e.clientY;
@@ -63,18 +71,37 @@ canvas.addEventListener("pointerup", () => dragging = false);
 /* ---------- 绘图助手 ---------- */
 const H = {
   clear() {
-    const g = ctx.createRadialGradient(S.w * .5, S.h * .46, 60, S.w * .5, S.h * .5, Math.max(S.w, S.h) * .78);
-    g.addColorStop(0, "#0b1026"); g.addColorStop(.55, "#060a1a"); g.addColorStop(1, "#03040a");
+    const g = ctx.createRadialGradient(S.w * .5, S.h * .44, 60, S.w * .5, S.h * .5, Math.max(S.w, S.h) * .8);
+    g.addColorStop(0, "#0c1230"); g.addColorStop(.55, "#060a1c"); g.addColorStop(1, "#02030a");
     ctx.fillStyle = g; ctx.fillRect(0, 0, S.w, S.h);
+    /* 缓慢漂移的主题色星云 */
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    const blobs = [[.22, .3, .52, COL.c2, .16, .05], [.8, .22, .46, COL.c1, .14, -.04],
+                   [.62, .88, .55, COL.c3, .07, .03], [.12, .85, .4, COL.c1, .09, -.06]];
+    for (const [fx, fy, fr, col, al, sp] of blobs) {
+      const bx = (fx + .05 * Math.sin(S.t * sp * 6.28 + fx * 9)) * S.w;
+      const by = (fy + .04 * Math.cos(S.t * sp * 6.28 + fy * 7)) * S.h;
+      const br = fr * Math.max(S.w, S.h);
+      const bg = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+      bg.addColorStop(0, rgba(col, al)); bg.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, S.w, S.h);
+    }
+    ctx.restore();
+    /* 星空(闪烁) */
     const rnd = mulberry(CFG.seed);
     ctx.save();
-    for (let i = 0; i < 130; i++) {
-      const x = rnd() * S.w, y = rnd() * S.h, r = rnd() * 1.3 + .3;
-      ctx.globalAlpha = .18 + rnd() * .5;
+    for (let i = 0; i < 170; i++) {
+      const x = rnd() * S.w, y = rnd() * S.h, r = rnd() * 1.35 + .3, ph = rnd() * TAU;
+      ctx.globalAlpha = .16 + rnd() * .5 * (0.72 + 0.28 * Math.sin(S.t * 1.7 + ph));
       ctx.fillStyle = rnd() < .25 ? "#ffe9bd" : "#cfe4ff";
       ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
     }
     ctx.restore();
+    /* 暗角 */
+    const vg = ctx.createRadialGradient(S.w / 2, S.h / 2, Math.min(S.w, S.h) * .42,
+                                        S.w / 2, S.h / 2, Math.max(S.w, S.h) * .78);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.5)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, S.w, S.h);
   },
   /* 3D 投影:先绕 Y 再绕 X,透视除法。scale 为世界单位→像素 */
   proj(pt, scale, cx = S.w / 2, cy = S.h / 2) {
@@ -138,8 +165,9 @@ const H = {
       let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
       const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
       const diff = Math.abs(nx * light[0] + ny * light[1] + nz * light[2]);
+      const spec = Math.pow(diff, 6);
       const depth = (H.proj(a, scale)[2] + H.proj(c, scale)[2]) / 2;
-      quads.push({ pts: [a, b, c, d], depth, diff, h: a[3] !== undefined ? a[3] : hue + (opts.hueSpan || 0) * (i / nu) });
+      quads.push({ pts: [a, b, c, d], depth, diff, spec, h: a[3] !== undefined ? a[3] : hue + (opts.hueSpan || 0) * (i / nu) });
     }
     quads.sort((p, q) => p.depth - q.depth);
     ctx.save(); ctx.globalAlpha = alpha;
@@ -147,9 +175,9 @@ const H = {
       ctx.beginPath();
       q.pts.forEach((p, i) => { const s = H.proj(p, scale); i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); });
       ctx.closePath();
-      ctx.fillStyle = hsl(q.h, sat, 16 + q.diff * 46);
+      ctx.fillStyle = hsl(q.h, Math.max(30, sat - q.spec * 34), 13 + q.diff * 44 + q.spec * 30);
       ctx.fill();
-      if (opts.wire) { ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = .6; ctx.stroke(); }
+      if (opts.wire) { ctx.strokeStyle = "rgba(255,255,255,.13)"; ctx.lineWidth = .6; ctx.stroke(); }
     }
     ctx.restore();
   },
@@ -194,7 +222,11 @@ const H = {
     return map;
   },
   plot(map, fn, xmin, xmax, color, width = 2.6, n = 420) {
-    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round";
+    H.plotRaw(map, fn, xmin, xmax, color, width * 3.4, n, .16);
+    H.plotRaw(map, fn, xmin, xmax, color, width, n, 1);
+  },
+  plotRaw(map, fn, xmin, xmax, color, width, n, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round";
     ctx.beginPath(); let pen = false;
     for (let i = 0; i <= n; i++) {
       const x = lerp(xmin, xmax, i / n), y = fn(x);
@@ -251,6 +283,67 @@ const H = {
     return [[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i % 6]
       .map(x => Math.round(clamp(x, 0, 1) * 255));
   },
+  /* 左下角读数面板:主读数 + 可选副行 */
+  caption(text, sub) {
+    ctx.save();
+    ctx.font = '600 17px Georgia,"Times New Roman",serif';
+    const w1 = ctx.measureText(text).width;
+    ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
+    const w2 = sub ? ctx.measureText(sub).width : 0;
+    const bw = Math.max(w1, w2) + 34, bh = sub ? 62 : 42;
+    const x = 18, y = S.h - bh - 18;
+    ctx.fillStyle = "rgba(6,9,22,.68)";
+    ctx.strokeStyle = rgba(COL.c3, .4); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 13); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = rgba(COL.c3, .95); ctx.fillRect(x, y + 10, 3, bh - 20);
+    ctx.font = '600 17px Georgia,"Times New Roman",serif';
+    ctx.fillStyle = "#ffe9bd"; ctx.textAlign = "left";
+    ctx.fillText(text, x + 18, y + 28);
+    if (sub) {
+      ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillStyle = "rgba(219,226,255,.85)";
+      ctx.fillText(sub, x + 18, y + 50);
+    }
+    ctx.restore();
+  },
+  /* 右上角小图例:items = [[颜色,文字],...] */
+  legend(items) {
+    ctx.save();
+    ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
+    const bw = Math.max(...items.map(it => ctx.measureText(it[1]).width)) + 52;
+    const bh = items.length * 24 + 18, x = S.w - bw - 18, y = 52;
+    ctx.fillStyle = "rgba(6,9,22,.6)";
+    ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 12); ctx.fill(); ctx.stroke();
+    items.forEach((it, i) => {
+      ctx.fillStyle = it[0];
+      ctx.beginPath(); ctx.arc(x + 20, y + 22 + i * 24, 5, 0, TAU); ctx.fill();
+      ctx.fillStyle = "rgba(230,236,255,.92)";
+      ctx.fillText(it[1], x + 34, y + 27 + i * 24);
+    });
+    ctx.restore();
+  },
+  /* 2D 折线(像素坐标),可选辉光 */
+  polyline2(pts, color, width = 2.4, alpha = 1, glow = true) {
+    if (pts.length < 2) return;
+    const draw = (w, a) => {
+      ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = color;
+      ctx.lineWidth = w; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.beginPath();
+      pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.stroke(); ctx.restore();
+    };
+    if (glow) draw(width * 3.2, alpha * .18);
+    draw(width, alpha);
+  },
+  /* 呼吸光晕圆环 */
+  halo(x, y, r, color, alpha = .5) {
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    const g = ctx.createRadialGradient(x, y, r * .2, x, y, r);
+    g.addColorStop(0, color); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = alpha; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore();
+  },
   arrow2(x, y, dx, dy, color, width = 1.8) {
     const len = Math.hypot(dx, dy); if (len < 1e-6) return;
     const ux = dx / len, uy = dy / len;
@@ -278,6 +371,12 @@ $("btnPlay").addEventListener("click", () => {
   $("btnPlay").textContent = S.playing ? "⏸ 暂停" : "▶ 播放";
 });
 $("btnRestart").addEventListener("click", () => { S.t = 0; S.state = {}; });
+const btnSpin = $("btnSpin");
+if (btnSpin) btnSpin.addEventListener("click", () => {
+  S.autoRot = !S.autoRot;
+  btnSpin.classList.toggle("off", !S.autoRot);
+  btnSpin.textContent = S.autoRot ? "⟳ 自动旋转" : "⟳ 已静止";
+});
 $("btnFull").addEventListener("click", () => {
   const box = document.querySelector(".stagebox");
   if (document.fullscreenElement) document.exitFullscreen();
@@ -293,6 +392,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min((now - last) / 1000, .05); last = now;
   if (S.playing) S.t += dt * S.speed;
+  if (S.autoRot && !dragging && now - S.lastDrag > 3500) S.rotY += dt * 0.1;
   S.frame++;
   ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
   H.clear();
