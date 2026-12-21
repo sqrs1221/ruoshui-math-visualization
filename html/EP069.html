@@ -1478,6 +1478,20 @@ window.SCENES = window.SCENES || {};
 </script>
 <script>
 "use strict";
+/* 兼容旧浏览器:Canvas roundRect 垫片(缺失时所有带读数面板的场景都会报错) */
+if (typeof CanvasRenderingContext2D !== "undefined" &&
+    !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    r = Math.min(r || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + r, y);
+    this.arcTo(x + w, y, x + w, y + h, r);
+    this.arcTo(x + w, y + h, x, y + h, r);
+    this.arcTo(x, y + h, x, y, r);
+    this.arcTo(x, y, x + w, y, r);
+    this.closePath();
+    return this;
+  };
+}
 /* 数学视觉奇观 · 共享交互引擎
    每集 HTML = 本引擎 + 该集所在分区的场景代码 + 单集配置。
    全部为真实数学计算的 Canvas 实时渲染,无任何外部依赖。 */
@@ -1764,6 +1778,10 @@ const H = {
   },
   /* 左下角读数面板:主读数 + 可选副行 */
   caption(text, sub) {
+    try { H._caption(text, sub); }
+    catch (e) { H.label(text, 24, S.h - 24, "#ffe9bd", 16); }
+  },
+  _caption(text, sub) {
     ctx.save();
     ctx.font = '600 17px Georgia,"Times New Roman",serif';
     const w1 = ctx.measureText(text).width;
@@ -1787,6 +1805,9 @@ const H = {
   },
   /* 右上角小图例:items = [[颜色,文字],...] */
   legend(items) {
+    try { H._legend(items); } catch (e) { /* 图例失败不影响场景 */ }
+  },
+  _legend(items) {
     ctx.save();
     ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
     const bw = Math.max(...items.map(it => ctx.measureText(it[1]).width)) + 52;
