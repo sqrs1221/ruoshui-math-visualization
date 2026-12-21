@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "engine" / "html_assets"
 OUT = ROOT / "html"
 # 站内链接版本号:每次发布修复时递增,绕过浏览器对旧页面的缓存
-VERSION = "20261221e"
+VERSION = "20261221f"
 VQ = f"?v={VERSION}"
 sys.path.insert(0, str(ASSETS))
 from episodes_data import EP  # noqa: E402
