@@ -21,6 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "engine" / "html_assets"
 OUT = ROOT / "html"
+# 站内链接版本号:每次发布修复时递增,绕过浏览器对旧页面的缓存
+VERSION = "20261221d"
+VQ = f"?v={VERSION}"
 sys.path.insert(0, str(ASSETS))
 from episodes_data import EP  # noqa: E402
 
@@ -69,10 +72,10 @@ def episode_page(row, css, engine_js, scenes_js):
         "param": {"label": label, "min": pmin, "max": pmax, "def": pdef, "step": pstep},
         "colors": {"c1": decade[2], "c2": decade[3], "c3": decade[4]},
     }
-    prev_link = (f'<a href="EP{num-1:03d}.html">← EP{num-1:03d}</a>' if num > 1
-                 else '<a href="index.html">← 百集总览</a>')
-    next_link = (f'<a href="EP{num+1:03d}.html">EP{num+1:03d} →</a>' if num < 100
-                 else '<a href="index.html">百集总览 →</a>')
+    prev_link = (f'<a href="EP{num-1:03d}.html{VQ}">← EP{num-1:03d}</a>' if num > 1
+                 else f'<a href="index.html{VQ}">← 百集总览</a>')
+    next_link = (f'<a href="EP{num+1:03d}.html{VQ}">EP{num+1:03d} →</a>' if num < 100
+                 else f'<a href="index.html{VQ}">百集总览 →</a>')
     esc = html.escape
     tex = row['latex'].strip().strip('$').replace(r'\rm', r'\mathrm')
     return f"""<!DOCTYPE html>
@@ -93,7 +96,7 @@ def episode_page(row, css, engine_js, scenes_js):
 <div class="wrap">
   <div class="topbar">
     <span class="brand">三千弱水杂谈 · 数学视觉奇观</span>
-    <nav><a href="index.html">百集总览</a>
+    <nav><a href="index.html{VQ}">百集总览</a>
     <a href="https://github.com/sqrs1221/ruoshui-math-visualization">GitHub 仓库</a></nav>
   </div>
   <header class="hero">
@@ -126,10 +129,10 @@ def episode_page(row, css, engine_js, scenes_js):
       <div class="texrender tex" data-display="1" data-tex="{esc(tex, quote=True)}">{esc(formula)}</div>
       <p class="latex">LaTeX:{esc(row['latex'])}</p></div>
   </div>
-  <div class="pager">{prev_link}<a href="index.html">百集总览</a>{next_link}</div>
+  <div class="pager">{prev_link}<a href="index.html{VQ}">百集总览</a>{next_link}</div>
   <footer>本页为真实数学计算的交互可视化(单文件、零外部依赖),内容依据仓库
   docs/master-plan.md 的 {row['id']} 条目;它不代表该集 4K 短片已完成,
-  制作状态以仓库 README 为准。品牌:三千弱水杂谈 / MATHEMATICAL WONDERS</footer>
+  制作状态以仓库 README 为准。品牌:三千弱水杂谈 / MATHEMATICAL WONDERS · 页面版本 {VERSION}</footer>
 </div>
 <script>
 window.EP_CONFIG = {json.dumps(config, ensure_ascii=False)};
@@ -155,7 +158,7 @@ def index_page(rows, css):
         cards = []
         for row in rows[d * 10:(d + 1) * 10]:
             cards.append(
-                f'<a class="epcard" href="{row["id"]}.html" '
+                f'<a class="epcard" href="{row["id"]}.html{VQ}" '
                 f'data-search="{esc(row["id"] + " " + row["title"] + " " + row["hook"])}">'
                 f'<div class="no">{row["id"]}</div>'
                 f'<div class="ti">{esc(row["title"])}</div>'
