@@ -51,7 +51,7 @@ class HtmlPagesTests(unittest.TestCase):
             self.assertNotRegex(text, r'@import|url\(\s*https?:')
             # 唯一外链是页眉指向仓库本身的锚点,不是资源依赖
             for url in re.findall(r'href="(https?://[^"]+)"', text):
-                self.assertIn("github.com/jackxiang0329-source/"
+                self.assertIn("github.com/sqrs1221/"
                               "ruoshui-math-visualization", url, name)
 
     def test_index_links_every_episode(self):

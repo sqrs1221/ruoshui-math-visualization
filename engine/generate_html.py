@@ -90,7 +90,7 @@ def episode_page(row, css, engine_js, scenes_js):
   <div class="topbar">
     <span class="brand">三千弱水杂谈 · 数学视觉奇观</span>
     <nav><a href="index.html">百集总览</a>
-    <a href="https://github.com/jackxiang0329-source/ruoshui-math-visualization">GitHub 仓库</a></nav>
+    <a href="https://github.com/sqrs1221/ruoshui-math-visualization">GitHub 仓库</a></nav>
   </div>
   <header class="hero">
     <div class="kicker">{row['id']} · {decade[0]}</div>
@@ -170,7 +170,7 @@ def index_page(rows, css):
 <div class="wrap">
   <div class="topbar">
     <span class="brand">三千弱水杂谈 · 数学视觉奇观</span>
-    <nav><a href="https://github.com/jackxiang0329-source/ruoshui-math-visualization">GitHub 仓库</a></nav>
+    <nav><a href="https://github.com/sqrs1221/ruoshui-math-visualization">GitHub 仓库</a></nav>
   </div>
   <header class="hero">
     <div class="kicker">MATHEMATICAL WONDERS · 100 EPISODES</div>

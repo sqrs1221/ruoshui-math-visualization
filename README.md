@@ -4,7 +4,7 @@
 
 ## 项目入口
 
-- [百集交互 HTML 在线播放（GitHub Pages）](https://jackxiang0329-source.github.io/ruoshui-math-visualization/)
+- [百集交互 HTML 在线播放（GitHub Pages）](https://sqrs1221.github.io/ruoshui-math-visualization/)
 - [百集交互 HTML（EP001–EP100 单文件可交互可视化，总览入口）](html/index.html)
 - [百集详细总纲（100期选题、核心公式、分镜及数学专项质检）](docs/master-plan.md)
 - [制作与验收标准（LaTeX、3D、音视频、质量门）](docs/production-standard.md)
