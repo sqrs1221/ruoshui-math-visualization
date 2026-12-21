@@ -34,8 +34,10 @@ function runPage(file, paramOverride) {
   if (scripts.length !== 3) throw new Error('script count ' + scripts.length);
   const elements = {};
   let raf = null;
+  const sceneErrors = [];
   const sandbox = {
-    console, Math, JSON, performance: { now: () => 0 },
+    console: { ...console, error: (...a) => sceneErrors.push(a.map(String).join(' ')) },
+    Math, JSON, performance: { now: () => 0 },
     devicePixelRatio: 1,
     addEventListener() {},
     requestAnimationFrame: cb => { raf = cb; },
@@ -62,6 +64,7 @@ function runPage(file, paramOverride) {
     cb(i * 120);
     maxMs = Math.max(maxMs, Date.now() - t0);
   }
+  if (sceneErrors.length) throw new Error('scene error: ' + sceneErrors[0]);
   return maxMs;
 }
 let failures = 0;

@@ -33,7 +33,7 @@ window.SCENES = window.SCENES || {};
   }
   /* 深度排序的辉光棱:先宽而淡的辉光层,再亮芯;越靠前越亮 */
   function drawEdges(S, H, pts, edges, scale, hueFn, width, alpha = .92, step = 1) {
-    const P = []; for (let i = 0; i < pts.length; i += 2) P.push(H.proj(pts[i], scale));
+    const P = pts.map(p => H.proj(p, scale));
     const list = [];
     for (let e = 0; e < edges.length; e += step) list.push(edges[e]);
     list.sort((p, q) => (P[p[0]][2] + P[p[1]][2]) - (P[q[0]][2] + P[q[1]][2]));
@@ -55,7 +55,7 @@ window.SCENES = window.SCENES || {};
   }
   /* 半透明面填充(画家算法),给线框加上体积感 */
   function drawFaces(S, H, pts, faces, scale, hueFn, alpha = .13) {
-    const P = []; for (let i = 0; i < pts.length; i += 2) P.push(H.proj(pts[i], scale));
+    const P = pts.map(p => H.proj(p, scale));
     const list = faces.map(f => ({
       f, z: f.q.reduce((s, i) => s + P[i][2], 0) / f.q.length,
     })).sort((a, b) => a.z - b.z);
