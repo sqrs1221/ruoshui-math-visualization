@@ -7,7 +7,7 @@
   - engine/html_assets/{style.css,engine.js,scenes_*.js}  共享引擎与场景代码
 
 产物:html/index.html + html/EP001.html … html/EP100.html
-每集为单文件、零外部依赖,双击即可在浏览器打开;画面为真实数学计算的
+每集为单文件,公式由 KaTeX 在线渲染(离线时回退为文本公式),双击即可在浏览器打开;画面为真实数学计算的
 Canvas 实时渲染,不代表该集 4K 短片已完成(制作状态以 README 为准)。
 
 用法:python3 engine/generate_html.py
@@ -74,12 +74,15 @@ def episode_page(row, css, engine_js, scenes_js):
     next_link = (f'<a href="EP{num+1:03d}.html">EP{num+1:03d} →</a>' if num < 100
                  else '<a href="index.html">百集总览 →</a>')
     esc = html.escape
+    tex = row['latex'].strip().strip('$').replace(r'\rm', r'\mathrm')
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{row['id']} {esc(row['title'])} · 数学视觉奇观</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <meta name="description" content="{esc(row['hook'])}">
 <style>
 :root{{--c1:{decade[2]};--c2:{decade[3]};--c3:{decade[4]}}}
@@ -98,7 +101,7 @@ def episode_page(row, css, engine_js, scenes_js):
     <div class="kicker">{row['id']} · {decade[0]}</div>
     <h1>{esc(row['title'])}</h1>
     <div class="hook">{esc(row['hook'])}</div>
-    <div class="formula">{esc(formula)}</div>
+    <div class="formula tex" data-display="1" data-tex="{esc(tex, quote=True)}">{esc(formula)}</div>
   </header>
   <div class="stagebox">
     <canvas id="stage"></canvas>
@@ -120,7 +123,8 @@ def episode_page(row, css, engine_js, scenes_js):
     <div class="card"><h2>操作说明</h2><p>{esc(help_text)}</p></div>
     <div class="card"><h2>视觉设计</h2><p>{esc(row['visual'])}</p></div>
     <div class="card"><h2>数学质检</h2><p>{esc(row['qa'])}</p>
-      <p class="latex">总纲核心公式(LaTeX):{esc(row['latex'])}</p></div>
+      <div class="texrender tex" data-display="1" data-tex="{esc(tex, quote=True)}">{esc(formula)}</div>
+      <p class="latex">LaTeX:{esc(row['latex'])}</p></div>
   </div>
   <div class="pager">{prev_link}<a href="index.html">百集总览</a>{next_link}</div>
   <footer>本页为真实数学计算的交互可视化(单文件、零外部依赖),内容依据仓库

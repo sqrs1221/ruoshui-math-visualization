@@ -45,14 +45,22 @@ class HtmlPagesTests(unittest.TestCase):
             self.assertIn(EP[n][0] + "(", text, f"EP{n:03d} 场景未注册")
 
     def test_no_external_dependencies(self):
+        # 唯一允许的外部资源是 KaTeX CDN(公式在线渲染,离线回退文本);
+        # 其余外链只有页眉指向仓库本身的锚点
         for name, text in self.pages.items():
-            self.assertNotRegex(text, r'<script[^>]+src=')
-            self.assertNotRegex(text, r'<link[^>]+href=')
+            for src in re.findall(r'<script[^>]+src="([^"]+)"', text):
+                self.assertTrue(
+                    src.startswith("https://cdn.jsdelivr.net/npm/katex@"),
+                    f"{name} 非 KaTeX 外部脚本: {src}")
             self.assertNotRegex(text, r'@import|url\(\s*https?:')
-            # 唯一外链是页眉指向仓库本身的锚点,不是资源依赖
             for url in re.findall(r'href="(https?://[^"]+)"', text):
-                self.assertIn("github.com/sqrs1221/"
-                              "ruoshui-math-visualization", url, name)
+                self.assertTrue(
+                    "github.com/sqrs1221/ruoshui-math-visualization" in url
+                    or url.startswith("https://cdn.jsdelivr.net/npm/katex@"),
+                    f"{name} 未预期外链: {url}")
+            if name != "index.html":
+                self.assertIn('class="formula tex"', text, f"{name} 缺公式渲染位")
+                self.assertIn("data-tex=", text, f"{name} 缺 LaTeX 源码")
 
     def test_index_links_every_episode(self):
         index = self.pages["index.html"]

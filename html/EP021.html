@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EP021 洛伦兹吸引子 · 数学视觉奇观</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <meta name="description" content="两条几乎相同的轨迹会分开多远？">
 <style>
 :root{--c1:#fb7185;--c2:#22d3ee;--c3:#fbbf24}
@@ -164,6 +166,17 @@ footer{margin-top:36px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
   .sliderbox{min-width:100%}
 }
 
+/* KaTeX 公式 */
+.formula .katex{font-size:1.12em;color:#ffedc4}
+.formula .katex-display{margin:.1em 0}
+.texrender{margin-top:14px;padding:16px 12px 10px;border-radius:14px;text-align:center;
+  background:linear-gradient(135deg,rgba(251,191,36,.09),rgba(5,8,18,.6) 60%);
+  border:1px solid color-mix(in srgb,var(--c3) 30%,transparent);
+  color:#ffedc4;overflow-x:auto;overflow-y:hidden}
+.texrender .katex{font-size:1.28em}
+.texrender .katex-display{margin:.15em 0}
+.katex{color:inherit}
+
 </style>
 </head>
 <body>
@@ -178,7 +191,7 @@ footer{margin-top:36px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
     <div class="kicker">EP021 · 混沌与动力系统</div>
     <h1>洛伦兹吸引子</h1>
     <div class="hook">两条几乎相同的轨迹会分开多远？</div>
-    <div class="formula">ẋ=σ(y−x) ,  ẏ=x(ρ−z)−y ,  ż=xy−βz</div>
+    <div class="formula tex" data-display="1" data-tex="\dot x=\sigma(y-x),\ \dot y=x(\rho-z)-y,\ \dot z=xy-\beta z">ẋ=σ(y−x) ,  ẏ=x(ρ−z)−y ,  ż=xy−βz</div>
   </header>
   <div class="stagebox">
     <canvas id="stage"></canvas>
@@ -200,7 +213,8 @@ footer{margin-top:36px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
     <div class="card"><h2>操作说明</h2><p>RK4 数值积分的真实轨迹;拖动旋转,滑杆改变 ρ。</p></div>
     <div class="card"><h2>视觉设计</h2><p>双色轨迹变成蝴蝶光带</p></div>
     <div class="card"><h2>数学质检</h2><p>RK4或自适应积分；步长收敛；经典参数10,28,8/3</p>
-      <p class="latex">总纲核心公式(LaTeX):$\dot x=\sigma(y-x),\ \dot y=x(\rho-z)-y,\ \dot z=xy-\beta z$</p></div>
+      <div class="texrender tex" data-display="1" data-tex="\dot x=\sigma(y-x),\ \dot y=x(\rho-z)-y,\ \dot z=xy-\beta z">ẋ=σ(y−x) ,  ẏ=x(ρ−z)−y ,  ż=xy−βz</div>
+      <p class="latex">LaTeX:$\dot x=\sigma(y-x),\ \dot y=x(\rho-z)-y,\ \dot z=xy-\beta z$</p></div>
   </div>
   <div class="pager"><a href="EP020.html">← EP020</a><a href="index.html">百集总览</a><a href="EP022.html">EP022 →</a></div>
   <footer>本页为真实数学计算的交互可视化(单文件、零外部依赖),内容依据仓库
@@ -1929,6 +1943,26 @@ function frame(now) {
 }
 resize();
 requestAnimationFrame(frame);
+
+/* LaTeX 公式在线渲染(KaTeX CDN);加载失败时保留文本公式回退 */
+(function renderTex() {
+  if (!document.querySelectorAll) return;
+  const els = document.querySelectorAll(".tex[data-tex]");
+  if (!els.length) return;
+  if (window.katex) {
+    els.forEach(el => {
+      try {
+        window.katex.render(el.dataset.tex, el, {
+          displayMode: el.dataset.display === "1",
+          throwOnError: false, errorColor: "#fca5a5", trust: false,
+        });
+      } catch (err) { /* 保留回退文本 */ }
+    });
+  } else if (document.readyState === "loading" || !renderTex._retried) {
+    renderTex._retried = true;
+    window.addEventListener("load", renderTex, { once: true });
+  }
+})();
 
 </script>
 </body>

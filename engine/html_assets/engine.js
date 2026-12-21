@@ -404,3 +404,23 @@ function frame(now) {
 }
 resize();
 requestAnimationFrame(frame);
+
+/* LaTeX 公式在线渲染(KaTeX CDN);加载失败时保留文本公式回退 */
+(function renderTex() {
+  if (!document.querySelectorAll) return;
+  const els = document.querySelectorAll(".tex[data-tex]");
+  if (!els.length) return;
+  if (window.katex) {
+    els.forEach(el => {
+      try {
+        window.katex.render(el.dataset.tex, el, {
+          displayMode: el.dataset.display === "1",
+          throwOnError: false, errorColor: "#fca5a5", trust: false,
+        });
+      } catch (err) { /* 保留回退文本 */ }
+    });
+  } else if (document.readyState === "loading" || !renderTex._retried) {
+    renderTex._retried = true;
+    window.addEventListener("load", renderTex, { once: true });
+  }
+})();
