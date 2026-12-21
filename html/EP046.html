@@ -8,75 +8,161 @@
 <style>
 :root{--c1:#818cf8;--c2:#e879f9;--c3:#fde68a}
 :root{
-  --bg:#05070f; --panel:rgba(16,20,38,.78); --line:rgba(255,255,255,.13);
-  --text:#f2f4ff; --muted:#a7aecb; --c1:#7dd3fc; --c2:#c084fc; --c3:#fbbf24;
+  --bg:#04050d; --panel:rgba(15,19,38,.66); --panel2:rgba(20,26,52,.82);
+  --line:rgba(255,255,255,.12); --text:#f4f6ff; --muted:#9aa3c7;
+  --c1:#7dd3fc; --c2:#c084fc; --c3:#fbbf24;
+  --radius:20px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{background:
-  radial-gradient(1100px 600px at 85% -10%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 60%),
-  radial-gradient(900px 560px at -10% 110%,color-mix(in srgb,var(--c1) 18%,transparent),transparent 60%),
+  radial-gradient(1200px 640px at 88% -12%,color-mix(in srgb,var(--c2) 26%,transparent),transparent 62%),
+  radial-gradient(1000px 620px at -12% 112%,color-mix(in srgb,var(--c1) 20%,transparent),transparent 62%),
+  radial-gradient(760px 420px at 50% 118%,color-mix(in srgb,var(--c3) 10%,transparent),transparent 65%),
   var(--bg);
-  color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
-  min-height:100vh}
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.55) .7px,transparent .8px),
+                   radial-gradient(rgba(255,255,255,.35) .6px,transparent .7px);
+  background-size:130px 130px,210px 210px;background-position:0 0,60px 90px;
+  mask-image:linear-gradient(180deg,#000 0%,transparent 46%)}
 a{color:var(--c1);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 44px}
+.wrap{max-width:1280px;margin:0 auto;padding:26px 22px 52px;position:relative}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-  font-size:13px;letter-spacing:.14em;color:var(--muted)}
-.topbar .brand{color:var(--text);font-weight:600}
-.topbar nav{display:flex;gap:16px}
-header.hero{padding:26px 0 18px}
-.kicker{letter-spacing:.5em;font-size:12px;color:var(--c3);text-transform:uppercase}
-h1{font-size:clamp(34px,5.6vw,62px);font-weight:200;letter-spacing:.12em;line-height:1.18;margin:8px 0 6px;
-  background:linear-gradient(92deg,#fff 15%,var(--c1) 55%,var(--c2) 90%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hook{font-size:clamp(15px,2vw,19px);color:#dbe2ff;letter-spacing:.06em}
-.formula{margin-top:16px;display:inline-block;padding:12px 20px;border:1px solid var(--line);border-radius:14px;
-  background:var(--panel);font-family:Georgia,"Times New Roman",serif;font-size:clamp(17px,2.6vw,25px);
-  color:#ffe9bd;box-shadow:0 0 34px color-mix(in srgb,var(--c3) 14%,transparent)}
-.stagebox{position:relative;margin-top:20px;border:1px solid var(--line);border-radius:20px;overflow:hidden;
-  background:#04060d;box-shadow:0 24px 70px rgba(0,0,0,.55)}
-canvas#stage{display:block;width:100%;height:min(66vh,720px);min-height:420px;cursor:grab;touch-action:none}
+  font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.topbar .brand{color:var(--text);font-weight:600;display:flex;align-items:center;gap:10px}
+.topbar .brand::before{content:"";width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,var(--c3) 45%,transparent 72%);
+  box-shadow:0 0 14px var(--c3)}
+.topbar nav{display:flex;gap:10px}
+.topbar nav a{color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:7px 16px;background:rgba(10,13,28,.5);transition:.2s}
+.topbar nav a:hover{color:var(--text);border-color:var(--c1);text-decoration:none;
+  box-shadow:0 0 18px color-mix(in srgb,var(--c1) 30%,transparent)}
+header.hero{padding:38px 0 20px;position:relative}
+.hero .bignum{position:absolute;right:-6px;top:-24px;font-size:clamp(120px,20vw,230px);
+  font-weight:800;line-height:1;letter-spacing:-.04em;pointer-events:none;user-select:none;
+  color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--c1) 26%,transparent);
+  opacity:.55;font-family:Georgia,"Times New Roman",serif}
+.kicker{display:inline-flex;align-items:center;gap:10px;letter-spacing:.44em;font-size:12px;
+  color:var(--c3);text-transform:uppercase}
+.kicker::before{content:"";width:34px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--c3))}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:200;letter-spacing:.1em;line-height:1.14;margin:14px 0 10px;
+  background:linear-gradient(94deg,#fff 8%,var(--c1) 52%,var(--c2) 88%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 26px color-mix(in srgb,var(--c2) 34%,transparent))}
+.hook{font-size:clamp(16px,2.1vw,21px);color:#dfe6ff;letter-spacing:.07em;line-height:1.6;max-width:820px}
+.formula{margin-top:20px;display:inline-block;padding:14px 24px;border-radius:16px;position:relative;
+  border:1px solid color-mix(in srgb,var(--c3) 38%,transparent);
+  background:linear-gradient(135deg,rgba(251,191,36,.10),rgba(15,19,38,.72) 55%);
+  font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,2.7vw,27px);
+  color:#ffedc4;box-shadow:0 0 42px color-mix(in srgb,var(--c3) 16%,transparent),
+  inset 0 1px 0 rgba(255,255,255,.14);letter-spacing:.02em}
+.stagebox{position:relative;margin-top:24px;border-radius:24px;overflow:hidden;background:#03040a;
+  border:1px solid color-mix(in srgb,var(--c1) 34%,transparent);
+  box-shadow:0 34px 90px rgba(0,0,0,.62),
+             0 0 0 1px rgba(255,255,255,.04),
+             0 0 64px color-mix(in srgb,var(--c2) 20%,transparent)}
+.stagebox::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:24px;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
+canvas#stage{display:block;width:100%;height:min(72vh,780px);min-height:460px;cursor:grab;touch-action:none}
 canvas#stage:active{cursor:grabbing}
-.stagehint{position:absolute;right:14px;top:12px;font-size:12px;letter-spacing:.12em;color:rgba(230,236,255,.62);
-  background:rgba(5,8,18,.45);padding:5px 11px;border-radius:999px;pointer-events:none}
-.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;
-  border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.controls button{background:color-mix(in srgb,var(--c1) 16%,transparent);color:var(--text);
-  border:1px solid color-mix(in srgb,var(--c1) 45%,transparent);border-radius:999px;
-  padding:8px 18px;font-size:14px;cursor:pointer;letter-spacing:.06em}
-.controls button:hover{background:color-mix(in srgb,var(--c1) 32%,transparent)}
-.sliderbox{display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
-.sliderbox label{font-size:14px;color:#dbe2ff;white-space:nowrap;letter-spacing:.05em}
-.sliderbox input[type=range]{flex:1;accent-color:var(--c3);height:6px}
-.sliderbox output{font-variant-numeric:tabular-nums;min-width:64px;text-align:right;color:#ffe9bd;font-size:15px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
-.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px 18px}
-.card h2{font-size:13px;letter-spacing:.34em;color:var(--c3);font-weight:600;margin-bottom:9px}
-.card p{font-size:14.5px;line-height:1.75;color:#dde4ff}
-.card .latex{margin-top:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;
-  color:var(--muted);word-break:break-all;line-height:1.6}
-.pager{display:flex;justify-content:space-between;gap:14px;margin-top:22px;flex-wrap:wrap}
-.pager a{border:1px solid var(--line);border-radius:999px;padding:10px 20px;background:var(--panel);color:var(--text)}
-.pager a:hover{border-color:var(--c1);text-decoration:none}
-footer{margin-top:30px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;line-height:1.9}
+.stagebox:fullscreen canvas#stage{height:100vh}
+.stagehint{position:absolute;right:16px;top:14px;z-index:2;font-size:12px;letter-spacing:.14em;
+  color:rgba(232,238,255,.78);background:rgba(5,8,18,.52);backdrop-filter:blur(8px);
+  padding:7px 14px;border-radius:999px;pointer-events:none;border:1px solid rgba(255,255,255,.1)}
+.stagetitle{position:absolute;left:20px;top:16px;z-index:2;pointer-events:none;
+  font-size:12px;letter-spacing:.4em;color:rgba(232,238,255,.66);text-transform:uppercase}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;
+  border:1px solid var(--line);border-radius:18px;background:var(--panel);
+  backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.controls button{background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--text);
+  border:1px solid color-mix(in srgb,var(--c1) 46%,transparent);border-radius:999px;
+  padding:9px 20px;font-size:14px;cursor:pointer;letter-spacing:.07em;transition:.18s;font-family:inherit}
+.controls button:hover{background:color-mix(in srgb,var(--c1) 30%,transparent);
+  box-shadow:0 0 20px color-mix(in srgb,var(--c1) 36%,transparent);transform:translateY(-1px)}
+.controls button.off{opacity:.48}
+.sliderbox{display:flex;align-items:center;gap:14px;flex:1;min-width:280px;
+  background:rgba(6,9,20,.5);border:1px solid rgba(255,255,255,.08);
+  border-radius:999px;padding:9px 18px}
+.sliderbox label{font-size:14px;color:#dbe2ff;white-space:nowrap;letter-spacing:.06em}
+.sliderbox input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));outline:none;cursor:pointer}
+.sliderbox input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;
+  border-radius:50%;background:#fff;border:2px solid var(--c3);
+  box-shadow:0 0 16px color-mix(in srgb,var(--c3) 75%,transparent);cursor:grab}
+.sliderbox input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
+  background:#fff;border:2px solid var(--c3);box-shadow:0 0 16px var(--c3);cursor:grab}
+.sliderbox output{font-variant-numeric:tabular-nums;min-width:66px;text-align:right;
+  color:#ffe9bd;font-size:16px;font-family:Georgia,serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--panel);
+  backdrop-filter:blur(12px);padding:20px 22px;position:relative;overflow:hidden;transition:.2s}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--c1),var(--c2),var(--c3))}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c1) 44%,transparent)}
+.card h2{font-size:13px;letter-spacing:.36em;color:var(--c3);font-weight:600;margin-bottom:11px}
+.card p{font-size:14.5px;line-height:1.85;color:#dde4ff}
+.card .latex{margin-top:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;
+  color:var(--muted);word-break:break-all;line-height:1.65;
+  background:rgba(5,8,18,.55);border-radius:10px;padding:10px 12px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:26px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);border-radius:999px;padding:12px 24px;
+  background:var(--panel);color:var(--text);letter-spacing:.06em;transition:.18s}
+.pager a:hover{border-color:var(--c1);text-decoration:none;transform:translateY(-1px);
+  box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 20px color-mix(in srgb,var(--c1) 28%,transparent)}
+footer{margin-top:36px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;line-height:1.95;
+  border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
 /* index */
-.search{margin:18px 0 6px;display:flex;gap:12px;flex-wrap:wrap}
-.search input{flex:1;min-width:240px;padding:13px 18px;border-radius:999px;border:1px solid var(--line);
-  background:var(--panel);color:var(--text);font-size:15px;outline:none}
-.search input:focus{border-color:var(--c1)}
-.decade{margin-top:34px}
-.decade h2{font-size:15px;letter-spacing:.4em;color:var(--c3);font-weight:600}
-.decade .sub{color:var(--muted);font-size:13px;margin-top:5px;letter-spacing:.08em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:13px;margin-top:15px}
-.epcard{display:block;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);
-  color:var(--text);transition:transform .18s,border-color .18s}
-.epcard:hover{transform:translateY(-3px);border-color:var(--c1);text-decoration:none}
-.epcard .no{font-size:12px;letter-spacing:.34em;color:var(--c3)}
-.epcard .ti{font-size:19px;margin:7px 0 6px;letter-spacing:.05em}
-.epcard .hk{font-size:13px;color:var(--muted);line-height:1.65}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.stat{border:1px solid var(--line);border-radius:16px;background:var(--panel);
+  padding:14px 22px;backdrop-filter:blur(10px)}
+.stat b{display:block;font-size:28px;font-weight:300;font-family:Georgia,serif;color:#ffe9bd}
+.stat span{font-size:12px;letter-spacing:.24em;color:var(--muted)}
+.decade-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.decade-nav a{font-size:13px;letter-spacing:.1em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:7px 15px;background:rgba(10,13,28,.5)}
+.decade-nav a:hover{color:var(--text);border-color:var(--c1);text-decoration:none}
+.search{margin:24px 0 4px;display:flex;gap:12px;flex-wrap:wrap}
+.search input{flex:1;min-width:260px;padding:15px 22px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);color:var(--text);
+  font-size:15px;outline:none;backdrop-filter:blur(10px);font-family:inherit}
+.search input:focus{border-color:var(--c1);
+  box-shadow:0 0 26px color-mix(in srgb,var(--c1) 30%,transparent)}
+.decade{margin-top:44px;scroll-margin-top:24px}
+.decade h2{font-size:16px;letter-spacing:.42em;color:var(--c3);font-weight:600;
+  display:flex;align-items:center;gap:16px}
+.decade h2::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 55%,transparent),transparent)}
+.decade .sub{color:var(--muted);font-size:13px;margin-top:7px;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:15px;margin-top:18px}
+.epcard{display:block;border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+  background:linear-gradient(160deg,var(--panel2),rgba(10,13,28,.72));
+  color:var(--text);transition:transform .2s,border-color .2s,box-shadow .2s;
+  position:relative;overflow:hidden}
+.epcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));opacity:.85}
+.epcard::after{content:attr(data-no);position:absolute;right:10px;bottom:-14px;
+  font-family:Georgia,serif;font-size:64px;font-weight:700;color:transparent;
+  -webkit-text-stroke:1px color-mix(in srgb,var(--c1) 22%,transparent);pointer-events:none}
+.epcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c1) 60%,transparent);
+  text-decoration:none;box-shadow:0 20px 44px rgba(0,0,0,.5),
+  0 0 30px color-mix(in srgb,var(--c2) 26%,transparent)}
+.epcard .no{font-size:12px;letter-spacing:.36em;color:var(--c3)}
+.epcard .ti{font-size:20px;margin:9px 0 7px;letter-spacing:.05em;font-weight:500}
+.epcard .hk{font-size:13px;color:var(--muted);line-height:1.7;position:relative;z-index:1}
 .hidden{display:none!important}
-@media (max-width:640px){canvas#stage{height:56vh;min-height:360px}.wrap{padding:16px 13px 36px}}
+@media (max-width:640px){
+  canvas#stage{height:58vh;min-height:380px}
+  .wrap{padding:18px 14px 40px}
+  .hero .bignum{font-size:110px;top:-8px}
+  .sliderbox{min-width:100%}
+}
 
 </style>
 </head>
@@ -88,6 +174,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
     <a href="https://github.com/sqrs1221/ruoshui-math-visualization">GitHub 仓库</a></nav>
   </div>
   <header class="hero">
+    <div class="bignum">046</div>
     <div class="kicker">EP046 · 复变与数论</div>
     <h1>素数螺旋</h1>
     <div class="hook">素数在方格里会排出斜线？</div>
@@ -95,6 +182,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
   </header>
   <div class="stagebox">
     <canvas id="stage"></canvas>
+    <div class="stagetitle">EP046 · 复变与数论</div>
     <div class="stagehint">拖动旋转 · 空格暂停</div>
   </div>
   <div class="controls">
@@ -105,6 +193,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
       <input id="param" type="range" min="21" max="161" step="2" value="101">
       <output id="paramVal"></output>
     </div>
+    <button id="btnSpin">⟳ 自动旋转</button>
     <button id="btnFull">⛶ 全屏</button>
   </div>
   <div class="cards">
@@ -119,23 +208,57 @@ footer{margin-top:30px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
   制作状态以仓库 README 为准。品牌:三千弱水杂谈 / MATHEMATICAL WONDERS</footer>
 </div>
 <script>
-window.EP_CONFIG = {"id": "EP046", "title": "素数螺旋", "scene": "primeSpiral", "opts": {}, "seed": 2702, "param": {"label": "螺旋边长", "min": 21, "max": 161, "def": 101, "step": 2}};
+window.EP_CONFIG = {"id": "EP046", "title": "素数螺旋", "scene": "primeSpiral", "opts": {}, "seed": 2702, "param": {"label": "螺旋边长", "min": 21, "max": 161, "def": 101, "step": 2}, "colors": {"c1": "#818cf8", "c2": "#e879f9", "c3": "#fde68a"}};
 </script>
 <script>
 /* 场景分区 B:EP026–EP050 混沌 / 拓扑曲面 / 复变与数论 */
 window.SCENES = window.SCENES || {};
 (function () {
   const c2 = () => document.getElementById("stage").getContext("2d");
+  /* 沿轨迹分段上色:色相渐变 + 多个流动光头 */
   function trajectory(S, H, f, y0, dt, steps, mapPt, hue, label) {
     const pts = H.once("traj" + label, st => {
       let y = y0.slice(); st.pts = [];
       for (let i = 0; i < steps; i++) { y = rk4(f, y, dt); if (i > 300) st.pts.push(mapPt(y)); }
     }).pts;
     const scale = Math.min(S.w, S.h) * .34;
-    H.poly3(pts, scale, hsl(hue, 85, 62), 1.5, false, .8);
-    const head = Math.floor((S.t * 260) % pts.length);
-    H.glowPoly3(pts.slice(Math.max(0, head - 260), head + 1), scale, "#fff3d6", 2.4);
-    if (pts[head]) H.dots3([pts[head]], scale, "#ffffff", 5);
+    H.axes3(scale, 1.35);
+    const K = 26, seg = Math.ceil(pts.length / K);
+    for (let k = 0; k < K; k++) {
+      const part = pts.slice(k * seg, Math.min(pts.length, (k + 1) * seg + 1));
+      H.poly3(part, scale, hsl(hue + k / K * 90, 88, 60), 1.6, false, .62);
+    }
+    for (let m = 0; m < 5; m++) {
+      const head = Math.floor((S.t * 300 + m * pts.length / 5) % pts.length);
+      H.glowPoly3(pts.slice(Math.max(0, head - 200), head + 1), scale,
+        m === 0 ? "#fff3d6" : hsl(hue + m * 36, 95, 74), m === 0 ? 2.5 : 1.9);
+      if (pts[head]) {
+        const q = H.proj(pts[head], scale);
+        H.halo(q[0], q[1], m === 0 ? 34 : 22, hsl(hue + m * 36, 95, 70), .5);
+        H.dots3([pts[head]], scale, "#ffffff", m === 0 ? 4.6 : 3.2);
+      }
+    }
+    return pts;
+  }
+  /* 参数曲线族叠加在曲面上 */
+  function curveFamily(S, H, fn, fixed, range, scale, color, width, alpha) {
+    for (const c of fixed) {
+      const pts = [];
+      for (let i = 0; i <= 90; i++) {
+        const s = lerp(range[0], range[1], i / 90);
+        pts.push(fn(c, s));
+      }
+      H.poly3(pts, scale, color, width || 1.3, false, alpha === undefined ? .5 : alpha);
+    }
+  }
+  /* 沿闭曲线流动的光珠 */
+  function beads(S, H, curve, count, scale, color, speed, phase) {
+    const pts = [];
+    for (let i = 0; i < count; i++)
+      pts.push(curve(fract(i / count + S.t * (speed || .05) + (phase || 0))));
+    H.dots3(pts, scale, color, 3.1);
+    const q = H.proj(pts[0], scale);
+    H.halo(q[0], q[1], 30, color, .45);
   }
   /* Borwein 算法计算 Dirichlet η(s),再得 ζ(s)=η(s)/(1−2^(1−s)) */
   let _zetaCoef = null;
@@ -160,47 +283,108 @@ window.SCENES = window.SCENES || {};
       re += coef * mag * Math.cos(ang);
       im += coef * mag * Math.sin(ang);
     }
-    /* η = re+i·im(上式已含负号约定);除以 (1−2^(1−s)),s=1/2+it */
     const a = 1 - Math.SQRT2 * Math.cos(-t * Math.LN2);
     const b = -Math.SQRT2 * Math.sin(-t * Math.LN2);
     const den = a * a + b * b;
     return [(re * a + im * b) / den, (im * a - re * b) / den];
+  }
+  /* ζ 模长曲线:按 tMax 缓存采样,绝不每帧重算 */
+  function zetaCurve(S, H, tMax, key) {
+    return H.once(key + tMax.toFixed(2), st => {
+      st.ts = []; st.vs = [];
+      const N = 640;
+      for (let i = 0; i <= N; i++) {
+        const t = tMax * i / N, z = zetaHalf(t);
+        st.ts.push(t); st.vs.push(Math.hypot(z[0], z[1]));
+      }
+    });
+  }
+  function drawZeta(S, H, tMax, color, key) {
+    const st = zetaCurve(S, H, tMax, key);
+    const map = H.axes2(0, tMax, 0, 3.4);
+    const g = c2(), pts = st.ts.map((t, i) => map(t, Math.min(st.vs[i], 3.4)));
+    /* 曲线下渐变填充 */
+    const grad = g.createLinearGradient(0, 40, 0, S.h - 44);
+    grad.addColorStop(0, color + "55"); grad.addColorStop(1, color + "05");
+    g.save(); g.beginPath();
+    pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+    const base = map(0, 0)[1];
+    g.lineTo(pts[pts.length - 1][0], base); g.lineTo(pts[0][0], base); g.closePath();
+    g.fillStyle = grad; g.fill(); g.restore();
+    H.polyline2(pts, color, 2.6, 1, true);
+    /* 扫描游标 */
+    const tc = (S.t * 2.2) % tMax;
+    const idx = clamp(Math.round(tc / tMax * (st.vs.length - 1)), 0, st.vs.length - 1);
+    const [cx, cy] = map(tc, Math.min(st.vs[idx], 3.4));
+    H.line2(cx, base, cx, cy, "rgba(255,233,189,.55)", 1.4);
+    H.halo(cx, cy, 30, "#ffe9bd", .55);
+    H.dot2(cx, cy, 5.5, "#ffffff");
+    return { map, tc, val: st.vs[idx], base };
   }
 
   Object.assign(window.SCENES, {
     bifurcation(S, H) {
       const rMin = S.p;
       const st = H.once("bif" + rMin.toFixed(2), st => {
-        const W = 720, Hh = 470, off = document.createElement("canvas");
+        const W = 880, Hh = 540, off = document.createElement("canvas");
         off.width = W; off.height = Hh;
         const g = off.getContext("2d");
-        g.fillStyle = "#04060d"; g.fillRect(0, 0, W, Hh);
+        const bg = g.createLinearGradient(0, 0, W, Hh);
+        bg.addColorStop(0, "#0a1030"); bg.addColorStop(.6, "#05070f"); bg.addColorStop(1, "#120826");
+        g.fillStyle = bg; g.fillRect(0, 0, W, Hh);
         for (let px = 0; px < W; px++) {
           const r = lerp(rMin, 4, px / W);
           let x = .5;
-          for (let i = 0; i < 420; i++) {
+          for (let i = 0; i < 460; i++) {
             x = r * x * (1 - x);
-            if (i > 260) {
-              g.fillStyle = `hsla(${195 + (r - rMin) * 60},88%,68%,.75)`;
-              g.fillRect(px, Hh - x * Hh, 1.3, 1.3);
+            if (i > 280) {
+              g.fillStyle = `hsla(${190 + (r - rMin) * 62},92%,${60 + (i % 5) * 5}%,.8)`;
+              g.fillRect(px, Hh - x * Hh, 1.4, 1.4);
             }
           }
         }
         st.off = off;
       });
-      const dw = Math.min(S.w - 90, (S.h - 110) * 720 / 470), dh = dw * 470 / 720;
-      c2().drawImage(st.off, (S.w - dw) / 2, 44, dw, dh);
-      H.label(`r 从 ${rMin.toFixed(2)} 到 4:周期 1→2→4→8…倍周期级联通向混沌,分岔间距比趋于 Feigenbaum 常数 δ≈4.669`,
-        26, S.h - 24, "#bae6fd", 15.5);
-      H.label("r →", S.w - 76, 44 + dh + 24, "#a7aecb", 14);
+      const dw = Math.min(S.w - 130, (S.h - 150) * 880 / 540), dh = dw * 540 / 880;
+      const ox = (S.w - dw) / 2 - 18, oy = 34;
+      const g = c2();
+      g.save();
+      g.shadowColor = "rgba(56,189,248,.55)"; g.shadowBlur = 26;
+      g.drawImage(st.off, ox, oy, dw, dh);
+      g.restore();
+      g.save(); g.strokeStyle = "rgba(125,211,252,.5)"; g.lineWidth = 1.4;
+      g.strokeRect(ox, oy, dw, dh); g.restore();
+      /* 分岔点标记 */
+      const marks = [[3, "r=3 周期2"], [1 + Math.sqrt(6), "3.449 周期4"],
+                     [3.54409, "3.544 周期8"], [3.56995, "3.570 混沌边缘"]];
+      for (const [r, txt] of marks) {
+        if (r < rMin) continue;
+        const x = ox + (r - rMin) / (4 - rMin) * dw;
+        H.line2(x, oy, x, oy + dh, "rgba(251,191,36,.4)", 1.2);
+        H.label(txt, x, oy + dh + 20, "#fde68a", 12.5, "center");
+      }
+      /* 扫描线 + 当前 r 的吸引子值与周期判读 */
+      const rScan = rMin + (4 - rMin) * (.5 + .5 * Math.sin(S.t * .35));
+      const sx = ox + (rScan - rMin) / (4 - rMin) * dw;
+      H.line2(sx, oy, sx, oy + dh, "#ffffff", 1.8, .9);
+      let x = .5; const tail = [];
+      for (let i = 0; i < 600; i++) { x = rScan * x * (1 - x); if (i > 500) tail.push(x); }
+      for (const v of tail) H.dot2(sx, oy + dh - v * dh, 3, "#fbbf24", false);
+      const clusters = [];
+      for (const v of tail) if (!clusters.some(c => Math.abs(c - v) < .012)) clusters.push(v);
+      const period = clusters.length > 16 ? "混沌带" : "周期 " + clusters.length;
+      H.legend([["#38bdf8", "吸引子 x*(r)"], ["#fbbf24", "分岔点"], ["#ffffff", "扫描 r"]]);
+      H.caption(`xₙ₊₁ = r·xₙ(1−xₙ)   r = ${rScan.toFixed(3)} → ${period}`,
+        `倍周期级联 1→2→4→8… 间距比 → Feigenbaum δ ≈ 4.6692`);
     },
     thomas(S, H) {
       const b = S.p;
       trajectory(S, H,
         y => [Math.sin(y[1]) - b * y[0], Math.sin(y[2]) - b * y[1], Math.sin(y[0]) - b * y[2]],
-        [.1, 0, 0], .02, 7000, y => y.map(v => v / 4.6), 160, "thomas" + b.toFixed(3));
-      H.label(`托马斯吸引子 b=${b.toFixed(3)}:循环对称的正弦流,轨迹织成三维迷宫`,
-        26, S.h - 26, "#a7f3d0", 16);
+        [.1, 0, 0], .02, 7000, y => y.map(v => v / 4.6), 150, "thomas" + b.toFixed(3));
+      H.legend([["#34d399", "轨迹(色相=时间)"], ["#fff3d6", "流动光头 ×5"]]);
+      H.caption(`ẋ = sin y − b·x,  ẏ = sin z − b·y,  ż = sin x − b·z`,
+        `托马斯吸引子 b = ${b.toFixed(3)}:循环对称正弦流织成的三维迷宫`);
     },
     chua(S, H) {
       const alpha = S.p, m0 = -1.27, m1 = -0.68;
@@ -208,9 +392,10 @@ window.SCENES = window.SCENES || {};
       trajectory(S, H,
         y => [alpha * (y[1] - y[0] - h(y[0])), y[0] - y[1] + y[2], -14.87 * y[1]],
         [.7, 0, 0], .008, 9000,
-        y => [y[0] / 2.6, y[1] * 2.2, y[2] / 2.6], 330, "chua" + alpha.toFixed(1));
-      H.label(`蔡氏电路 α=${alpha.toFixed(1)}:一个电感、一个电容与非线性电阻,造出双涡卷吸引子`,
-        26, S.h - 26, "#fbcfe8", 16);
+        y => [y[0] / 2.6, y[1] * 2.2, y[2] / 2.6], 320, "chua" + alpha.toFixed(1));
+      H.legend([["#f472b6", "双涡卷轨迹"], ["#fff3d6", "流动光头 ×5"]]);
+      H.caption(`ẋ = α(y−x−h(x)),  ż = −βy   α = ${alpha.toFixed(1)}, β = 14.87`,
+        "蔡氏电路:分段线性电阻 h(x) 造出双涡卷混沌吸引子");
     },
     particleStorm(S, H) {
       const N = 850;
@@ -218,6 +403,7 @@ window.SCENES = window.SCENES || {};
         const rnd = mulberry(7);
         st.pts = Array.from({ length: N }, () =>
           [(rnd() * 2 - 1) * 2.6, (rnd() * 2 - 1) * 2.6, (rnd() * 2 - 1) * 2.6]);
+        st.prev = st.pts.map(p => p.slice());
       });
       const A = 1.4, B = 1.1, C = .8;
       const field = p => [
@@ -226,6 +412,7 @@ window.SCENES = window.SCENES || {};
         C * Math.sin(p[1]) + B * Math.cos(p[0])];
       if (S.playing) {
         const dt = .016 * S.p;
+        st.prev = st.pts;
         st.pts = st.pts.map(p => {
           const k1 = field(p);
           const mid = p.map((v, i) => v + dt / 2 * k1[i]);
@@ -238,10 +425,24 @@ window.SCENES = window.SCENES || {};
         });
       }
       const scale = Math.min(S.w, S.h) * .155;
+      /* 拖尾:按色相分桶批量描边 */
+      const g = c2();
+      for (let bucket = 0; bucket < 6; bucket++) {
+        g.save(); g.strokeStyle = hsl(185 + bucket * 16, 90, 66, .55);
+        g.lineWidth = 1.5; g.beginPath();
+        for (let i = bucket; i < N; i += 6) {
+          const a = st.prev[i], b = st.pts[i];
+          if (Math.abs(a[0] - b[0]) > 3 || Math.abs(a[1] - b[1]) > 3) continue;
+          const qa = H.proj(a.map(v => v / 2.2), scale);
+          const qb = H.proj(b.map(v => v / 2.2), scale);
+          g.moveTo(qa[0], qa[1]); g.lineTo(qb[0] + (qb[0] - qa[0]) * 2.2, qb[1] + (qb[1] - qa[1]) * 2.2);
+        }
+        g.stroke(); g.restore();
+      }
       H.dots3(st.pts.map(p => p.map(v => v / 2.2)), scale,
-        i => hsl(185 + (i % 90), 88, 66, .8), 2.1);
-      H.label("相空间粒子风暴:850 个粒子沿 ABC 流场 ẋ=F(x) 漂移,拖动可旋转视角",
-        26, S.h - 26, "#a5f3fc", 16);
+        i => hsl(185 + (i % 90), 92, 70, .9), 2.0);
+      H.caption(`ABC 流:ẋ = A sin z + C cos y, …   (A,B,C) = (1.4, 1.1, 0.8)`,
+        `${N} 个粒子沿无散度流场漂移 ∇·F = 0,流速 ×${S.p.toFixed(2)}`);
     },
     butterfly(S, H) {
       const st = H.once("bfly" + S.p.toFixed(2), st => {
@@ -259,37 +460,62 @@ window.SCENES = window.SCENES || {};
         if (st.sep.length > 900) st.sep.shift();
       }
       const scale = Math.min(S.w, S.h) * .30;
-      H.poly3(st.ta, scale, "#38bdf8", 2, false, .9);
-      H.poly3(st.tb, scale, "#fb7185", 2, false, .9);
+      H.axes3(scale, 1.2);
+      const chunk = (pts, hue) => {
+        const K = 12, seg = Math.ceil(pts.length / K) || 1;
+        for (let k = 0; k < K; k++)
+          H.poly3(pts.slice(k * seg, (k + 1) * seg + 1), scale,
+            hsl(hue, 92, 42 + k / K * 30), 2.1, false, .35 + k / K * .6);
+      };
+      chunk(st.ta, 200); chunk(st.tb, 345);
       if (st.ta.length) {
-        H.dots3([st.ta[st.ta.length - 1]], scale, "#bae6fd", 5);
-        H.dots3([st.tb[st.tb.length - 1]], scale, "#fecdd3", 5);
+        const A = st.ta[st.ta.length - 1], B = st.tb[st.tb.length - 1];
+        H.line3(A, B, scale, "#fbbf24", 1.6, .85);
+        for (const [P, col] of [[A, "#38bdf8"], [B, "#fb7185"]]) {
+          const q = H.proj(P, scale);
+          H.halo(q[0], q[1], 32, col, .55);
+          H.dots3([P], scale, "#ffffff", 4.6);
+        }
       }
-      const gx = 30, gy = S.h - 118, gw = Math.min(430, S.w - 60), gh = 74;
-      H.rect(gx, gy, gw, gh, "rgba(10,14,30,.72)");
-      const g = c2(); g.save(); g.strokeStyle = "#fbbf24"; g.lineWidth = 2; g.beginPath();
-      st.sep.forEach((v, i) => {
-        const x = gx + i / 900 * gw;
-        const y = gy + gh - clamp((Math.log10(v + 1e-12) + 7) / 8, 0, 1) * gh;
-        i ? g.lineTo(x, y) : g.moveTo(x, y);
-      });
-      g.stroke(); g.restore();
-      H.label("两轨迹间距(对数尺度)", gx + 8, gy + 18, "#fde68a", 13);
+      const gx = S.w - Math.min(400, S.w * .42) - 22, gy = S.h - 176;
+      const gw = Math.min(400, S.w * .42), gh = 92;
+      const g = c2();
+      g.save(); g.fillStyle = "rgba(8,11,26,.78)";
+      g.strokeStyle = "rgba(251,191,36,.4)"; g.lineWidth = 1;
+      g.beginPath(); g.roundRect(gx, gy, gw, gh, 12); g.fill(); g.stroke();
+      g.strokeStyle = "rgba(160,175,220,.18)";
+      for (let i = 1; i < 4; i++) {
+        g.beginPath(); g.moveTo(gx + 8, gy + gh * i / 4);
+        g.lineTo(gx + gw - 8, gy + gh * i / 4); g.stroke();
+      }
+      g.restore();
+      const sepPts = st.sep.map((v, i) => [gx + 8 + i / 900 * (gw - 16),
+        gy + gh - 6 - clamp((Math.log10(v + 1e-12) + 7) / 8, 0, 1) * (gh - 26)]);
+      H.polyline2(sepPts, "#fbbf24", 2.2, 1, true);
+      H.label("间距 |a−b|(对数尺度)", gx + 12, gy + 19, "#fde68a", 13);
       const cur = st.sep.length ? st.sep[st.sep.length - 1] : 0;
-      H.label(`初始差 10^${S.p.toFixed(1)},当前间距 ${cur.toExponential(2)}:指数分离即蝴蝶效应`,
-        26, 36, "#dbe2ff", 16);
+      H.legend([["#38bdf8", "轨迹 a"], ["#fb7185", "轨迹 b(初值差 10^" + S.p.toFixed(1) + ")"]]);
+      H.caption(`当前间距 |a−b| = ${cur.toExponential(2)}`,
+        "最大 Lyapunov 指数 λ ≈ 0.905:误差约每 0.77 个时间单位翻倍");
     },
     mobius(S, H) {
-      const width = S.p, R = 1.25;
+      const width = S.p, R = 1.25, scale = Math.min(S.w, S.h) * .30;
       const fn = (u, v) => [
         (R + v * Math.cos(u / 2)) * Math.cos(u),
         v * Math.sin(u / 2),
-        (R + v * Math.cos(u / 2)) * Math.sin(u), 200 + v * 90];
-      H.surface(fn, 110, 12, Math.min(S.w, S.h) * .30,
-        { u0: 0, u1: TAU, v0: -width, v1: width, sat: 80 });
+        (R + v * Math.cos(u / 2)) * Math.sin(u), 195 + v * 95];
+      H.surface(fn, 110, 12, scale,
+        { u0: 0, u1: TAU, v0: -width, v1: width, sat: 82, wire: true });
+      /* 唯一的边:绕行两圈才闭合 */
+      const edge = [];
+      for (let i = 0; i <= 220; i++) edge.push(fn(i / 220 * TAU * 2 % TAU, width));
+      H.glowPoly3(edge, scale, "#fbbf24", 2.2, true);
+      const center = [];
+      for (let i = 0; i <= 140; i++) center.push(fn(i / 140 * TAU, 0));
+      H.poly3(center, scale, "#ffffff", 1.4, true, .55);
+      beads(S, H, s => fn(s * TAU, width * .55), 14, scale, "#7dd3fc", .045);
       const u = (S.t * .55) % (TAU * 2);
-      const c = fn(u % TAU, 0);
-      const e = .01;
+      const c = fn(u % TAU, 0), e = .01;
       const pu = fn((u + e) % TAU, 0), pv = fn(u % TAU, e);
       let n = [
         (pu[1] - c[1]) * (pv[2] - c[2]) - (pu[2] - c[2]) * (pv[1] - c[1]),
@@ -297,116 +523,173 @@ window.SCENES = window.SCENES || {};
         (pu[0] - c[0]) * (pv[1] - c[1]) - (pu[1] - c[1]) * (pv[0] - c[0])];
       const nl = Math.hypot(...n) || 1;
       const flip = Math.floor(u / TAU) % 2 ? -1 : 1;
-      n = n.map(x => x / nl * .55 * flip);
-      const scale = Math.min(S.w, S.h) * .30;
-      H.line3(c, [c[0] + n[0], c[1] + n[1], c[2] + n[2]], scale, "#fbbf24", 3.4);
-      H.dots3([c], scale, "#ffffff", 5);
-      H.label("金色法向量绕行一圈后指向反面:莫比乌斯带只有一个面、一条边",
-        26, S.h - 26, "#dbe2ff", 16);
+      n = n.map(x => x / nl * .58 * flip);
+      const tip = [c[0] + n[0], c[1] + n[1], c[2] + n[2]];
+      H.line3(c, tip, scale, "#fbbf24", 3.6);
+      const qt = H.proj(tip, scale), qc = H.proj(c, scale);
+      H.halo(qt[0], qt[1], 26, "#fbbf24", .6);
+      H.dots3([c, tip], scale, "#ffffff", 4.4);
+      H.label("n̂", qt[0] + 10, qt[1] - 6, "#fde68a", 17);
+      const deg = (u * 180 / Math.PI).toFixed(0);
+      H.legend([["#fbbf24", "唯一的边(绕两圈闭合)"], ["#ffffff", "中心线"], ["#7dd3fc", "面上流动粒子"]]);
+      H.caption(`法向量已绕行 ${deg}°${flip < 0 ? ",已翻到反面!" : ""}`,
+        "不可定向:只有一个面、一条边,欧拉示性数 χ = 0");
     },
     klein(S, H) {
-      const a = S.p;
-      H.surface((u, v) => {
+      const a = S.p, scale = Math.min(S.w, S.h) * .30;
+      const fn = (u, v) => {
         const r = a + Math.cos(u / 2) * Math.sin(v) - Math.sin(u / 2) * Math.sin(2 * v);
         return [r * Math.cos(u) * .62,
                 (Math.sin(u / 2) * Math.sin(v) + Math.cos(u / 2) * Math.sin(2 * v)) * .95,
-                r * Math.sin(u) * .62, 265 + v * 22];
-      }, 90, 44, Math.min(S.w, S.h) * .30, { u0: 0, u1: TAU, v0: 0, v1: TAU, sat: 72, alpha: .94 });
-      H.label("克莱因瓶浸入三维空间必然自交;在四维中它无需自交、没有内外之分",
-        26, S.h - 26, "#e9d5ff", 16);
+                r * Math.sin(u) * .62, 258 + v * 24];
+      };
+      H.surface(fn, 84, 42, scale, { u0: 0, u1: TAU, v0: 0, v1: TAU, sat: 74, alpha: .95 });
+      curveFamily(S, H, (c, s) => fn(c, s), [0, 1.57, 3.14, 4.71], [0, TAU], scale, "#e9d5ff", 1.3, .45);
+      curveFamily(S, H, (c, s) => fn(s, c), [0, 1.57, 3.14, 4.71], [0, TAU], scale, "#f0abfc", 1.3, .4);
+      beads(S, H, s => fn(s * TAU, 1.2), 16, scale, "#fde68a", .04);
+      beads(S, H, s => fn(2.4, s * TAU), 12, scale, "#7dd3fc", .06, .3);
+      H.legend([["#e9d5ff", "u = const 曲线"], ["#f0abfc", "v = const 曲线"], ["#fde68a", "面上流动粒子"]]);
+      H.caption(`克莱因瓶浸入 ℝ³ 必然自交   (a = ${a.toFixed(2)})`,
+        "无边界、不可定向,χ = 0;在 ℝ⁴ 中无需自交、没有内外");
     },
     sphereEversion(S, H) {
       const m = .5 - .5 * Math.cos(S.t * .42);
-      const amp = S.p;
-      H.surface((u, v) => {
+      const amp = S.p, scale = Math.min(S.w, S.h) * .32;
+      const fn = (u, v) => {
         let x = Math.sin(v) * Math.cos(u), y = Math.cos(v), z = Math.sin(v) * Math.sin(u);
         const twist = m * Math.PI * y * .85;
         const xr = x * Math.cos(twist) - z * Math.sin(twist);
         const zr = x * Math.sin(twist) + z * Math.cos(twist);
         const corr = 1 + amp * Math.sin(m * Math.PI) * .30 * Math.sin(3 * u + 2 * v);
         return [xr * corr * 1.18, y * Math.cos(m * Math.PI) * 1.18 + Math.sin(m * Math.PI) * .18 * Math.sin(2 * u),
-                zr * corr * 1.18, 200 + m * 130 + v * 18];
-      }, 72, 40, Math.min(S.w, S.h) * .32, { sat: 76 });
-      H.label(`球面翻转直觉示意:进度 ${(m * 100).toFixed(0)}%。真正的 Smale 翻转全程不撕裂、不打折`,
-        26, S.h - 26, "#dbe2ff", 16);
+                zr * corr * 1.18, 195 + m * 135 + v * 16];
+      };
+      H.surface(fn, 64, 36, scale, { sat: 78, wire: true });
+      curveFamily(S, H, (c, s) => fn(s, c), [.6, 1.57, 2.54], [0, TAU], scale, "#ffffff", 1.5, .5);
+      const pole = fn(0, 0), pole2 = fn(0, Math.PI);
+      for (const [P, col, txt] of [[pole, "#fbbf24", "北极"], [pole2, "#38bdf8", "南极"]]) {
+        const q = H.proj(P, scale);
+        H.halo(q[0], q[1], 28, col, .55);
+        H.dots3([P], scale, "#ffffff", 4.4);
+        H.label(txt, q[0] + 10, q[1] - 6, col, 14);
+      }
+      beads(S, H, s => fn(s * TAU, 1.57), 18, scale, "#fde68a", .05);
+      const phase = m < .08 ? "原始球面" : m > .92 ? "已翻转:里外互换" : "中间形态(波纹)";
+      H.caption(`翻转进度 ${(m * 100).toFixed(0)}% · ${phase}`,
+        "Smale 定理:球面可在 ℝ³ 中翻面,全程浸入、不撕裂、不打折");
     },
     torusFlow(S, H) {
       const R = 1.25, r = .48, scale = Math.min(S.w, S.h) * .30;
       H.surface((u, v) => [
         (R + r * Math.cos(v)) * Math.cos(u), r * Math.sin(v),
-        (R + r * Math.cos(v)) * Math.sin(u), 215],
-        64, 28, scale, { sat: 55, alpha: .42 });
-      const pts = [];
-      const turns = 26;
-      for (let i = 0; i <= 1400; i++) {
-        const s = i / 1400 * turns * TAU + S.t * .6;
-        const th = S.p * s, ph = s;
-        pts.push([(R + r * Math.cos(ph)) * Math.cos(th), r * Math.sin(ph),
-                  (R + r * Math.cos(ph)) * Math.sin(th)]);
+        (R + r * Math.cos(v)) * Math.sin(u), 212],
+        64, 28, scale, { sat: 58, alpha: .40, wire: true });
+      const flows = [["#fbbf24", 0], ["#38bdf8", 2.1], ["#fb7185", 4.2]];
+      for (const [col, ph] of flows) {
+        const pts = [], turns = 22;
+        for (let i = 0; i <= 1100; i++) {
+          const s = i / 1100 * turns * TAU + S.t * .55 + ph;
+          const th = S.p * s, ps = s;
+          pts.push([(R + r * Math.cos(ps)) * Math.cos(th), r * Math.sin(ps),
+                    (R + r * Math.cos(ps)) * Math.sin(th)]);
+        }
+        H.poly3(pts, scale, col, 1.9, false, .85);
+        const head = pts[pts.length - 1], q = H.proj(head, scale);
+        H.halo(q[0], q[1], 26, col, .5);
+        H.dots3([head], scale, "#ffffff", 3.8);
       }
-      H.poly3(pts, scale, "#fbbf24", 2.2, false, .92);
-      H.label(`环面流:角速度比 ω₁/ω₂ = ${S.p.toFixed(2)}。比值为无理数时,轨迹永不闭合、稠密铺满环面`,
-        26, S.h - 26, "#fde68a", 16);
+      /* 有理逼近判读 */
+      let best = [1, 1], bestErr = 1e9;
+      for (let qd = 1; qd <= 16; qd++) {
+        const pd = Math.round(S.p * qd), err = Math.abs(S.p - pd / qd);
+        if (err < bestErr) { bestErr = err; best = [pd, qd]; }
+      }
+      const verdict = bestErr < .004
+        ? `≈ ${best[0]}/${best[1]}:轨迹绕 ${best[1]} 圈后闭合`
+        : `最佳有理逼近 ${best[0]}/${best[1]}(误差 ${bestErr.toFixed(3)}):近乎稠密铺满`;
+      H.legend(flows.map(([c], i) => [c, "轨迹 " + "ABC"[i] + "(同流不同初值)"]));
+      H.caption(`环面流角速度比 ω₁/ω₂ = ${S.p.toFixed(3)}`, verdict);
     },
     trefoil(S, H) {
+      const scale = Math.min(S.w, S.h) * .34;
       const curve = s => {
         const t = s * TAU + S.t * .12;
         return [((2 + Math.cos(3 * t)) * Math.cos(2 * t)) * .42,
                 Math.sin(3 * t) * .62,
                 ((2 + Math.cos(3 * t)) * Math.sin(2 * t)) * .42];
       };
-      H.tube(curve, 150, S.p, Math.min(S.w, S.h) * .34, u => 330 - u * 130, 12);
-      H.label("三叶结:最简单的非平凡纽结,无法在不剪断的情况下解开",
-        26, S.h - 26, "#fbcfe8", 16);
+      const core = [];
+      for (let i = 0; i <= 200; i++) core.push(curve(i / 200));
+      H.glowPoly3(core.map(p => p.map(v => v * 1.13)), scale, "#f472b6", 1.6, true);
+      H.tube(curve, 150, S.p, scale, u => 335 - u * 140, 12);
+      beads(S, H, curve, 20, scale, "#fde68a", .055);
+      H.legend([["#f472b6", "管面(色相沿结变化)"], ["#fde68a", "沿结流动光珠"]]);
+      H.caption("三叶结:交叉数 3 · 亏格 1 · Alexander 多项式 Δ(t) = t − 1 + t⁻¹",
+        "最简单的非平凡纽结,不剪断便无法解开;左右手三叶结互不等价");
     },
     borromean(S, H) {
       const e = S.p, scale = Math.min(S.w, S.h) * .32;
-      const mk = (plane, hue) => s => {
+      const mk = plane => s => {
         const t = s * TAU;
         const a = 1.28 * Math.cos(t), b = e * Math.sin(t);
         if (plane === 0) return [a, b, 0];
         if (plane === 1) return [0, a, b];
         return [b, 0, a];
       };
-      H.tube(mk(0), 110, .085, scale, () => 0, 10);
-      H.tube(mk(1), 110, .085, scale, () => 140, 10);
-      H.tube(mk(2), 110, .085, scale, () => 215, 10);
-      H.label("博罗米安环:任意两环并不相扣,三环却锁在一起;剪断任意一个,其余两个立刻散开",
-        26, S.h - 26, "#dbe2ff", 16);
+      const cols = ["#f87171", "#4ade80", "#60a5fa"], hues = [0, 140, 215];
+      const names = ["红环(xy 平面)", "绿环(yz 平面)", "蓝环(zx 平面)"];
+      for (let i = 0; i < 3; i++) {
+        H.tube(mk(i), 110, .085, scale, () => hues[i], 10);
+        beads(S, H, mk(i), 12, scale, cols[i], .05 + i * .012, i * .33);
+      }
+      const qc = H.proj([0, 0, 0], scale);
+      H.halo(qc[0], qc[1], 60 + 12 * Math.sin(S.t * 2), "#ffe9bd", .35);
+      H.legend(names.map((n, i) => [cols[i], n]));
+      H.caption(`两两环绕数 lk = 0,三重 Massey 乘积 ≠ 0   (椭圆短半轴 ${e.toFixed(2)})`,
+        "任意两环不相扣,三环却锁死;剪断任意一个,其余立刻散开");
     },
     boySurface(S, H) {
-      const umax = Math.PI * S.p;
-      H.surface((u, v) => {
+      const umax = Math.PI * S.p, scale = Math.min(S.w, S.h) * .34;
+      const fn = (u, v) => {
         const den = Math.SQRT2 - Math.sin(2 * u) * Math.sin(3 * v);
         const x = 2 / 3 * Math.cos(u) * (Math.cos(u) * Math.cos(2 * v)
           + Math.SQRT2 * Math.sin(u) * Math.cos(v)) / den;
         const y = 2 / 3 * Math.cos(u) * (Math.cos(u) * Math.sin(2 * v)
           - Math.SQRT2 * Math.sin(u) * Math.sin(v)) / den;
         const z = Math.SQRT2 * Math.cos(u) * Math.cos(u) / den;
-        return [x * 1.5, (z - .62) * 1.5, y * 1.5, 275 + v * 26];
-      }, 70, 70, Math.min(S.w, S.h) * .34,
-        { u0: 0, u1: umax, v0: 0, v1: Math.PI, sat: 70 });
-      H.label("博伊曲面:实射影平面 RP² 在三维空间中的浸入,三重自交点是它的标志",
-        26, S.h - 26, "#e9d5ff", 16);
+        return [x * 1.5, (z - .62) * 1.5, y * 1.5, 272 + v * 28];
+      };
+      H.surface(fn, 62, 62, scale, { u0: 0, u1: umax, v0: 0, v1: Math.PI, sat: 72 });
+      curveFamily(S, H, (c, s) => fn(c, s), [.5, 1.0, 1.5], [0, Math.PI], scale, "#e9d5ff", 1.3, .45);
+      curveFamily(S, H, (c, s) => fn(s, c), [.8, 1.57, 2.36], [0, umax], scale, "#f0abfc", 1.3, .4);
+      beads(S, H, s => fn(umax * .62, s * Math.PI), 14, scale, "#fde68a", .05);
+      H.legend([["#c084fc", "RP² 的浸入像"], ["#fde68a", "面上流动粒子"]]);
+      H.caption(`博伊曲面:实射影平面 RP² ↪ ℝ³   (展开 ${(S.p * 100).toFixed(0)}%)`,
+        "自交线与三重自交点是标志;χ(RP²) = 1,不可定向、无边界");
     },
     intersecting(S, H) {
       const scale = Math.min(S.w, S.h) * .30, off = S.p;
       H.surface((u, v) => [1.12 * Math.sin(v) * Math.cos(u), 1.12 * Math.cos(v),
-                            1.12 * Math.sin(v) * Math.sin(u), 205],
-        56, 34, scale, { sat: 62, alpha: .40 });
+                            1.12 * Math.sin(v) * Math.sin(u), 202],
+        52, 32, scale, { sat: 64, alpha: .38, wire: true });
       const torusPt = (u, v) => [
         (1.05 + .46 * Math.cos(v)) * Math.cos(u) + off,
         .46 * Math.sin(v),
         (1.05 + .46 * Math.cos(v)) * Math.sin(u)];
-      H.surface((u, v) => [...torusPt(u, v), 330], 64, 28, scale, { sat: 72, alpha: .48 });
+      H.surface((u, v) => [...torusPt(u, v), 328], 60, 26, scale,
+        { sat: 74, alpha: .46, wire: true });
       const hits = [];
-      for (let i = 0; i < 220; i++) for (let j = 0; j < 90; j++) {
-        const p = torusPt(i / 220 * TAU, j / 90 * TAU);
-        if (Math.abs(Math.hypot(...p) - 1.12) < .022) hits.push(p);
+      for (let i = 0; i < 240; i++) for (let j = 0; j < 100; j++) {
+        const p = torusPt(i / 240 * TAU, j / 100 * TAU);
+        if (Math.abs(Math.hypot(...p) - 1.12) < .02) hits.push(p);
       }
-      H.dots3(hits, scale, "#fbbf24", 2.6);
-      H.label(`球面与环面相交:金色点满足 F=G=0,交线随环面偏移 ${off.toFixed(2)} 而生灭`,
-        26, S.h - 26, "#fde68a", 16);
+      const pulse = 2.4 + .9 * Math.sin(S.t * 3);
+      H.dots3(hits, scale, "#f59e0b", pulse + 1.6);
+      H.dots3(hits, scale, "#fff7e0", pulse);
+      beads(S, H, s => torusPt(s * TAU, .8), 14, scale, "#f9a8d4", .05);
+      H.legend([["#38bdf8", "球面 F = 0"], ["#e879f9", "环面 G = 0"], ["#fbbf24", "交线 F = G = 0"]]);
+      H.caption(`环面偏移 d = ${off.toFixed(2)} · 交线采样点 ${hits.length} 个`,
+        "两曲面横截相交,交线随偏移生灭、分合(隐函数定理)");
     },
     eulerChar(S, H) {
       const idx = clamp(Math.round(S.p), 0, 4);
@@ -444,12 +727,16 @@ window.SCENES = window.SCENES || {};
         }
         faces = [];
       }
-      const edgeSet = new Set();
-      if (faces.length) for (const f of faces)
+      const edgeSet = new Set(), edgeFaces = new Map();
+      if (faces.length) faces.forEach((f, fi) => {
         for (let i = 0; i < f.length; i++) {
           const a = f[i], b = f[(i + 1) % f.length];
-          edgeSet.add(Math.min(a,b) + "-" + Math.max(a,b));
+          const key = Math.min(a,b) + "-" + Math.max(a,b);
+          edgeSet.add(key);
+          if (!edgeFaces.has(key)) edgeFaces.set(key, []);
+          edgeFaces.get(key).push(fi);
         }
+      });
       else {
         let minD = 1e9;
         for (let i = 0; i < verts.length; i++) for (let j = i + 1; j < verts.length; j++)
@@ -458,101 +745,166 @@ window.SCENES = window.SCENES || {};
           if (Math.hypot(...verts[i].map((x, m) => x - verts[j][m])) < minD * 1.1)
             edgeSet.add(i + "-" + j);
       }
-      const scale = Math.min(S.w, S.h) * .32;
+      const scale = Math.min(S.w, S.h) * .32, g = c2();
+      /* 内接对偶多面体(面心连线) */
+      if (faces.length) {
+        const cent = faces.map(f => {
+          const c = [0, 0, 0];
+          f.forEach(vi => { c[0] += verts[vi][0]; c[1] += verts[vi][1]; c[2] += verts[vi][2]; });
+          return c.map(v => v / f.length * .66);
+        });
+        for (const [, fl] of edgeFaces)
+          if (fl.length === 2) H.line3(cent[fl[0]], cent[fl[1]], scale, "#fbbf24", 1.5, .55);
+        H.dots3(cent, scale, "#fde68a", 2.6);
+      }
       const sorted = faces.map(f => ({
         f, depth: f.reduce((s, i) => s + H.proj(verts[i], scale)[2], 0) / f.length
       })).sort((a, b) => a.depth - b.depth);
-      const g = c2();
       sorted.forEach(({ f }, fi) => {
         g.save(); g.beginPath();
         f.forEach((vi, i) => { const q = H.proj(verts[vi], scale);
           i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); });
         g.closePath();
-        g.fillStyle = hsl(200 + fi * 13, 74, 42, .82); g.fill();
-        g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 1.4; g.stroke();
+        const grad = g.createLinearGradient(S.w * .3, S.h * .2, S.w * .7, S.h * .8);
+        grad.addColorStop(0, hsl(195 + fi * 13, 82, 52, .8));
+        grad.addColorStop(1, hsl(250 + fi * 13, 78, 34, .8));
+        g.fillStyle = grad; g.fill();
+        g.strokeStyle = "rgba(255,255,255,.65)"; g.lineWidth = 1.5; g.stroke();
         g.restore();
       });
-      if (!faces.length) for (const e of edgeSet) {
+      for (const e of edgeSet) {
         const [i, j] = e.split("-").map(Number);
-        H.line3(verts[i], verts[j], scale, "#7dd3fc", 2.2, .9);
+        H.line3(verts[i], verts[j], scale, "#bae6fd", faces.length ? 1.2 : 2.4, .8);
       }
-      H.dots3(verts, scale, "#fff7e0", 3.6);
+      for (const v of verts) {
+        const q = H.proj(v, scale);
+        H.halo(q[0], q[1], 20, "#ffe9bd", .4);
+      }
+      H.dots3(verts, scale, "#fff7e0", 3.8);
       const V = verts.length, E = edgeSet.size, F = idx === 4 ? 12 : faces.length;
-      H.label(`${name}:V=${V}, E=${E}, F=${F},欧拉示性数 χ=V−E+F=${V - E + F}`,
-        26, S.h - 26, "#ffe9bd", 18);
+      H.legend([["#7dd3fc", name], ["#fbbf24", "对偶多面体(面心)"], ["#fff7e0", "顶点"]]);
+      H.caption(`${name}:V = ${V}, E = ${E}, F = ${F}  →  χ = V − E + F = ${V - E + F}`,
+        "五种柏拉图立体共享同一拓扑不变量 χ(S²) = 2");
     },
     poincare(S, H) {
       const m = .5 - .5 * Math.cos(S.t * .4);
-      const rough = (1 - m) * S.p;
-      H.surface((u, v) => {
+      const rough = (1 - m) * S.p, scale = Math.min(S.w, S.h) * .32;
+      const fn = (u, v) => {
         const r = 1.18 * (1 + rough * .30 * Math.sin(3 * u + 1.3) * Math.sin(4 * v)
           + rough * .16 * Math.sin(7 * u) * Math.cos(5 * v));
         return [r * Math.sin(v) * Math.cos(u), r * Math.cos(v),
-                r * Math.sin(v) * Math.sin(u), 215 - m * 60 + v * 14];
-      }, 72, 44, Math.min(S.w, S.h) * .32, { sat: 72 });
-      const loopR = 1.24 * (1 - m * .72), pts = [];
+                r * Math.sin(v) * Math.sin(u), 212 - m * 58 + v * 14];
+      };
+      H.surface(fn, 64, 40, scale, { sat: 74, wire: true });
+      const loopR = 1.26 * (1 - m * .74), pts = [];
       for (let i = 0; i <= 90; i++) {
         const a = i / 90 * TAU;
         pts.push([loopR * Math.cos(a), .55 + .1 * Math.sin(2 * a), loopR * Math.sin(a)]);
       }
-      H.glowPoly3(pts, Math.min(S.w, S.h) * .32, "#fbbf24", 2.6, true);
-      H.label("庞加莱猜想直觉:单连通的三维闭流形必同胚于 S³;Ricci 流把凹凸磨平(Perelman)",
-        26, S.h - 26, "#dbe2ff", 16);
+      H.glowPoly3(pts, scale, "#fbbf24", 2.6, true);
+      beads(S, H, s => {
+        const a = s * TAU;
+        return [loopR * Math.cos(a), .55 + .1 * Math.sin(2 * a), loopR * Math.sin(a)];
+      }, 12, scale, "#fde68a", .07);
+      H.legend([["#fbbf24", "可收缩的闭环(π₁ = 0)"], ["#7dd3fc", "Ricci 流磨平中"]]);
+      H.caption(`Ricci 流 ∂g/∂t = −2 Ric · 磨平进度 ${(m * 100).toFixed(0)}%`,
+        "单连通三维闭流形必同胚于 S³(Perelman,2003)");
     },
     eulerIdentity(S, H) {
       const th = S.p + S.t * .45;
-      const R = Math.min(S.h * .36, S.w * .30), cx = S.w * .42, cy = S.h / 2;
+      const R = Math.min(S.h * .34, S.w * .27), cx = S.w * .40, cy = S.h / 2;
       const g = c2();
+      H.halo(cx, cy, R * 1.5, "#1d4ed8", .30);
       g.save(); g.strokeStyle = "rgba(160,175,220,.35)"; g.lineWidth = 1.4;
-      g.beginPath(); g.moveTo(cx - R * 1.35, cy); g.lineTo(cx + R * 1.35, cy);
-      g.moveTo(cx, cy - R * 1.3); g.lineTo(cx, cy + R * 1.3); g.stroke();
-      g.strokeStyle = "#7dd3fc"; g.lineWidth = 2.4;
+      g.beginPath(); g.moveTo(cx - R * 1.4, cy); g.lineTo(cx + R * 1.95, cy);
+      g.moveTo(cx, cy - R * 1.32); g.lineTo(cx, cy + R * 1.32); g.stroke();
+      g.strokeStyle = "rgba(125,211,252,.9)"; g.lineWidth = 2.4;
+      g.shadowColor = "#38bdf8"; g.shadowBlur = 14;
       g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke(); g.restore();
+      /* e^{iθ} 已扫过的弧 */
+      const arcPts = [];
+      const thN = ((th % TAU) + TAU) % TAU;
+      for (let i = 0; i <= 80; i++) {
+        const a = thN * i / 80;
+        arcPts.push([cx + R * Math.cos(a), cy - R * Math.sin(a)]);
+      }
+      H.polyline2(arcPts, "#fbbf24", 4.2, .95, true);
+      /* 角度扇形 */
+      g.save(); g.fillStyle = "rgba(251,191,36,.14)";
+      g.beginPath(); g.moveTo(cx, cy);
+      g.arc(cx, cy, R * .34, 0, -thN, true); g.closePath(); g.fill(); g.restore();
       const p1 = [cx + R, cy];
       const pe = [cx + R * Math.cos(th), cy - R * Math.sin(th)];
       const sum = [pe[0] + R, pe[1]];
-      H.line2(cx, cy, p1[0], p1[1], "#4ade80", 3.4);
-      H.line2(cx, cy, pe[0], pe[1], "#fbbf24", 3.4);
-      H.line2(pe[0], pe[1], sum[0], sum[1], "rgba(74,222,128,.65)", 2.4);
+      /* 平行四边形填充 */
+      g.save(); g.fillStyle = "rgba(74,222,128,.10)";
+      g.beginPath(); g.moveTo(cx, cy); g.lineTo(p1[0], p1[1]);
+      g.lineTo(sum[0], sum[1]); g.lineTo(pe[0], pe[1]); g.closePath(); g.fill(); g.restore();
+      H.line2(cx, cy, p1[0], p1[1], "#4ade80", 3.6);
+      H.line2(cx, cy, pe[0], pe[1], "#fbbf24", 3.6);
+      H.line2(pe[0], pe[1], sum[0], sum[1], "rgba(74,222,128,.7)", 2.6);
+      H.line2(p1[0], p1[1], sum[0], sum[1], "rgba(251,191,36,.55)", 2.2);
+      /* 投影虚线 */
+      g.save(); g.strokeStyle = "rgba(219,226,255,.4)"; g.setLineDash([5, 5]); g.lineWidth = 1.3;
+      g.beginPath(); g.moveTo(pe[0], pe[1]); g.lineTo(pe[0], cy);
+      g.moveTo(pe[0], pe[1]); g.lineTo(cx, pe[1]); g.stroke(); g.restore();
+      H.dot2(cx, cy, 4.5, "#e6ecff");
       H.dot2(p1[0], p1[1], 6, "#4ade80");
+      H.halo(pe[0], pe[1], 34, "#fbbf24", .6);
       H.dot2(pe[0], pe[1], 7, "#fbbf24");
+      H.halo(sum[0], sum[1], 28, "#fb7185", .55);
       H.dot2(sum[0], sum[1], 6, "#fb7185");
       H.label("1", p1[0] + 10, p1[1] + 5, "#4ade80", 19);
       H.label("e^(iθ)", pe[0] + 12, pe[1] - 8, "#fde68a", 19);
       H.label("1+e^(iθ)", sum[0] + 10, sum[1] + 5, "#fda4af", 17);
-      const deg = ((th * 180 / Math.PI) % 360 + 360) % 360;
-      H.label(`θ = ${deg.toFixed(0)}°:当 θ=180° 时 e^(iπ)=−1,于是 e^(iπ)+1=0`,
-        26, S.h - 26, "#ffe9bd", 17);
+      H.label("θ", cx + R * .42 * Math.cos(thN / 2), cy - R * .42 * Math.sin(thN / 2) + 5, "#fde68a", 16);
+      const deg = thN * 180 / Math.PI;
+      H.legend([["#4ade80", "实轴上的 1"], ["#fbbf24", "e^(iθ) = cosθ + i·sinθ"], ["#fb7185", "向量和 1+e^(iθ)"]]);
+      H.caption(`θ = ${deg.toFixed(0)}° · e^(iθ) = ${Math.cos(th).toFixed(2)} ${Math.sin(th) >= 0 ? "+" : "−"} ${Math.abs(Math.sin(th)).toFixed(2)}i · |1+e^(iθ)| = ${(2 * Math.abs(Math.cos(th / 2))).toFixed(2)}`,
+        "θ = 180° 时 e^(iπ) = −1,于是 e^(iπ) + 1 = 0");
     },
     complexExp(S, H) {
       const range = S.p;
       const map = H.axes2(-3.4, 3.4, -2.6, 2.6);
+      /* 单位圆(竖线 x=0 的像) */
+      const circ = [];
+      for (let i = 0; i <= 120; i++) circ.push(map(Math.cos(i / 120 * TAU), Math.sin(i / 120 * TAU)));
+      H.polyline2(circ, "#ffffff", 2.2, .8, true);
       for (let k = -6; k <= 6; k++) {
         const y = k / 6 * range, pts = [];
-        for (let i = 0; i <= 120; i++) {
-          const x = lerp(-1.6, 1.25, i / 120);
+        for (let i = 0; i <= 110; i++) {
+          const x = lerp(-1.6, 1.25, i / 110);
           pts.push([Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)]);
         }
-        drawPath(map, pts, hsl(195 + k * 14, 86, 64), 2);
+        drawPath(map, pts, hsl(195 + k * 14, 88, 65), 2);
       }
       for (let k = 0; k <= 8; k++) {
         const x = lerp(-1.6, 1.25, k / 8), pts = [];
-        for (let i = 0; i <= 140; i++) {
-          const y = lerp(-range, range, i / 140);
+        for (let i = 0; i <= 130; i++) {
+          const y = lerp(-range, range, i / 130);
           pts.push([Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)]);
         }
-        drawPath(map, pts, hsl(32 + k * 9, 88, 62), 2);
+        drawPath(map, pts, hsl(32 + k * 9, 90, 63), 2);
+      }
+      /* 沿射线流动的点:z = x + i·y0,x 增大 */
+      for (let m = 0; m < 7; m++) {
+        const x = -1.6 + fract(S.t * .14 + m / 7) * 2.85, y0 = range * .55;
+        const w = [Math.exp(x) * Math.cos(y0), Math.exp(x) * Math.sin(y0)];
+        const [px, py] = map(w[0], w[1]);
+        H.dot2(px, py, 4.2, "#fde68a");
       }
       const zt = S.t * .5 % (range * 2) - range;
       const w = [Math.exp(.2) * Math.cos(zt), Math.exp(.2) * Math.sin(zt)];
       const [px, py] = map(w[0], w[1]);
-      H.dot2(px, py, 7, "#ffffff");
-      H.label("复指数把竖直条带卷成环面状的像:横线变射线,竖线变圆,e^(x+iy)=eˣ(cos y+i sin y)",
-        26, S.h - 24, "#dbe2ff", 15.5);
+      H.halo(px, py, 32, "#ffffff", .55);
+      H.dot2(px, py, 6.5, "#ffffff");
+      H.legend([["#38bdf8", "横线 y=const → 射线"], ["#fb923c", "竖线 x=const → 圆"], ["#ffffff", "单位圆 e^(iy)"]]);
+      H.caption(`z = 0.20 ${zt >= 0 ? "+" : "−"} ${Math.abs(zt).toFixed(2)}i  →  e^z = ${w[0].toFixed(2)} ${w[1] >= 0 ? "+" : "−"} ${Math.abs(w[1]).toFixed(2)}i`,
+        "e^(x+iy) = eˣ(cos y + i sin y):竖直条带被卷成环面状的像,周期 2πi");
     },
     domainColoring(S, H) {
       const n = Math.round(S.p);
-      H.pixels(280, 210, (u, v) => {
+      const rect = H.pixels(320, 240, (u, v) => {
         let x = (u - .5) * 3.8, y = (.5 - v) * 2.85;
         let fx = 1, fy = 0;
         for (let k = 0; k < n; k++) {
@@ -561,41 +913,82 @@ window.SCENES = window.SCENES || {};
         }
         fx -= 1;
         const mag = Math.hypot(fx, fy), phase = Math.atan2(fy, fx);
-        const contours = .72 + .28 * Math.sin(Math.log2(mag + 1e-9) * TAU);
-        const bright = clamp(.28 + .5 * Math.tanh(Math.log(mag + .12)), .08, .95) * contours;
-        return H.hsv(phase * 180 / Math.PI, .82, bright);
+        const contours = .70 + .30 * Math.sin(Math.log2(mag + 1e-9) * TAU);
+        const bright = clamp(.30 + .52 * Math.tanh(Math.log(mag + .12)), .08, .96) * contours;
+        return H.hsv(phase * 180 / Math.PI, .84, bright);
       }, "dc" + n);
-      H.label(`相位着色 f(z)=z^${n}−1:颜色=辐角,明暗=模的等高线;${n} 个零点处颜色汇聚`,
-        26, S.h - 24, "#dbe2ff", 16);
+      const [rx, ry, dw, dh] = rect;
+      const toPx = (x, y) => [rx + (x / 3.8 + .5) * dw, ry + (.5 - y / 2.85) * dh];
+      const g = c2();
+      g.save(); g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1.2;
+      g.strokeRect(rx, ry, dw, dh);
+      const [zx, zy] = toPx(0, 0);
+      g.setLineDash([5, 6]); g.strokeStyle = "rgba(255,255,255,.3)";
+      g.beginPath(); g.moveTo(rx, zy); g.lineTo(rx + dw, zy);
+      g.moveTo(zx, ry); g.lineTo(zx, ry + dh); g.stroke();
+      g.setLineDash([]);
+      g.beginPath(); g.ellipse(zx, zy, dw / 3.8, dh / 2.85, 0, 0, TAU);
+      g.strokeStyle = "rgba(255,255,255,.55)"; g.stroke(); g.restore();
+      /* n 个单位根标记 */
+      for (let k = 0; k < n; k++) {
+        const a = TAU * k / n;
+        const [px, py] = toPx(Math.cos(a), Math.sin(a));
+        H.halo(px, py, 22 + 5 * Math.sin(S.t * 3 + k), "#ffffff", .5);
+        H.dot2(px, py, 4.6, "#ffffff");
+        H.label("ζ" + k, px + 9, py - 7, "#ffffff", 13);
+      }
+      /* 相位色轮图例 */
+      const wx = S.w - 74, wy = 108;
+      for (let i = 0; i < 36; i++) {
+        const a0 = i / 36 * TAU;
+        g.save(); g.fillStyle = hsl(i * 10, 85, 58);
+        g.beginPath(); g.moveTo(wx, wy);
+        g.arc(wx, wy, 30, a0, a0 + TAU / 36 + .02); g.closePath(); g.fill(); g.restore();
+      }
+      g.save(); g.fillStyle = "rgba(6,9,22,.85)";
+      g.beginPath(); g.arc(wx, wy, 15, 0, TAU); g.fill(); g.restore();
+      H.label("arg f", wx, wy + 4, "#e6ecff", 11.5, "center");
+      H.caption(`f(z) = z^${n} − 1 · ${n} 个零点 = ${n} 次单位根`,
+        "颜色 = 辐角 arg f(z),明暗环 = 模 |f(z)| 的 2 的幂等高线");
     },
     zeta(S, H) {
       const tMax = S.p;
-      const map = H.axes2(0, tMax, 0, 3.4);
-      H.plot(map, t => {
-        const [re, im] = zetaHalf(t);
-        return Math.hypot(re, im);
-      }, 0, tMax, "#7dd3fc", 2.6, 420);
-      H.label("|ζ(1/2+it)|", 66, 52, "#bae6fd", 19);
+      const { map, tc, val } = drawZeta(S, H, tMax, "#38bdf8", "zeta");
+      const zeros = [14.134725, 21.022040, 25.010858, 30.424876, 32.935062,
+        37.586178, 40.918719, 43.327073, 48.005151, 49.773832];
+      const shown = zeros.filter(z => z < tMax);
+      for (const z of shown) {
+        const [x, y] = map(z, 0);
+        H.halo(x, y, 20 + 5 * Math.sin(S.t * 3 + z), "#fbbf24", .55);
+        H.dot2(x, y, 5, "#fbbf24");
+      }
+      H.label("|ζ(½+it)|", 66, 52, "#bae6fd", 19);
       H.label("t →", S.w - 80, S.h - 20, "#a7aecb", 15);
-      H.label("临界线上的 ζ 函数模长:每一次触到零轴,都是黎曼猜想的一个零点",
-        26, S.h - 24, "#dbe2ff", 16);
+      H.legend([["#38bdf8", "|ζ(½+it)|(Borwein 实算)"], ["#fbbf24", "零点:曲线触零处"]]);
+      H.caption(`扫描 t = ${tc.toFixed(2)} · |ζ(½+it)| = ${val.toFixed(3)}`,
+        `临界线上每一次触零都是一个非平凡零点;本图内已知 ${shown.length} 个`);
     },
     zetaZeros(S, H) {
       const tMax = S.p;
       const zeros = [14.134725, 21.022040, 25.010858, 30.424876, 32.935062,
         37.586178, 40.918719, 43.327073, 48.005151, 49.773832];
-      const map = H.axes2(0, tMax, 0, 3.2);
-      H.plot(map, t => {
-        const [re, im] = zetaHalf(t);
-        return Math.hypot(re, im);
-      }, 0, tMax, "#c084fc", 2.6, 480);
-      zeros.filter(z => z < tMax).forEach((z, i) => {
+      const { map, tc, val, base } = drawZeta(S, H, tMax, "#c084fc", "zz");
+      const shown = zeros.filter(z => z < tMax);
+      shown.forEach((z, i) => {
         const [x, y] = map(z, 0);
+        const g = c2();
+        g.save(); g.strokeStyle = "rgba(251,191,36,.4)"; g.setLineDash([4, 5]);
+        g.lineWidth = 1.2;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x, map(z, 3.0)[1]); g.stroke(); g.restore();
+        H.halo(x, y, 24 + 6 * Math.sin(S.t * 3 + i * 1.3), "#fbbf24", .6);
         H.dot2(x, y, 6, "#fbbf24");
-        H.label(z.toFixed(2), x, y + 24, "#fde68a", 12.5, "center");
+        H.label(z.toFixed(2), x, y + 26, "#fde68a", 12.5, "center");
+        H.label("γ" + (i + 1), x, map(z, 3.12)[1], "#e9d5ff", 13, "center");
       });
-      H.label("已知前十个非平凡零点全部落在 Re(s)=1/2 上;黎曼猜想断言无一例外",
-        26, 38, "#e9d5ff", 16.5);
+      H.label("Re(s) = ½", 66, 52, "#e9d5ff", 18);
+      H.legend([["#c084fc", "|ζ(½+it)|"], ["#fbbf24", "零点 ½+iγₙ"]]);
+      H.caption(`已显示 ${shown.length} 个零点 · 扫描 t = ${tc.toFixed(2)},|ζ| = ${val.toFixed(3)}`,
+        "前十个非平凡零点全在 Re(s)=½ 上;黎曼猜想断言无一例外");
     },
     primeSpiral(S, H) {
       const N = Math.round(S.p) | 1;
@@ -607,11 +1000,13 @@ window.SCENES = window.SCENES || {};
         const off = document.createElement("canvas");
         off.width = N; off.height = N;
         const g = off.getContext("2d");
-        g.fillStyle = "#05070f"; g.fillRect(0, 0, N, N);
-        let x = 0, y = 0, dx = 1, dy = 0, step = 1, done = 0, n = 1;
+        const bg = g.createRadialGradient(N/2, N/2, 4, N/2, N/2, N * .72);
+        bg.addColorStop(0, "#101736"); bg.addColorStop(1, "#04060f");
+        g.fillStyle = bg; g.fillRect(0, 0, N, N);
+        let x = 0, y = 0, dx = 1, dy = 0, step = 1, n = 1;
         const put = () => {
           if (sieve[n]) {
-            g.fillStyle = `hsl(${42 + (n % 90)},92%,64%)`;
+            g.fillStyle = `hsl(${40 + (n % 80)},94%,${58 + (n % 4) * 6}%)`;
             g.fillRect(x + (N - 1) / 2, (N - 1) / 2 - y, 1, 1);
           }
         };
@@ -626,30 +1021,66 @@ window.SCENES = window.SCENES || {};
         st.off = off;
         st.count = sieve.reduce((a, b) => a + b, 0);
       });
-      const size = Math.min(S.h - 110, S.w - 120);
-      const g = c2(); g.save(); g.imageSmoothingEnabled = false;
-      g.drawImage(st.off, (S.w - size) / 2, 36, size, size); g.restore();
-      H.label(`乌拉姆素数螺旋 ${N}×${N}:共 ${st.count} 个素数,斜线上的富集至今没有完全解释`,
-        26, S.h - 24, "#fde68a", 16);
+      const size = Math.min(S.h - 130, S.w - 190);
+      const ox = (S.w - size) / 2, oy = 30, g = c2();
+      g.save(); g.shadowColor = "rgba(251,191,36,.45)"; g.shadowBlur = 30;
+      g.imageSmoothingEnabled = false;
+      g.drawImage(st.off, ox, oy, size, size); g.restore();
+      /* 对角富集引导线 */
+      g.save(); g.strokeStyle = "rgba(251,191,36,.22)"; g.lineWidth = 1.4;
+      g.setLineDash([7, 7]);
+      g.beginPath();
+      g.moveTo(ox, oy); g.lineTo(ox + size, oy + size);
+      g.moveTo(ox + size, oy); g.lineTo(ox, oy + size);
+      g.stroke(); g.restore();
+      /* 扩张扫描环 */
+      const rr = fract(S.t * .12) * size * .52;
+      g.save(); g.strokeStyle = "rgba(125,211,252,.75)"; g.lineWidth = 2;
+      g.shadowColor = "#38bdf8"; g.shadowBlur = 12;
+      g.strokeRect(ox + size / 2 - rr, oy + size / 2 - rr, rr * 2, rr * 2);
+      g.restore();
+      H.dot2(ox + size / 2, oy + size / 2, 4.5, "#ffffff");
+      H.label("1", ox + size / 2 + 9, oy + size / 2 + 4, "#ffffff", 13);
+      const approx = N * N / Math.log(N * N);
+      H.legend([["#fbbf24", "素数"], ["#38bdf8", "扩张的奇数方框"]]);
+      H.caption(`乌拉姆螺旋 ${N}×${N} · π(${N}²) = ${st.count} 个素数`,
+        `素数定理估计 N²/ln(N²) ≈ ${approx.toFixed(0)};对角线富集至今未完全解释`);
     },
     logSurface(S, H) {
-      const sheets = S.p;
-      H.surface((u, v) => {
+      const sheets = S.p, scale = Math.min(S.w, S.h) * .30;
+      const fn = (u, v) => {
         const r = lerp(.14, 1.55, v), th = u;
         return [r * Math.cos(th), th * .30, r * Math.sin(th),
-                190 + Math.floor((th + sheets * Math.PI) / TAU) * 52];
-      }, 150, 16, Math.min(S.w, S.h) * .30,
-        { u0: -sheets * Math.PI, u1: sheets * Math.PI, v0: 0, v1: 1, sat: 78 });
-      H.label("复对数的黎曼曲面:绕原点一圈,log z 的虚部增加 2π,永不回到同一层",
-        26, S.h - 26, "#bae6fd", 16);
+                188 + Math.floor((th + sheets * Math.PI) / TAU) * 54];
+      };
+      H.surface(fn, 150, 16, scale,
+        { u0: -sheets * Math.PI, u1: sheets * Math.PI, v0: 0, v1: 1, sat: 80, wire: true });
+      /* 每层外缘螺旋 */
+      const rim = [];
+      for (let i = 0; i <= 260; i++) rim.push(fn(lerp(-sheets * Math.PI, sheets * Math.PI, i / 260), 1));
+      H.glowPoly3(rim, scale, "#fde68a", 2.0);
+      /* 支割线 θ=0 高亮 */
+      const cut = [];
+      for (let i = 0; i <= 30; i++) cut.push(fn(0, i / 30));
+      H.glowPoly3(cut, scale, "#fb7185", 2.4);
+      /* 绕行点:θ 持续增大,永不回到同一层 */
+      const th = -sheets * Math.PI + fract(S.t * .07) * sheets * TAU;
+      const P = fn(th, .72), q = H.proj(P, scale);
+      H.halo(q[0], q[1], 30, "#ffffff", .55);
+      H.dots3([P], scale, "#ffffff", 4.6);
+      const sheetIdx = Math.floor((th + Math.PI) / TAU);
+      H.legend([["#fde68a", "外缘螺旋"], ["#fb7185", "支割线 arg z = 0"], ["#ffffff", "绕行点"]]);
+      H.caption(`log z = ln r + iθ · 当前 θ = ${th.toFixed(2)} rad(第 ${sheetIdx} 层)`,
+        "绕原点一圈 θ 增加 2π,登上新的一层,永不回到原处");
     },
     mobiusTransform(S, H) {
       const a = S.p;
       const A = [Math.cos(a), Math.sin(a)], B = [.42, .1];
       const C = [.34 * Math.cos(-a), .34 * Math.sin(-a)], D = [1, 0];
+      const mul = (p, q) => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]];
       const mapW = z => {
-        const num = [A[0] * z[0] - A[1] * z[1] + B[0], A[0] * z[1] + A[1] * z[0] + B[1]];
-        const den = [C[0] * z[0] - C[1] * z[1] + D[0], C[0] * z[1] + C[1] * z[0] + D[1]];
+        const num = [mul(A, z)[0] + B[0], mul(A, z)[1] + B[1]];
+        const den = [mul(C, z)[0] + D[0], mul(C, z)[1] + D[1]];
         const dd = den[0] * den[0] + den[1] * den[1];
         return [(num[0] * den[0] + num[1] * den[1]) / dd,
                 (num[1] * den[0] - num[0] * den[1]) / dd];
@@ -661,68 +1092,178 @@ window.SCENES = window.SCENES || {};
           const s = lerp(-2.4, 2.4, i / 130);
           ptsH.push(mapW([s, k * .45])); ptsV.push(mapW([k * .45, s]));
         }
-        drawPath(map, ptsH, hsl(200 + k * 16, 85, 64), 2);
-        drawPath(map, ptsV, hsl(30 + k * 13, 88, 62), 2);
+        drawPath(map, ptsH, hsl(200 + k * 16, 86, 65), 2);
+        drawPath(map, ptsV, hsl(30 + k * 13, 90, 63), 2);
       }
-      H.label("莫比乌斯变换把圆与直线仍映为圆与直线,并保持角度(共形)",
-        26, S.h - 24, "#dbe2ff", 16);
+      /* 单位圆的像(仍是圆) */
+      const circImg = [];
+      for (let i = 0; i <= 160; i++) {
+        const t = i / 160 * TAU;
+        circImg.push(mapW([Math.cos(t), Math.sin(t)]));
+      }
+      drawPath(map, circImg, "#ffffff", 3.2);
+      const flowT = S.t * .8;
+      const fp = mapW([Math.cos(flowT), Math.sin(flowT)]);
+      const [fx, fy] = map(fp[0], fp[1]);
+      H.halo(fx, fy, 30, "#ffffff", .55);
+      H.dot2(fx, fy, 5.5, "#ffffff");
+      /* 极点 z = −D/C */
+      const pole = (() => {
+        const dd = C[0] * C[0] + C[1] * C[1];
+        return [-(D[0] * C[0] + D[1] * C[1]) / dd,
+                (D[0] * C[1] - D[1] * C[0]) / dd];
+      })();
+      if (Math.abs(pole[0]) < 2.6 && Math.abs(pole[1]) < 2) {
+        const [px, py] = map(pole[0], pole[1]);
+        H.halo(px, py, 26, "#fb7185", .6);
+        H.label("✕ 极点", px + 10, py + 4, "#fda4af", 14);
+      }
+      /* 不动点:Cz²+(D−A)z−B=0 */
+      const bb = [D[0] - A[0], D[1] - A[1]];
+      const disc = [bb[0] * bb[0] - bb[1] * bb[1] + 4 * (C[0] * B[0] - C[1] * B[1]),
+                    2 * bb[0] * bb[1] + 4 * (C[0] * B[1] + C[1] * B[0])];
+      const dr = Math.hypot(disc[0], disc[1]), da = Math.atan2(disc[1], disc[0]) / 2;
+      const sq = [Math.sqrt(dr) * Math.cos(da), Math.sqrt(dr) * Math.sin(da)];
+      for (const sgn of [1, -1]) {
+        const num = [-bb[0] + sgn * sq[0], -bb[1] + sgn * sq[1]];
+        const dd = 4 * (C[0] * C[0] + C[1] * C[1]);
+        const root = [(num[0] * 2 * C[0] + num[1] * 2 * C[1]) / dd,
+                      (num[1] * 2 * C[0] - num[0] * 2 * C[1]) / dd];
+        if (Math.abs(root[0]) < 2.6 && Math.abs(root[1]) < 2) {
+          const [px, py] = map(root[0], root[1]);
+          H.halo(px, py, 22, "#4ade80", .55);
+          H.dot2(px, py, 4.6, "#4ade80");
+        }
+      }
+      H.legend([["#38bdf8", "横线像"], ["#fb923c", "竖线像"], ["#ffffff", "单位圆像"],
+                ["#4ade80", "不动点"], ["#fb7185", "极点"]]);
+      H.caption(`w = (az+b)/(cz+d) · a = e^(i·${a.toFixed(2)})`,
+        "圆与直线仍映为圆与直线,且保持角度(共形);极点被送到无穷远");
     },
     gammaFn(S, H) {
       const xmax = S.p;
       const map = H.axes2(-4.6, xmax, -4.2, 6.2);
-      H.plot(map, x => clamp(gamma(x), -30, 30), -4.55, xmax, "#7dd3fc", 2.8, 760);
+      const st = H.once("gamma" + xmax.toFixed(2), st => {
+        st.pts = [];
+        const N = 900;
+        for (let i = 0; i <= N; i++) {
+          const x = lerp(-4.55, xmax, i / N);
+          st.pts.push([x, gamma(x)]);
+        }
+      });
+      /* 极点渐近线 */
+      const g = c2();
+      for (const px of [0, -1, -2, -3, -4]) {
+        const [ax] = map(px, 0);
+        g.save(); g.strokeStyle = "rgba(251,113,133,.5)"; g.setLineDash([5, 6]);
+        g.lineWidth = 1.4;
+        g.beginPath(); g.moveTo(ax, 30); g.lineTo(ax, S.h - 40); g.stroke(); g.restore();
+        H.label(String(px), ax, S.h - 22, "#fda4af", 13, "center");
+      }
+      /* 分段绘制(避开极点与越界) */
+      let run = [];
+      const flush = () => {
+        if (run.length > 1) H.polyline2(run, "#38bdf8", 2.8, 1, true);
+        run = [];
+      };
+      for (const [x, y] of st.pts) {
+        if (!isFinite(y) || Math.abs(y) > 7.5) { flush(); continue; }
+        run.push(map(x, clamp(y, -4.4, 6.4)));
+      }
+      flush();
+      /* 阶乘点与特殊值 */
       [1, 2, 3, 4, 5].forEach(n => {
         if (n > xmax) return;
         const [x, y] = map(n, gamma(n));
+        H.halo(x, y, 24, "#fbbf24", .55);
         H.dot2(x, y, 5.5, "#fbbf24");
-        H.label(`${n}!`, x + 8, y - 6, "#fde68a", 14);
+        H.label(`Γ(${n + 1})=${[1, 2, 6, 24, 120][n - 1]}`, x + 10, y - 8, "#fde68a", 14);
       });
-      H.label("伽马函数 Γ(x):阶乘的连续延拓,在 0,−1,−2,… 处有极点,Γ(n+1)=n!",
-        26, 38, "#bae6fd", 16.5);
+      const [hx, hy] = map(.5, Math.sqrt(Math.PI));
+      H.halo(hx, hy, 24, "#4ade80", .55);
+      H.dot2(hx, hy, 5.5, "#4ade80");
+      H.label("Γ(½)=√π", hx + 10, hy - 8, "#86efac", 14.5);
+      const [mx, my] = map(1.461632, 0.885603);
+      H.dot2(mx, my, 4.6, "#f0abfc");
+      H.label("最小值≈0.886", mx + 10, my + 18, "#f5d0fe", 13);
+      /* 扫描点沿正半轴 */
+      const xs = .15 + fract(S.t * .09) * Math.min(xmax - .2, 4.6);
+      const ys = gamma(xs);
+      if (ys < 6.4) {
+        const [px, py] = map(xs, ys);
+        H.halo(px, py, 28, "#ffffff", .5);
+        H.dot2(px, py, 5, "#ffffff");
+      }
+      H.legend([["#38bdf8", "Γ(x)"], ["#fbbf24", "阶乘点"], ["#fb7185", "极点渐近线"]]);
+      H.caption(`Γ(${xs.toFixed(2)}) = ${ys.toFixed(3)} · Γ(x+1) = x·Γ(x)`,
+        "阶乘的连续延拓:Γ(n+1) = n!,在 0,−1,−2,… 处有单极点");
     },
     fourierSeries(S, H) {
       const terms = Math.round(S.p);
-      const cx = S.w * .30, cy = S.h / 2, R = Math.min(S.h * .30, 210);
-      let x = cx, y = cy;
+      const cx = S.w * .28, cy = S.h / 2, R = Math.min(S.h * .30, 205);
       const g = c2();
+      H.halo(cx, cy, R * 1.45, "#1d4ed8", .28);
+      let x = cx, y = cy;
       for (let k = 0; k < terms; k++) {
         const n = 2 * k + 1;
         const r = R * 4 / (Math.PI * n);
         const ang = n * S.t * 1.15;
-        g.save(); g.strokeStyle = "rgba(160,175,220,.4)"; g.lineWidth = 1.2;
+        g.save(); g.strokeStyle = hsl(200 + k * 22, 85, 68, .4); g.lineWidth = 1.3;
         g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.restore();
         const nx = x + r * Math.cos(ang), ny = y - r * Math.sin(ang);
-        H.line2(x, y, nx, ny, hsl(200 + k * 22, 88, 68), 2.2);
+        H.line2(x, y, nx, ny, hsl(200 + k * 22, 92, 70), 2.4);
+        H.dot2(nx, ny, 3.2, hsl(200 + k * 22, 92, 76), false);
         x = nx; y = ny;
       }
+      H.halo(x, y, 30, "#ffffff", .55);
       H.dot2(x, y, 6, "#ffffff");
       const st = H.once("fourier", st => { st.trace = []; });
       if (S.playing) { st.trace.unshift(y); if (st.trace.length > 340) st.trace.pop(); }
-      const tx = S.w * .56;
-      H.line2(x, y, tx, y, "rgba(255,255,255,.4)", 1.4);
-      g.save(); g.strokeStyle = "#fbbf24"; g.lineWidth = 2.8; g.beginPath();
-      st.trace.forEach((v, i) => {
-        const px = tx + i * 1.55;
-        i ? g.lineTo(px, v) : g.moveTo(px, v);
-      });
+      const tx = S.w * .54;
+      /* 目标方波(虚线) */
+      g.save(); g.strokeStyle = "rgba(219,226,255,.45)"; g.setLineDash([6, 6]);
+      g.lineWidth = 1.6; g.beginPath();
+      const amp = R * .96;
+      for (let i = 0; i < 340; i++) {
+        const phase = S.t * 1.15 - i * (1.15 / 60);
+        const sq = Math.sign(Math.sin(phase)) || 1;
+        const px = tx + i * 1.55, py = cy - sq * amp;
+        i ? g.lineTo(px, py) : g.moveTo(px, py);
+      }
       g.stroke(); g.restore();
-      H.label(`${terms} 个奇次谐波的旋转圆叠加,逼近方波:吉布斯现象在跳变处留下过冲`,
-        26, S.h - 26, "#fde68a", 16);
+      H.line2(x, y, tx, y, "rgba(255,255,255,.45)", 1.5);
+      /* 轨迹渐变描边 */
+      const K = 10, seg = Math.ceil(st.trace.length / K) || 1;
+      for (let k = 0; k < K; k++) {
+        const part = [];
+        for (let i = k * seg; i < Math.min(st.trace.length, (k + 1) * seg + 1); i++)
+          part.push([tx + i * 1.55, st.trace[i]]);
+        H.polyline2(part, hsl(42 - k * 2, 95, 62), 2.9, 1 - k / K * .75, k === 0);
+      }
+      const partial = (cy - y) / (R * 4 / Math.PI) * (Math.PI / 4);
+      H.legend([["#38bdf8", "奇次谐波旋转圆"], ["#fbbf24", "部分和轨迹"], ["#dbe2ff", "目标方波"]]);
+      H.caption(`${terms} 个奇次谐波 · 部分和 ≈ ${partial.toFixed(3)}(方波幅值 ±1)`,
+        "f(t) = (4/π)Σ sin((2k−1)t)/(2k−1);跳变处吉布斯过冲 ≈ 8.95%");
     },
   });
 
   function drawPath(map, pts, color, width) {
     const g = c2();
-    g.save(); g.strokeStyle = color; g.lineWidth = width; g.lineJoin = "round";
-    g.beginPath(); let pen = false;
-    for (const p of pts) {
-      if (!isFinite(p[0]) || !isFinite(p[1]) || Math.abs(p[0]) > 30 || Math.abs(p[1]) > 30) {
-        pen = false; continue;
+    const stroke = (w, alpha) => {
+      g.save(); g.globalAlpha = alpha; g.strokeStyle = color;
+      g.lineWidth = w; g.lineJoin = "round"; g.lineCap = "round";
+      g.beginPath(); let pen = false;
+      for (const p of pts) {
+        if (!isFinite(p[0]) || !isFinite(p[1]) || Math.abs(p[0]) > 30 || Math.abs(p[1]) > 30) {
+          pen = false; continue;
+        }
+        const [px, py] = map(p[0], p[1]);
+        pen ? g.lineTo(px, py) : g.moveTo(px, py); pen = true;
       }
-      const [px, py] = map(p[0], p[1]);
-      pen ? g.lineTo(px, py) : g.moveTo(px, py); pen = true;
-    }
-    g.stroke(); g.restore();
+      g.stroke(); g.restore();
+    };
+    stroke(width * 3.1, .15);
+    stroke(width, .95);
   }
 })();
 
@@ -771,10 +1312,17 @@ const ctx = canvas.getContext("2d");
 const S = {
   t: 0, playing: true, speed: 1, p: CFG.param.def,
   rotX: -0.48, rotY: 0.62, state: {}, w: 960, h: 600, dpr: 1, frame: 0,
+  autoRot: true, lastDrag: -1e9,
 };
+const hexRgb = hx => { const n = parseInt((hx || "#7dd3fc").slice(1), 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const COL = { c1: hexRgb(CFG.colors && CFG.colors.c1),
+              c2: hexRgb(CFG.colors && CFG.colors.c2),
+              c3: hexRgb(CFG.colors && CFG.colors.c3) };
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 function resize() {
   const r = canvas.getBoundingClientRect();
-  S.dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  S.dpr = Math.min(window.devicePixelRatio || 1, 2);
   S.w = Math.max(320, r.width); S.h = Math.max(300, r.height);
   canvas.width = Math.round(S.w * S.dpr); canvas.height = Math.round(S.h * S.dpr);
 }
@@ -784,6 +1332,7 @@ let dragging = false, lastX = 0, lastY = 0;
 canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener("pointermove", e => {
   if (!dragging) return;
+  S.lastDrag = performance.now();
   S.rotY += (e.clientX - lastX) * 0.008;
   S.rotX = clamp(S.rotX + (e.clientY - lastY) * 0.008, -1.45, 1.45);
   lastX = e.clientX; lastY = e.clientY;
@@ -793,18 +1342,37 @@ canvas.addEventListener("pointerup", () => dragging = false);
 /* ---------- 绘图助手 ---------- */
 const H = {
   clear() {
-    const g = ctx.createRadialGradient(S.w * .5, S.h * .46, 60, S.w * .5, S.h * .5, Math.max(S.w, S.h) * .78);
-    g.addColorStop(0, "#0b1026"); g.addColorStop(.55, "#060a1a"); g.addColorStop(1, "#03040a");
+    const g = ctx.createRadialGradient(S.w * .5, S.h * .44, 60, S.w * .5, S.h * .5, Math.max(S.w, S.h) * .8);
+    g.addColorStop(0, "#0c1230"); g.addColorStop(.55, "#060a1c"); g.addColorStop(1, "#02030a");
     ctx.fillStyle = g; ctx.fillRect(0, 0, S.w, S.h);
+    /* 缓慢漂移的主题色星云 */
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    const blobs = [[.22, .3, .52, COL.c2, .16, .05], [.8, .22, .46, COL.c1, .14, -.04],
+                   [.62, .88, .55, COL.c3, .07, .03], [.12, .85, .4, COL.c1, .09, -.06]];
+    for (const [fx, fy, fr, col, al, sp] of blobs) {
+      const bx = (fx + .05 * Math.sin(S.t * sp * 6.28 + fx * 9)) * S.w;
+      const by = (fy + .04 * Math.cos(S.t * sp * 6.28 + fy * 7)) * S.h;
+      const br = fr * Math.max(S.w, S.h);
+      const bg = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+      bg.addColorStop(0, rgba(col, al)); bg.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, S.w, S.h);
+    }
+    ctx.restore();
+    /* 星空(闪烁) */
     const rnd = mulberry(CFG.seed);
     ctx.save();
-    for (let i = 0; i < 130; i++) {
-      const x = rnd() * S.w, y = rnd() * S.h, r = rnd() * 1.3 + .3;
-      ctx.globalAlpha = .18 + rnd() * .5;
+    for (let i = 0; i < 170; i++) {
+      const x = rnd() * S.w, y = rnd() * S.h, r = rnd() * 1.35 + .3, ph = rnd() * TAU;
+      ctx.globalAlpha = .16 + rnd() * .5 * (0.72 + 0.28 * Math.sin(S.t * 1.7 + ph));
       ctx.fillStyle = rnd() < .25 ? "#ffe9bd" : "#cfe4ff";
       ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
     }
     ctx.restore();
+    /* 暗角 */
+    const vg = ctx.createRadialGradient(S.w / 2, S.h / 2, Math.min(S.w, S.h) * .42,
+                                        S.w / 2, S.h / 2, Math.max(S.w, S.h) * .78);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.5)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, S.w, S.h);
   },
   /* 3D 投影:先绕 Y 再绕 X,透视除法。scale 为世界单位→像素 */
   proj(pt, scale, cx = S.w / 2, cy = S.h / 2) {
@@ -868,8 +1436,9 @@ const H = {
       let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
       const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
       const diff = Math.abs(nx * light[0] + ny * light[1] + nz * light[2]);
+      const spec = Math.pow(diff, 6);
       const depth = (H.proj(a, scale)[2] + H.proj(c, scale)[2]) / 2;
-      quads.push({ pts: [a, b, c, d], depth, diff, h: a[3] !== undefined ? a[3] : hue + (opts.hueSpan || 0) * (i / nu) });
+      quads.push({ pts: [a, b, c, d], depth, diff, spec, h: a[3] !== undefined ? a[3] : hue + (opts.hueSpan || 0) * (i / nu) });
     }
     quads.sort((p, q) => p.depth - q.depth);
     ctx.save(); ctx.globalAlpha = alpha;
@@ -877,9 +1446,9 @@ const H = {
       ctx.beginPath();
       q.pts.forEach((p, i) => { const s = H.proj(p, scale); i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); });
       ctx.closePath();
-      ctx.fillStyle = hsl(q.h, sat, 16 + q.diff * 46);
+      ctx.fillStyle = hsl(q.h, Math.max(30, sat - q.spec * 34), 13 + q.diff * 44 + q.spec * 30);
       ctx.fill();
-      if (opts.wire) { ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = .6; ctx.stroke(); }
+      if (opts.wire) { ctx.strokeStyle = "rgba(255,255,255,.13)"; ctx.lineWidth = .6; ctx.stroke(); }
     }
     ctx.restore();
   },
@@ -924,7 +1493,11 @@ const H = {
     return map;
   },
   plot(map, fn, xmin, xmax, color, width = 2.6, n = 420) {
-    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round";
+    H.plotRaw(map, fn, xmin, xmax, color, width * 3.4, n, .16);
+    H.plotRaw(map, fn, xmin, xmax, color, width, n, 1);
+  },
+  plotRaw(map, fn, xmin, xmax, color, width, n, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round";
     ctx.beginPath(); let pen = false;
     for (let i = 0; i <= n; i++) {
       const x = lerp(xmin, xmax, i / n), y = fn(x);
@@ -981,6 +1554,67 @@ const H = {
     return [[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i % 6]
       .map(x => Math.round(clamp(x, 0, 1) * 255));
   },
+  /* 左下角读数面板:主读数 + 可选副行 */
+  caption(text, sub) {
+    ctx.save();
+    ctx.font = '600 17px Georgia,"Times New Roman",serif';
+    const w1 = ctx.measureText(text).width;
+    ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
+    const w2 = sub ? ctx.measureText(sub).width : 0;
+    const bw = Math.max(w1, w2) + 34, bh = sub ? 62 : 42;
+    const x = 18, y = S.h - bh - 18;
+    ctx.fillStyle = "rgba(6,9,22,.68)";
+    ctx.strokeStyle = rgba(COL.c3, .4); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 13); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = rgba(COL.c3, .95); ctx.fillRect(x, y + 10, 3, bh - 20);
+    ctx.font = '600 17px Georgia,"Times New Roman",serif';
+    ctx.fillStyle = "#ffe9bd"; ctx.textAlign = "left";
+    ctx.fillText(text, x + 18, y + 28);
+    if (sub) {
+      ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillStyle = "rgba(219,226,255,.85)";
+      ctx.fillText(sub, x + 18, y + 50);
+    }
+    ctx.restore();
+  },
+  /* 右上角小图例:items = [[颜色,文字],...] */
+  legend(items) {
+    ctx.save();
+    ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
+    const bw = Math.max(...items.map(it => ctx.measureText(it[1]).width)) + 52;
+    const bh = items.length * 24 + 18, x = S.w - bw - 18, y = 52;
+    ctx.fillStyle = "rgba(6,9,22,.6)";
+    ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 12); ctx.fill(); ctx.stroke();
+    items.forEach((it, i) => {
+      ctx.fillStyle = it[0];
+      ctx.beginPath(); ctx.arc(x + 20, y + 22 + i * 24, 5, 0, TAU); ctx.fill();
+      ctx.fillStyle = "rgba(230,236,255,.92)";
+      ctx.fillText(it[1], x + 34, y + 27 + i * 24);
+    });
+    ctx.restore();
+  },
+  /* 2D 折线(像素坐标),可选辉光 */
+  polyline2(pts, color, width = 2.4, alpha = 1, glow = true) {
+    if (pts.length < 2) return;
+    const draw = (w, a) => {
+      ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = color;
+      ctx.lineWidth = w; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.beginPath();
+      pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.stroke(); ctx.restore();
+    };
+    if (glow) draw(width * 3.2, alpha * .18);
+    draw(width, alpha);
+  },
+  /* 呼吸光晕圆环 */
+  halo(x, y, r, color, alpha = .5) {
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    const g = ctx.createRadialGradient(x, y, r * .2, x, y, r);
+    g.addColorStop(0, color); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = alpha; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore();
+  },
   arrow2(x, y, dx, dy, color, width = 1.8) {
     const len = Math.hypot(dx, dy); if (len < 1e-6) return;
     const ux = dx / len, uy = dy / len;
@@ -1008,6 +1642,12 @@ $("btnPlay").addEventListener("click", () => {
   $("btnPlay").textContent = S.playing ? "⏸ 暂停" : "▶ 播放";
 });
 $("btnRestart").addEventListener("click", () => { S.t = 0; S.state = {}; });
+const btnSpin = $("btnSpin");
+if (btnSpin) btnSpin.addEventListener("click", () => {
+  S.autoRot = !S.autoRot;
+  btnSpin.classList.toggle("off", !S.autoRot);
+  btnSpin.textContent = S.autoRot ? "⟳ 自动旋转" : "⟳ 已静止";
+});
 $("btnFull").addEventListener("click", () => {
   const box = document.querySelector(".stagebox");
   if (document.fullscreenElement) document.exitFullscreen();
@@ -1023,6 +1663,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min((now - last) / 1000, .05); last = now;
   if (S.playing) S.t += dt * S.speed;
+  if (S.autoRot && !dragging && now - S.lastDrag > 3500) S.rotY += dt * 0.1;
   S.frame++;
   ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
   H.clear();
