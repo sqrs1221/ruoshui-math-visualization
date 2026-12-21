@@ -165,7 +165,7 @@ def index_page(rows, css):
                 f'<div class="ti">{esc(row["title"])}</div>'
                 f'<div class="hk">{esc(row["hook"])}</div></a>')
         sections.append(
-            f'<section class="decade" style="--c1:{c1};--c3:{c3}">'
+            f'<section class="decade" id="decade{d+1}" style="--c1:{c1};--c3:{c3}">'
             f'<h2>EP{d*10+1:03d}–EP{d*10+10:03d} · {name}</h2>'
             f'<div class="sub">{sub}</div>'
             f'<div class="grid">{"".join(cards)}</div></section>')

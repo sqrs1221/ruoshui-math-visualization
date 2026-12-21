@@ -64,8 +64,15 @@ class HtmlPagesTests(unittest.TestCase):
 
     def test_index_links_every_episode(self):
         index = self.pages["index.html"]
-        for n in range(1, 101):
-            self.assertIn(f'href="EP{n:03d}.html"', index)
+        targets = re.findall(r'<a class="epcard" href="(EP[0-9]{3}\.html)(?:\?v=[a-zA-Z0-9]+)?"', index)
+        self.assertEqual(targets, [f"EP{n:03d}.html" for n in range(1, 101)])
+
+    def test_topic_navigation_has_ten_unique_targets(self):
+        index = self.pages["index.html"]
+        links = re.findall(r'href="#(decade[0-9]+)"', index)
+        targets = re.findall(r'<section class="decade" id="(decade[0-9]+)"', index)
+        self.assertEqual(links, [f"decade{n}" for n in range(1, 11)])
+        self.assertEqual(targets, links)
 
 
 if __name__ == "__main__":

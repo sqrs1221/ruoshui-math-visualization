@@ -429,3 +429,8 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.39 EP021 Blender 原生4K60及可恢复逐帧检查点
 
 基线 main b4766fc1f505857451f08aaa063fc95583cbc805。复验旧21秒原件与M2.38归档，不重渲；真Blender 4.3.2 Cycles/32 samples/8线程渲染21–22秒60张2160×3840原生帧，实际2帧停止再恢复58帧、总314.578秒。增加单写者原子检查点、job身份绑定、完整逐帧验证、保守原生render border及合成/同质join身份约束，阻止异后端混拼，QA色彩CLI支持全局参考帧偏移。旧全画幅同帧A/B Alpha逐像素一致、4个RGB像素最大差1码值，线程不同不宣称独立加速基准。45项局部回归、3条真实TeX编译及数学复验，真实1秒H.264/AAC编解码、PTS、颜色及3手机尺寸截图抽查；亮像素越界0，-16.33 LUFS-I片段略低于母版下限。原生透明帧60张分3 ZIP及主证据ZIP均实际校验，详见 [EP021 QA](../episodes/EP021/qa.md) 和 [清单](../episodes/EP021/manifest.json)。历史VTK 1260帧与新独立Blender 60帧不得合并冒称同质连续母版，正式0/5、0/100。Sculta/Manim、全长母版、真机及艺术验收仍未完成。
+
+
+## M2.40 EP021 手机尺寸排版改版与 Sculta 本地回归
+
+基线 main `cc3988a01496caf6b2060437461af030e185691e`。复用并改进已有引擎：强化参考轨迹和中文距离图的可读性、精简真实 TeX 依赖、在合成收据中加入公式 PDF 与日志散列。Blender Cycles 本地真实复渲 EP021 21–24 秒，540×960/60fps、有声、180 帧；实际数学与 TeX 回归通过，另核验一张原生 4K 合成静帧，部分原生帧凭据不计作片段。Sculta 0.4.7 对 EP001 单球严格导出并经 Blender 回读，仍非 EP021 全链。另修百集总览的 10 个主题跳转；51 项 Python 单测与 100 页 Canvas 桩运行通过，后者非真浏览器性能验收。详见 [EP021 QA](../episodes/EP021/qa.md)。未完成真机、Manim 正式合成、电影级艺术终审或同质 4K60 母版，正式 0/5、0/100。

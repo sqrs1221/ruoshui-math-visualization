@@ -67,14 +67,14 @@ def setup(width, fps, samples, coords):
     bg.inputs[1].default_value = .4
 
     mats = []
-    for name, col, strength in [('context',(.035,.16,.27),.32),
+    for name, col, strength in [('context',(.048,.20,.33),.52),
                                 ('cyan',(.04,.70,1),.7),('amber',(1,.35,.045),.7)]:
         m = material(name,col,.35)
         shader = m.node_tree.nodes['Principled BSDF']
         shader.inputs['Emission Color'].default_value = (*col,1)
         shader.inputs['Emission Strength'].default_value = strength
         mats.append(m)
-    context = curve(s,'reference trajectory 1',mats[0],.022)
+    context = curve(s,'reference trajectory 1',mats[0],.025)
     set_points(context,coords[::3,0])
     trails = [curve(s,'trail '+str(i),mats[i+1],.047) for i in range(2)]
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=16,radius=.12)

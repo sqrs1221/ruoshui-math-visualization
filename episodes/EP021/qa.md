@@ -147,3 +147,25 @@ python -m engine.qa_story --path renders/EP021_M238/composite-540/preview.mp4 --
 | 凭据 | 81项主ZIP和60张原生帧分3 ZIP，141项CRC校验通过；清单列文件名/大小/SHA256/区间，四包解压到同一根目录恢复。大文件会话交付，不进Git |
 
 视频SHA256 a63af353a259e51020f3ee6d6ae8270b6707b6430cfc2f9d5621a5d56cbaba9f。旧VTK连续原生4K仍1260/2700帧（21/45秒）；独立Blender段60/2700帧（1秒），两个互不重叠的工程段合计1320/2700（48.89%），但不同后端、构图/材质不能当作连续同质母版。正式标杆0/5，百集0/100。Sculta/Manim、全长同质Blender/正式声音、真机和艺术终审未完成；下一轮优先统一高质量Blender镜头语言和手机图表可读性、真实续渲，不降低标准。复现脚本、源快照、数学NPZ、实际试验日志及收据见凭据包；详见manifest。
+
+
+## M2.40 手机尺寸排版改版、真实 Blender 复渲与 Sculta 本地联通检查
+
+基线 main `cc3988a01496caf6b2060437461af030e185691e`。复用现有 RK4、镜头采样及 Cycles 透明几何入口，不改初值、参数、距离定义和时间映射。提亮参考轨迹并微增管径，重排距离图标签，增大字与曲线，区分图例和字幕，保留「三千弱水杂谈」水印。共享 TeX 编译器改为基本 article 的紧边界单页 PDF，仍用 pdfLaTeX；非空墨迹、缺字和触边检查失败即停止。没有改公式真源。
+
+- 实际本地 Blender 4.3.2 Cycles CPU/16 samples 复渲视频时间 [21,24) 秒的 180 张 540×960 原生帧（几何 217.904 秒），再合成独立 3 秒、60fps 的 H.264/AAC 预览。每帧几何凭据、透明边界、视频完整解码和帧时序通过；限定亮像素带横向越界 0 帧；-14.83 LUFS-I、-4.49 dBTP。三参考帧 BT.709 编码色彩比对通过，非校准显示验收。
+- 实际重新计算两条各 7001 个采样点的轨迹，步长 0.005；DOP853 独立参考仅比较模型时间 0–8，第一条轨迹最大误差约 4.95×10⁻⁵；不作长期轨迹精度或李雅普诺夫指数结论。真实编译本集 3 个最终图层及五个标杆目录的 19 条原始表达式。公式尺寸、PDF/PNG/日志散列见合成报告。51 项 Python 单测通过。
+- 手机尺寸验收：抽看最终编码的首、中、末三幅 360×640 截图及原生 4K 第 1320 帧的同尺寸缩图。公式、标注、图例、水印完整；参考双翼较清楚。未执行物理真机播放、校准显示、完整母版或 90 分艺术终审；距离轴仍是较小的辅助信息。
+- 本地实测 Sculta 0.4.7 对 EP001 球体严格导出 GLB 2.0，Blender 导入单网格，包围盒 1×1×1、中心为原点。该最小检查不代表 EP021 使用 Sculta。当前没有本地 Manim/EP021 合成通过的证据。
+- 原生试作以 32 samples 渲染，独立核验 2160×3840 第 1320 帧及合成静帧。凭据另存本轮 [22,22.5) 秒的部分渲染检查点（文件数见清单）；它不是完整的 30 帧片段，未计入连续 4K 进度。旧 VTK 的 21 秒与旧 Blender 的 1 秒也不与本轮改版混拼。正式进度仍为 0/5、0/100。
+
+复现（Linux，已配置 pdfLaTeX 格式、Pillow/NumPy/SciPy、FFmpeg 与思源同源 CJK 字体）：
+
+```sh
+python -m engine.lorenz --out renders/M240/trajectory.npz
+blender -b -t 5 --python-exit-code 1 -P engine/blender_lorenz.py -- --trajectory renders/M240/trajectory.npz --out renders/M240/geometry-540 --width 540 --fps 60 --samples 16 --interval 21 24 --border
+python -m engine.compose_lorenz_blender --geometry renders/M240/geometry-540 --trajectory renders/M240/trajectory.npz --out renders/M240/composite-final --video
+python -m engine.qa_story --path renders/M240/composite-final/preview.mp4 --width 540 --fps 60 --start 21 --end 24
+```
+
+4K 检查点：将所有证据分包恢复到同一根目录，使用同版本/构建、输入与 4 线程配置，执行同一 Blender 入口，参数为 `--out renders/M240/geometry-4k --width 2160 --fps 60 --samples 32 --interval 22 22.5 --border`；如计算或字节级来源不同，按检查点报错处理，不略过。媒体附件不上普通 Git。
