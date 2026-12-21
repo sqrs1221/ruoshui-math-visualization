@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EP098 傅里叶变换 · 数学视觉奇观</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <meta name="description" content="音乐怎样变成频谱？">
 <style>
 :root{--c1:#c084fc;--c2:#38bdf8;--c3:#fbbf24}
@@ -164,6 +166,17 @@ footer{margin-top:36px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
   .sliderbox{min-width:100%}
 }
 
+/* KaTeX 公式 */
+.formula .katex{font-size:1.12em;color:#ffedc4}
+.formula .katex-display{margin:.1em 0}
+.texrender{margin-top:14px;padding:16px 12px 10px;border-radius:14px;text-align:center;
+  background:linear-gradient(135deg,rgba(251,191,36,.09),rgba(5,8,18,.6) 60%);
+  border:1px solid color-mix(in srgb,var(--c3) 30%,transparent);
+  color:#ffedc4;overflow-x:auto;overflow-y:hidden}
+.texrender .katex{font-size:1.28em}
+.texrender .katex-display{margin:.15em 0}
+.katex{color:inherit}
+
 </style>
 </head>
 <body>
@@ -178,7 +191,7 @@ footer{margin-top:36px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
     <div class="kicker">EP098 · 数学终极奇观</div>
     <h1>傅里叶变换</h1>
     <div class="hook">音乐怎样变成频谱？</div>
-    <div class="formula">f̂(ξ) = ∫ f(t)e^(−2πiξt) dt</div>
+    <div class="formula tex" data-display="1" data-tex="\widehat f(\xi)=\int_{\mathbb R}f(t)e^{-2\pi i\xi t}dt">f̂(ξ) = ∫ f(t)e^(−2πiξt) dt</div>
   </header>
   <div class="stagebox">
     <canvas id="stage"></canvas>
@@ -200,7 +213,8 @@ footer{margin-top:36px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;l
     <div class="card"><h2>操作说明</h2><p>DFT 实算频谱,分离频率成分。</p></div>
     <div class="card"><h2>视觉设计</h2><p>原创波形分解成频谱和时频图</p></div>
     <div class="card"><h2>数学质检</h2><p>区分连续FT、DFT和STFT；采样率</p>
-      <p class="latex">总纲核心公式(LaTeX):$\widehat f(\xi)=\int_{\mathbb R}f(t)e^{-2\pi i\xi t}dt$</p></div>
+      <div class="texrender tex" data-display="1" data-tex="\widehat f(\xi)=\int_{\mathbb R}f(t)e^{-2\pi i\xi t}dt">f̂(ξ) = ∫ f(t)e^(−2πiξt) dt</div>
+      <p class="latex">LaTeX:$\widehat f(\xi)=\int_{\mathbb R}f(t)e^{-2\pi i\xi t}dt$</p></div>
   </div>
   <div class="pager"><a href="EP097.html">← EP097</a><a href="index.html">百集总览</a><a href="EP099.html">EP099 →</a></div>
   <footer>本页为真实数学计算的交互可视化(单文件、零外部依赖),内容依据仓库
@@ -2266,6 +2280,26 @@ function frame(now) {
 }
 resize();
 requestAnimationFrame(frame);
+
+/* LaTeX 公式在线渲染(KaTeX CDN);加载失败时保留文本公式回退 */
+(function renderTex() {
+  if (!document.querySelectorAll) return;
+  const els = document.querySelectorAll(".tex[data-tex]");
+  if (!els.length) return;
+  if (window.katex) {
+    els.forEach(el => {
+      try {
+        window.katex.render(el.dataset.tex, el, {
+          displayMode: el.dataset.display === "1",
+          throwOnError: false, errorColor: "#fca5a5", trust: false,
+        });
+      } catch (err) { /* 保留回退文本 */ }
+    });
+  } else if (document.readyState === "loading" || !renderTex._retried) {
+    renderTex._retried = true;
+    window.addEventListener("load", renderTex, { once: true });
+  }
+})();
 
 </script>
 </body>
