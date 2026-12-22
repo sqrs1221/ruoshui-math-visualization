@@ -4318,5 +4318,248 @@
       "canonical_pixel_format": "BGRA",
       "original_png_bytes_restored": false
     }
+  },
+  "native_ending_m253": {
+    "status": "NATIVE_ENDING_ENCODED_AND_CHECKED",
+    "source_interval": [
+      43,
+      45
+    ],
+    "frames": 120,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "evidence": {
+      "filename": "EP021_M253_片尾与恢复凭据.zip",
+      "bytes": 677975,
+      "sha256": "cc838a08d43c06a7ebc977b3756d66f3afaea62d5581bddeccc2302260fc528e"
+    },
+    "output": {
+      "filename": "EP021_M253_原生1080p60片尾.mp4",
+      "bytes": 769306,
+      "sha256": "427ed3132a8717a4610c61e1340f9995d9fa097f74923e50e24026f3d849b0ab"
+    },
+    "lossless_geometry": {
+      "parts": [
+        {
+          "file": "geometry-01.mkv",
+          "bytes": 12294287,
+          "sha256": "7f23926a23611cfa98f8ac81de0a3b558b2624f69752d9f02ea2d4c158282ea1",
+          "frames": 24,
+          "global_frames": [
+            2580,
+            2604
+          ]
+        },
+        {
+          "file": "geometry-02.mkv",
+          "bytes": 12383727,
+          "sha256": "c3b8e4370c0f71d38b1953fbe3ace53788d912fa220940405c338d407378a70e",
+          "frames": 24,
+          "global_frames": [
+            2604,
+            2628
+          ]
+        },
+        {
+          "file": "geometry-03.mkv",
+          "bytes": 12438864,
+          "sha256": "9ec194d1d2cc68625fdd974862b42d7c8d6d63a133a1f1cb58dbcf5c6f60e2af",
+          "frames": 24,
+          "global_frames": [
+            2628,
+            2652
+          ]
+        },
+        {
+          "file": "geometry-04.mkv",
+          "bytes": 12503730,
+          "sha256": "7ad995b762a678c35d3a3cf33d857538d6689dfafdc0f91829ccc5b77826af06",
+          "frames": 24,
+          "global_frames": [
+            2652,
+            2676
+          ]
+        },
+        {
+          "file": "geometry-05.mkv",
+          "bytes": 12566120,
+          "sha256": "b9b9014fec2379e8becbf55b18329d13cb1526a45fe6087e1a7358934e9efac5",
+          "frames": 24,
+          "global_frames": [
+            2676,
+            2700
+          ]
+        }
+      ],
+      "canonical_pixel_format": "BGRA",
+      "original_png_bytes_restored": false
+    },
+    "geometry_job_sha256": "7338d3476cc61c8234599a9b21996bed15af76d4d85a8d3191ca47f061594cc9",
+    "geometry_elapsed_seconds": 259.225,
+    "recovered_verified_frames": 495,
+    "sealed_verified_episode_frames_after_this_batch": 615,
+    "episode_total_frames": 2700,
+    "trajectory_sha256": "ed3ec7e1a6982ff1a0a136c32d133d7a57a43dcffead9f0b071e720bad833437",
+    "original_score_sha256": "8f08241c8fea569d709eb0086d9bbe8a8da6ef4d1d7122b764f3d12d3fb6cf1b",
+    "qa": {
+      "unit_tests": 87,
+      "media": {
+        "status": "PARTIAL_PREVIEW_CHECKS_PASS",
+        "source_interval": [
+          43.0,
+          45.0
+        ],
+        "frames": 120,
+        "unsafe_x": 0,
+        "bounds_min": [
+          136,
+          827,
+          556,
+          1309
+        ],
+        "bounds_max": [
+          136,
+          827,
+          556,
+          1309
+        ],
+        "lufs_i": -14.44,
+        "dbtp": -3.84,
+        "sha256": "427ed3132a8717a4610c61e1340f9995d9fa097f74923e50e24026f3d849b0ab",
+        "limitations": [
+          "bright pixel band only",
+          "not physical mobile test",
+          "not final master"
+        ]
+      },
+      "color": {
+        "status": "PASS_SAMPLED_ENCODED_COLOR",
+        "metadata": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_primaries": "bt709",
+          "color_transfer": "bt709"
+        },
+        "reference_frames": [
+          {
+            "frame": 0,
+            "reference": "frame_2580.png",
+            "ycbcr_errors": [
+              {
+                "mae": 0.15839168595679012,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.1437229938271605,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.15043595679012345,
+                "p95": 1.0
+              }
+            ]
+          },
+          {
+            "frame": 60,
+            "reference": "frame_2640.png",
+            "ycbcr_errors": [
+              {
+                "mae": 0.18374614197530864,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.1668306327160494,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.17788001543209878,
+                "p95": 1.0
+              }
+            ]
+          },
+          {
+            "frame": 119,
+            "reference": "frame_2699.png",
+            "ycbcr_errors": [
+              {
+                "mae": 0.2362572337962963,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.18465856481481482,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.20323302469135804,
+                "p95": 1.0
+              }
+            ]
+          }
+        ],
+        "patch_test": "PASS_DISPLAY_REFERRED_COLOR_PATCHES",
+        "scope": "sampled decoded YCbCr against actual RGB reference; not calibrated display or linear-light rendering"
+      },
+      "score_outro": {
+        "status": "PASS_DECODED_OUTRO_EXCERPT",
+        "global_frames": [
+          2580,
+          2700
+        ],
+        "closing_global_frame": 2640,
+        "closing_local_frame": 60,
+        "media_audio": {
+          "start_pts": 0,
+          "duration_ts": 96000,
+          "time_base": "1/48000",
+          "expected_pcm_samples": 96000,
+          "scope": "muxed track timestamps; decoded AAC may contain tail padding"
+        },
+        "decoded_loudness": {
+          "lufs_i": -14.44,
+          "dbtp": -3.84
+        },
+        "stereo": {
+          "pre_rms": 0.02056698003273702,
+          "post_rms": 0.2614298683904966,
+          "increase_db": 22.083693556718032,
+          "tail_rms": 0.003655565614537927,
+          "tail_ratio": 0.013982968499519823,
+          "ending_sample": 2160000,
+          "excerpt_first_sample": 2064000
+        },
+        "small_speaker_proxy": {
+          "pre_rms": 0.016244756069402972,
+          "post_rms": 0.18876532933809959,
+          "increase_db": 21.30418071458926,
+          "tail_rms": 0.0028840226602650835,
+          "tail_ratio": 0.01527834942135735,
+          "ending_sample": 2160000,
+          "excerpt_first_sample": 2064000
+        },
+        "scope": "Actual decoded ending and band-limited mono proxy; not full program level or a device."
+      },
+      "formula_hold": {
+        "status": "PASS_DECODED_ENDING_HOLD",
+        "formula_id": "F03",
+        "hold_frames": 120,
+        "hold_seconds": 2.0,
+        "hold_shape_min_iou": 0.9998417220639443,
+        "roi_xywh": [
+          86,
+          400,
+          778,
+          168
+        ],
+        "global_frames": [
+          2580,
+          2700
+        ]
+      }
+    },
+    "formal_master": "NOT_RUN",
+    "physical_phone": "NOT_RUN",
+    "formal_art_review": "NOT_RUN",
+    "full1080_episode": "NOT_YET_VALIDATED"
   }
 }

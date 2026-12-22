@@ -30,17 +30,20 @@ def measure_cue(audio, sample):
     return {'pre_rms':pre,'post_rms':post,'increase_db':20*np.log10(post/max(pre,1e-12))}
 
 
-def measure_outro(audio, closing_sample):
-    expected=DURATION*RATE
+def measure_outro(audio, closing_sample, first_frame=0):
+    if type(first_frame) is not int or not 0<=first_frame<=43*FPS:
+        raise ValueError('need the closing cue and enough adjacent audio')
+    offset=first_frame*RATE//FPS
+    expected=DURATION*RATE-offset
     if not expected<=len(audio)<=expected+1024 or closing_sample!=44*RATE:
-        raise ValueError('outro verification requires the decoded 45-second score')
-    hit=measure_cue(audio,closing_sample)
-    tail=audio[round(44.85*RATE):round(44.99*RATE)]
+        raise ValueError('outro verification requires the decoded tail of the 45-second score')
+    hit=measure_cue(audio,closing_sample-offset)
+    tail=audio[round(44.85*RATE)-offset:round(44.99*RATE)-offset]
     rms=float(np.sqrt(np.mean(np.asarray(tail,dtype=np.float64)**2)))
     tail_ratio=rms/max(hit['post_rms'],1e-12)
     if hit['increase_db']<6 or tail_ratio>.12:
         raise ValueError(f'closing accent or decay failed: {hit}, tail ratio={tail_ratio:.4f}')
-    return dict(hit,tail_rms=rms,tail_ratio=tail_ratio,ending_sample=expected)
+    return dict(hit,tail_rms=rms,tail_ratio=tail_ratio,ending_sample=DURATION*RATE,excerpt_first_sample=offset)
 
 
 def audit(path,preset,distance,first_frame=0,full=False):
@@ -76,13 +79,41 @@ def audit(path,preset,distance,first_frame=0,full=False):
     return result
 
 
+def audit_ending(path,preset,first_frame,frames):
+    from engine.join_preview import check_audio,check_video
+    if first_frame+frames!=DURATION*FPS or preset['closing_frame']!=44*FPS:
+        raise ValueError('ending must use the absolute closing cue and reach episode end')
+    check_video(path,1080,FPS,frames)
+    coded=check_audio(path,frames*RATE//FPS)
+    levels=loudness(path)
+    if not np.isfinite([levels['lufs_i'],levels['dbtp']]).all() or levels['dbtp']>-1:
+        raise ValueError(f'ending excerpt peak gate failed: {levels}')
+    return dict(status='PASS_DECODED_OUTRO_EXCERPT',global_frames=[first_frame,DURATION*FPS],
+                closing_global_frame=44*FPS,closing_local_frame=44*FPS-first_frame,
+                media_audio=coded,decoded_loudness=levels,
+                stereo=measure_outro(pcm(path,2),preset['closing_pcm_sample'],first_frame),
+                small_speaker_proxy=measure_outro(proxy_pcm(path),preset['closing_pcm_sample'],first_frame),
+                scope='Actual decoded ending and band-limited mono proxy; not full program level or a device.')
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('video')
     p.add_argument('--score-receipt',required=True)
-    p.add_argument('--trajectory',required=True)
+    p.add_argument('--trajectory')
     p.add_argument('--first-frame',type=int,default=0,help='Global frame at the start of the encoded clip')
     p.add_argument('--full',action='store_true',help='Also verify the 45-second score cadence and tail')
+    p.add_argument('--ending-excerpt-frames',type=int)
     a=p.parse_args()
-    with open(a.score_receipt) as r, np.load(a.trajectory,allow_pickle=False) as d:
-        print(json.dumps(audit(a.video,json.load(r),d['distance'],first_frame=a.first_frame,full=a.full),indent=2))
+    with open(a.score_receipt) as r:
+        preset=json.load(r)
+    if a.ending_excerpt_frames is not None:
+        if a.full:
+            p.error('--full and --ending-excerpt-frames are mutually exclusive')
+        result=audit_ending(a.video,preset,a.first_frame,a.ending_excerpt_frames)
+    else:
+        if not a.trajectory:
+            p.error('--trajectory is required for crossing-cue measurement')
+        with np.load(a.trajectory,allow_pickle=False) as d:
+            result=audit(a.video,preset,d['distance'],first_frame=a.first_frame,full=a.full)
+    print(json.dumps(result,indent=2))

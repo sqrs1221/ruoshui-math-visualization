@@ -4,7 +4,10 @@ import json
 from pathlib import Path
 import subprocess
 
-from engine.compose_lorenz_blender import compose, validate_checkpoint, validate_receipt
+from PIL import Image
+
+from engine.compose_lorenz_blender import border_clearance, compose, geometry_spans
+from engine.recover_lorenz_geometry import pixel_md5_bgra
 from engine.frame_checkpoint import digest
 
 # Existing job boundaries. Render diagnostic intervals first; compose in timeline order.
@@ -16,7 +19,25 @@ WIDTHS=(1080,2160)
 SAMPLE_COUNT=7001
 
 
-def state(root,trajectory,width):
+def verify_pixels(items, width, height):
+    for root,row,border,recovered_hash in items:
+        path=root/row['path']
+        if recovered_hash is None and digest(path)!=row['sha256']:
+            raise ValueError(f'PNG digest mismatch at frame {row["frame"]}')
+        with Image.open(path) as frame:
+            if frame.size!=(width,height) or frame.mode!='RGBA':
+                raise ValueError(f'invalid native frame at {row["frame"]}')
+            if recovered_hash is not None and pixel_md5_bgra(frame.tobytes('raw','BGRA'))!=recovered_hash:
+                raise ValueError(f'recovered BGRA digest mismatch at frame {row["frame"]}')
+            bounds=frame.getchannel('A').getbbox()
+            if not bounds or bounds==(0,0,width,height):
+                raise ValueError(f'expected native transparent geometry at {row["frame"]}')
+            if border:
+                border_clearance(bounds,row['render_border_pixels'],width,height)
+    return len(items)
+
+
+def state(root,trajectory,width,verify=False):
     root=Path(root)
     track_sha=digest(Path(trajectory))
     out=[]
@@ -26,13 +47,20 @@ def state(root,trajectory,width):
         planned=list(range(first,last))
         completed=0
         seconds=0.
-        if seal.is_file():
+        origin=None
+        pixel_count=None
+        sealed=seal.is_file()
+        if sealed:
             r=json.loads(seal.read_text())
-            w,h,f,frames=validate_receipt(r,track_sha,SAMPLE_COUNT)
+            (w,h,f,identity),sources,items=geometry_spans(place,track_sha,SAMPLE_COUNT,video=True)
+            frames=[x[1]['frame'] for x in items]
             if (w,h,f,frames)!=(width,width*16//9,FPS,planned):
                 raise ValueError(f'{name}: sealed geometry differs from the plan')
-            if not validate_checkpoint(place,r,frames):
+            if identity is None:
                 raise ValueError(f'{name}: sealed geometry needs full job provenance')
+            origin=sources[0]['origin']
+            if verify:
+                pixel_count=verify_pixels(items,w,h)
             completed=len(frames)
             seconds=float(r['elapsed_seconds'])
         elif (place/'checkpoint.json').is_file():
@@ -51,7 +79,8 @@ def state(root,trajectory,width):
             completed=len(seen)
             seconds=sum(row['seconds'] for row in records)
         out.append(dict(name=name,global_frames=[first,last],frames=last-first,
-                        checkpoint_records=completed,sealed=seal.is_file(),frame_render_seconds=seconds))
+                        checkpoint_records=completed,sealed=sealed,origin=origin,
+                        pixel_verified=pixel_count,frame_render_seconds=seconds))
     return out
 
 
@@ -105,12 +134,13 @@ if __name__=='__main__':
     p.add_argument('--blender',default='blender')
     p.add_argument('--threads',type=int,default=8)
     p.add_argument('--samples',type=int,default=16)
+    p.add_argument('--verify',action='store_true',help='Reopen every sealed PNG and verify source pixels')
     p.add_argument('--run',action='store_true',help='Actively resume then assemble. Do not run alongside another writer.')
     a=p.parse_args()
     if a.threads<1 or a.samples<1:
         p.error('threads and samples must be positive')
     if a.run:
         run(a.root,a.trajectory,a.width,a.blender,a.threads,a.samples)
-    jobs=state(a.root,a.trajectory,a.width)
+    jobs=state(a.root,a.trajectory,a.width,a.verify)
     print(json.dumps({'width':a.width,'fps':FPS,'sealed_geometry_frames':sum(j['frames'] for j in jobs if j['sealed']),
                       'episode_frames':PLAN[-1][-1],'jobs':jobs},indent=2))

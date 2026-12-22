@@ -53,3 +53,11 @@ class LorenzKineticScoreTests(unittest.TestCase):
     def test_silent_post_hit_is_rejected(self):
         with self.assertRaisesRegex(ValueError,'silent'):
             measure_cue(np.zeros(RATE),RATE//2)
+
+    def test_tail_section_keeps_absolute_close_sample_and_measures_local_pcm(self):
+        data, meta=synthesize(self.distance())
+        full=measure_outro(data,meta['closing_pcm_sample'])
+        section=measure_outro(data[43*RATE:],meta['closing_pcm_sample'],first_frame=43*60)
+        for key in ('tail_ratio','increase_db','ending_sample'):
+            self.assertEqual(section[key],full[key])
+        self.assertEqual(section['excerpt_first_sample'],43*RATE)
