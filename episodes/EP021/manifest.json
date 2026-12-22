@@ -2937,5 +2937,470 @@
       "full_master": "NOT_RUN",
       "platform_publication": "NOT_RUN"
     }
+  },
+  "ending_lossless_m250": {
+    "source_interval": [
+      29,
+      45
+    ],
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 960,
+    "evidence": {
+      "file": "EP021_M250_全片与结尾恢复凭据.zip",
+      "bytes": 1215701,
+      "sha256": "199364432e229a47a847ae92ce7bf4077848ef7c55d3c4f06356c589fb26ad96"
+    },
+    "lossless_geometry": {
+      "frames": 960,
+      "decoded_matches_png": true,
+      "parts": [
+        {
+          "file": "EP021_M250_无损结尾几何_01.mkv",
+          "bytes": 10761800,
+          "sha256": "7f1d1e089c4b507da72d42b5fcd14c2e8d8363a8c0c29fbc0bf0401144beab81",
+          "frames": 80,
+          "global_frames": [
+            1740,
+            1820
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_02.mkv",
+          "bytes": 10710693,
+          "sha256": "af59a40f76affcac98699499584b9d564dfefb3959730e24a0c92399c932ddad",
+          "frames": 80,
+          "global_frames": [
+            1820,
+            1900
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_03.mkv",
+          "bytes": 10495320,
+          "sha256": "dc780eb010de2f341517300b19efcb1dc13584bdc761c04c046281e989dd8f7c",
+          "frames": 80,
+          "global_frames": [
+            1900,
+            1980
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_04.mkv",
+          "bytes": 10394865,
+          "sha256": "f193fa8bdff113f468c937dda6680475b44cfb55756249c01515a3260e91c464",
+          "frames": 80,
+          "global_frames": [
+            1980,
+            2060
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_05.mkv",
+          "bytes": 10519565,
+          "sha256": "eed83ed518385b1a55f3038493f638a3830cfc31451bae25a003096f50444bc3",
+          "frames": 80,
+          "global_frames": [
+            2060,
+            2140
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_06.mkv",
+          "bytes": 10632605,
+          "sha256": "77cf0164706fc0460e41d46e013d8e7699dabcaa170df1543e2c97470f907476",
+          "frames": 80,
+          "global_frames": [
+            2140,
+            2220
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_07.mkv",
+          "bytes": 10809605,
+          "sha256": "79761b0abebf50089ac050bcd2a8368f7d083e46be18f68cf7612a598010e0b1",
+          "frames": 80,
+          "global_frames": [
+            2220,
+            2300
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_08.mkv",
+          "bytes": 11037372,
+          "sha256": "3dbb40516ae2d05f8368cc4babb0891801f08d2ad60d722225011bb50751c7f7",
+          "frames": 80,
+          "global_frames": [
+            2300,
+            2380
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_09.mkv",
+          "bytes": 11317386,
+          "sha256": "1cc1c146024955573668f4cf84fdcf439ee4143f41ee23ea5fd3888756efb70c",
+          "frames": 80,
+          "global_frames": [
+            2380,
+            2460
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_10.mkv",
+          "bytes": 11641735,
+          "sha256": "7ab0811e3ad046dcb99b375b0071e38467e0411284e1ffdb85aae52ff952b91d",
+          "frames": 80,
+          "global_frames": [
+            2460,
+            2540
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_11.mkv",
+          "bytes": 11956945,
+          "sha256": "66cccf984636efe4964a8c90270ce17196bb4a9cfec0e574ab78ea2a458a87b9",
+          "frames": 80,
+          "global_frames": [
+            2540,
+            2620
+          ]
+        },
+        {
+          "file": "EP021_M250_无损结尾几何_12.mkv",
+          "bytes": 12289370,
+          "sha256": "81a56e3fa196c97104c1e1b05f9a752a1a3b49d97449ee6f0dc6a621a85cd550",
+          "frames": 80,
+          "global_frames": [
+            2620,
+            2700
+          ]
+        }
+      ]
+    }
+  },
+  "full_preview_m250": {
+    "baseline_main": "b8eee15f7ea3bd7bfca250ad7269b0c72d7c499f",
+    "status": "FULL_ENGINEERING_PREVIEW_RENDERED",
+    "source_interval": [
+      0,
+      45
+    ],
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 2700,
+    "new_blender_frames": 960,
+    "reused_geometry_frames": 1740,
+    "new_geometry_seconds": 415.531,
+    "geometry_spans": [
+      {
+        "global_frames": [
+          0,
+          90
+        ],
+        "job_sha256": "28fcfcc0f57b3e0b8f9c3b4e2b5a1e0829dbc434c8ae31da5c1ab6d778bd1ecc",
+        "origin": "original_png",
+        "receipt_sha256": "ade70f2917cda21d3515de4e367b7735e0916354094015301cc012adcfce375c"
+      },
+      {
+        "global_frames": [
+          90,
+          180
+        ],
+        "job_sha256": "a09c19058a77213a12b6b4346aeaaada5af7aea00c45d8752842d5eccb583bd6",
+        "origin": "original_png",
+        "receipt_sha256": "6efe5fb5bc266f8a10ddff72564484cc0def83172bf242f62b17ad844cad089b"
+      },
+      {
+        "global_frames": [
+          180,
+          525
+        ],
+        "job_sha256": "9305369f96e0351031a4f43260b2feda834c893b98e63da3a4d4e26289d0a3c9",
+        "origin": "original_png",
+        "receipt_sha256": "f3e94c4b2642c4abfd29d354f883d7fcf13ee055aa33d9192f775b0d99d0841f"
+      },
+      {
+        "evidence_sha256": "c3ffc661147fb88b2785eb7c358cdaae010f3d8951eac31f573c1cc9246d9cee",
+        "global_frames": [
+          525,
+          690
+        ],
+        "job_sha256": "634d963b44c437148950771c99c578e587b08128f93bd3ed9b4b85513913c760",
+        "origin": "ffv1_bgra_verified",
+        "receipt_sha256": "4993a723c34067862897e2dfc45f1ff1e1bbe479249de1a9acb1b0dec7c1cdad",
+        "source_entry": "manim_m244"
+      },
+      {
+        "global_frames": [
+          690,
+          900
+        ],
+        "job_sha256": "36819eab8110ca68b0e2d3c50842acb7a8000df7fe1e6a40bf1fd1c01b4a6308",
+        "origin": "original_png",
+        "receipt_sha256": "516b5d26055a19ac39f6ec0dfbc6593d2fe646736da4fe33b52edc16bccde15f"
+      },
+      {
+        "global_frames": [
+          900,
+          1260
+        ],
+        "job_sha256": "59934e52cbeb46bbaaa07517f79638e2f9527dc849b23981c111af71379a1693",
+        "origin": "original_png",
+        "receipt_sha256": "f379a75e4ef4bc9a20a7901d466a749d3e8424910a5970656b6957318a52efbd"
+      },
+      {
+        "global_frames": [
+          1260,
+          1740
+        ],
+        "job_sha256": "414e7c2315ca5ec84ecf5d78745030f7329a558227f26bbdb3289936b31f47fc",
+        "origin": "original_png",
+        "receipt_sha256": "a00a440d1d13a1aa41147e3d37b378a2f96ea231e1afd8f2c1f4ab7d9dec9d46"
+      },
+      {
+        "global_frames": [
+          1740,
+          2700
+        ],
+        "job_sha256": "9c6bfbb423a79c659ca38991cf71a97f78a4069df4b814a12c41ca00a6d80922",
+        "origin": "original_png",
+        "receipt_sha256": "dba322d39c4eccf9e3e12c700f86060044b9aa1cf3805723765bc7727032bf7f"
+      }
+    ],
+    "video": {
+      "file": "EP021_M250_完整45秒工程版.mp4",
+      "bytes": 6200891,
+      "sha256": "6cf920160f1bf3a88247ddcfc4106b014ec77adda097a1226f8d0bc1f4dbf14c"
+    },
+    "score": {
+      "file": "EP021_M250_144BPM完整原创母轨.wav",
+      "bytes": 8640044,
+      "sha256": "8f08241c8fea569d709eb0086d9bbe8a8da6ef4d1d7122b764f3d12d3fb6cf1b"
+    },
+    "cover_candidate": {
+      "file": "cover.png",
+      "bytes": 169780,
+      "sha256": "0b2b1810f886ee420a8ae1cc1cc62da554616bfff5cc61822822ac1707112c39"
+    },
+    "evidence": {
+      "file": "EP021_M250_全片与结尾恢复凭据.zip",
+      "bytes": 1215701,
+      "sha256": "199364432e229a47a847ae92ce7bf4077848ef7c55d3c4f06356c589fb26ad96"
+    },
+    "ending_geometry_entry": "ending_lossless_m250",
+    "qa": {
+      "unittests": 75,
+      "formulas": 3,
+      "initial_29s_pcm_bytes_equal_previous": true,
+      "formula_program": {
+        "status": "MEASURED_VISIBLE_FORMULA_PROGRAM",
+        "window_frames": [
+          0,
+          2700
+        ],
+        "fps": 60,
+        "window_seconds": [
+          "0",
+          "45"
+        ],
+        "cues": [
+          {
+            "formula_id": "F01",
+            "cue_frame": 180,
+            "fade_frames": 24,
+            "available_hold_through_frame": 540,
+            "next_formula_change_frame": 540,
+            "hold_frames": 336,
+            "minimum_hold_visible": true,
+            "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+            "source_first_frame": 0,
+            "pre_cut_frame_available": true,
+            "hold_seconds": 5.6,
+            "hold_shape_min_iou": 0.9748549323017408,
+            "roi_xywh": [
+              43,
+              200,
+              389,
+              84
+            ],
+            "relative_decoded_ink_energy": {
+              "initial": 0.0,
+              "middle": 0.24722487371164426,
+              "hold_min": 0.9779598665794357
+            }
+          },
+          {
+            "formula_id": "F02",
+            "cue_frame": 540,
+            "fade_frames": 24,
+            "available_hold_through_frame": 900,
+            "next_formula_change_frame": 900,
+            "hold_frames": 336,
+            "minimum_hold_visible": true,
+            "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+            "source_first_frame": 0,
+            "pre_cut_frame_available": true,
+            "hold_seconds": 5.6,
+            "hold_shape_min_iou": 0.9869477911646586,
+            "roi_xywh": [
+              43,
+              200,
+              389,
+              84
+            ],
+            "relative_decoded_ink_energy": {
+              "initial": 0.0,
+              "middle": 0.2846713926190613,
+              "hold_min": 0.997982825197395
+            }
+          },
+          {
+            "formula_id": "F03",
+            "cue_frame": 900,
+            "fade_frames": 24,
+            "available_hold_through_frame": 2700,
+            "next_formula_change_frame": 2700,
+            "hold_frames": 1776,
+            "minimum_hold_visible": true,
+            "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+            "source_first_frame": 0,
+            "pre_cut_frame_available": true,
+            "hold_seconds": 29.6,
+            "hold_shape_min_iou": 0.977326968973747,
+            "roi_xywh": [
+              43,
+              200,
+              389,
+              84
+            ],
+            "relative_decoded_ink_energy": {
+              "initial": 0.0,
+              "middle": 0.28491990846681925,
+              "hold_min": 0.9845461479786423
+            }
+          }
+        ],
+        "scope": "Decoded formula switches in this interval, not a full episode art or device gate."
+      },
+      "math_ending": {
+        "first_model_grid_sample_above_1": 4312,
+        "caption_range": [
+          1594,
+          1714
+        ],
+        "final_interval": [
+          1740,
+          2700
+        ],
+        "finite_time_tail_rises": 371,
+        "finite_time_tail_falls": 409,
+        "maximum_visible_distance": 42.015917481712165,
+        "final_sample_distance": 7.561100662931631,
+        "note": "Numerical finite-time example, not a global accuracy or Lyapunov claim."
+      },
+      "decoded_score": {
+        "status": "PASS_DECODED_SCORE_CUE",
+        "decoded_loudness": {
+          "lufs_i": -14.8,
+          "dbtp": -1.76
+        },
+        "cue_frame": 1594,
+        "cue_pcm_sample": 1275200,
+        "stereo": {
+          "pre_rms": 0.024597474703194996,
+          "post_rms": 0.32480472229993945,
+          "increase_db": 22.414636243473417
+        },
+        "small_speaker_proxy": {
+          "pre_rms": 0.0184106693189324,
+          "post_rms": 0.20722169163916704,
+          "increase_db": 21.027312743364934
+        },
+        "proxy_filter": "mono, highpass 180 Hz, lowpass 8 kHz",
+        "physical_phone": "NOT_RUN",
+        "scope": "Level, timing and band-limited proxy, not audience results.",
+        "outro": {
+          "pre_rms": 0.02063078494205629,
+          "post_rms": 0.2614228076150326,
+          "increase_db": 22.05655445227341,
+          "tail_rms": 0.003650094701753523,
+          "tail_ratio": 0.013962418715694458,
+          "ending_sample": 2160000
+        },
+        "outro_proxy": {
+          "pre_rms": 0.016247870425092858,
+          "post_rms": 0.1887396653787698,
+          "increase_db": 21.30133467559967,
+          "tail_rms": 0.002890801212959919,
+          "tail_ratio": 0.015316341730067982,
+          "ending_sample": 2160000
+        }
+      },
+      "media": {
+        "status": "PREVIEW_CHECKS_PASS",
+        "source_interval": [
+          0.0,
+          45.0
+        ],
+        "frames": 2700,
+        "unsafe_x": 0,
+        "bounds_min": [
+          69,
+          413,
+          278,
+          654
+        ],
+        "bounds_max": [
+          69,
+          413,
+          319,
+          654
+        ],
+        "lufs_i": -14.8,
+        "dbtp": -1.76,
+        "sha256": "6cf920160f1bf3a88247ddcfc4106b014ec77adda097a1226f8d0bc1f4dbf14c",
+        "limitations": [
+          "bright pixel band only",
+          "not physical mobile test",
+          "not final master"
+        ]
+      },
+      "bt709": "PASS_SAMPLED_ENCODED_COLOR",
+      "continuity_29s": {
+        "status": "MEASURED_JOINED_BOUNDARIES",
+        "frames": 2700,
+        "expected_pcm_samples": 2160000,
+        "audio_sample_rate": 48000,
+        "decoded_trailing_samples": 640,
+        "boundaries": [
+          {
+            "local_frame": 1740,
+            "local_pcm_sample": 1392000,
+            "video_boundary_mae": 0.0808275462962963,
+            "nearby_video_mae": [
+              0.05987268518518519,
+              0.05221788194444445,
+              0.07224392361111111,
+              0.11864293981481482
+            ],
+            "joined_audio_jump": 0.014664899557828903,
+            "nearby_audio_jump_p95": 0.06422301158308982
+          }
+        ],
+        "rgb_proxy_region_xywh": [
+          0,
+          0,
+          360,
+          640
+        ],
+        "scope": "Decoded adjacent-frame and PCM diagnostics, not an art gate."
+      },
+      "mobile_size_decode": "PASS_SAMPLED",
+      "physical_phone": "NOT_RUN",
+      "full_native_4k_master": "NOT_RUN",
+      "published": "NOT_RUN"
+    }
   }
 }

@@ -2,7 +2,7 @@ import unittest
 import numpy as np
 
 from engine.lorenz_score import cue_frame, synthesize, RATE
-from engine.qa_lorenz_score import measure_cue
+from engine.qa_lorenz_score import measure_cue, measure_outro
 
 
 class LorenzKineticScoreTests(unittest.TestCase):
@@ -23,7 +23,13 @@ class LorenzKineticScoreTests(unittest.TestCase):
         self.assertEqual(meta['cue_pcm_sample'],1275200)
         self.assertGreater(np.max(np.abs(data[:RATE//5])),.15)
         self.assertGreater(measure_cue(data,meta['cue_pcm_sample'])['increase_db'],12)
+        self.assertEqual(meta['closing_frame'],2640)
+        self.assertLess(measure_outro(data,meta['closing_pcm_sample'])['tail_ratio'],.12)
 
     def test_reject_invalid_audio_window(self):
         with self.assertRaises(ValueError):
             measure_cue(np.zeros(RATE),0)
+
+    def test_incomplete_score_cannot_pass_outro(self):
+        with self.assertRaisesRegex(ValueError,'45-second'):
+            measure_outro(np.zeros(29*RATE),44*RATE)

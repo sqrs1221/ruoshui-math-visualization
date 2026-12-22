@@ -65,11 +65,13 @@ class LorenzGraphics:
         yy,xx=np.ogrid[:H,:W]; glow=np.exp(-(((xx-238*k)/(200*k))**2+((yy-454*k)/(310*k))**2)); bg=Image.fromarray(np.stack([5+glow*11,10+glow*20,21+glow*33],-1).astype(np.uint8)).convert('RGBA'); del yy,xx,glow
         layers=[]
         for j, shot in enumerate(SHOTS):
+            title='规则确定，远期难预测' if j==4 else shot[5]
+            note='有限时间数值演示' if j==5 else shot[6]
             layer=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(layer)
-            for text,y,size,col in [('MATHEMATICAL WONDERS / 021',122,13,(151,182,204)),(shot[5],153,27,(244,243,231)),('三千弱水杂谈',740,15,(167,190,210))]:
+            for text,y,size,col in [('MATHEMATICAL WONDERS / 021',122,13,(151,182,204)),(title,153,27,(244,243,231)),('三千弱水杂谈',740,15,(167,190,210))]:
                 d.text((px(238),px(y)),text,font=font(size),anchor='mt',fill=col)
             if j != 3:
-                d.text((px(238),px(717)),shot[6],font=font(16),anchor='mt',fill=(214,230,240))
+                d.text((px(238),px(717)),note,font=font(16),anchor='mt',fill=(214,230,240))
             eq=eqs[shot[4]]
             if formula_motion=='static':
                 layer.alpha_composite(eq,(px(238)-eq.width//2,px(200)))

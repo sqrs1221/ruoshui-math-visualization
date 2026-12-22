@@ -17,6 +17,7 @@ FPS=60
 BPM=144
 BEAT=60/BPM
 REF_SECONDS=29
+CLOSING_FRAME=44*FPS
 
 
 def cue_frame(distance):
@@ -108,11 +109,21 @@ def synthesize(distance):
         place(at,.24,snare,.32)
         for j,note in enumerate(notes):
             place(at+j*.032,.65,lambda t,n=note:pluck(t,n),weight,(j%2-.5)*.14)
+    # Resolve the existing motif instead of letting a late kick fight the end.
+    ending=CLOSING_FRAME*RATE//FPS
+    duck=ending-round(.23*RATE)
+    settle=duck+round(.08*RATE)
+    stereo[duck:settle]*=np.linspace(1,.16,settle-duck)[:,None]
+    stereo[settle:]*=.16
+    for note in (45,57,64,69):
+        place(ending/RATE,.86,lambda t,n=note:pluck(t,n),.20)
+    place(ending/RATE,.27,kick,.43)
     # Moderate soft compression keeps punch while avoiding peaks that only get louder.
     stereo=np.tanh(stereo*3.7)*.73
     stereo[-24000:]*=np.linspace(1,0,24000)[:,None]
     return stereo,{'bpm':BPM,'cue_frame':f,'cue_pcm_sample':cue,'cue_seconds':cue/RATE,
-                   'sample_rate':RATE,'external_samples':False,'voiceover':False}
+                   'sample_rate':RATE,'external_samples':False,'voiceover':False,
+                   'closing_frame':CLOSING_FRAME,'closing_pcm_sample':ending}
 
 
 def make_lorenz_score(path,distance):
