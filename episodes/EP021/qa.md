@@ -291,3 +291,25 @@ python -m engine.qa_story --path renders/M240/composite-final/preview.mp4 --widt
 实际完成 540×960/60fps、45.000 秒、2700 帧的有声工程版。前 1740 帧几何摘要与采样索引逐一相同；三条公式实编，75 项单测通过，F01/F02/F03 在最终解码分别稳定显示 5.6、5.6、29.6 秒。逐帧 PTS、三个 BT.709 参考帧、实际手机尺寸抽帧通过，限定亮像素横向越界为 0。29 秒处整帧 RGB 代理差约 0.081 码值，处于附近帧约 0.052–0.119 的范围；不是对所有设备无感的保证。
 
 45 秒单次编码的 AAC 实测 -14.80 LUFS-I、-1.76 dBTP，封装恰好 2,160,000 个源 PCM 样本。重击与终止重音均通过解码立体声和限带单声道动态检查；尾窗立体声 RMS 约为终止重音窗口的 1.4%。配乐源前 29 秒的 PCM 字节逐一相同。末段 960 帧的 FFV1 分 12 包，解码 BGRA 与源 PNG 逐帧匹配；清单项 `ending_lossless_m250` 可按 M2.47 的恢复入口使用 `source-alpha.md5` 重新核验。该段为有限精度演示，在所示后段既有距离上升也有下降，不能声称长期逐点准确。原生 4K60、正式 Sculta 合成、真机、艺术终审及平台发布均未验收；正式 0/5、0/100。
+
+## M2.51 原生 1080p60 兼容版开场与验收工具
+
+基线 `2c046b3e43ed39a99de30b8fefbfea41423954dd`。几何规格 1080×1920、恒定 60 fps、Blender 4.3.2 Cycles CPU（16 采样，完整画布中的保守透明边界，不缩放旧帧）。沿用真实 Lorenz 数值轨迹与 144 BPM 原创母轨；不混入旧有损帧。
+
+- **数学与时钟。** 50 位十进制标量 RK4 独立复算：门槛前第 4311 个模型采样距离约 0.98383909，第 4312 个约 1.02514360。首个超阈网格时刻是 21.560；首次把提示画入片中的第 1594 帧采样为 21.565（片中 26.5667 秒），字幕分开标注，未声称求出连续时间的根或证明混沌。实际用 7,001 点双轨迹继续绘图。
+- **中文排版与公式。** 1080p 及以上检查字形的真实像素范围，而非仅检查文本锚点。移动署名和说明行，限制公式宽度，并在原生开场每帧合成时拦截碰撞。额外用相同合成代码对整片 2,700 个字幕/公式状态做源层预检；这些状态**不是**已渲染的 2,700 帧视频。另渲 10 张不连续的原生关键帧，抽查三条方程、参数分式、过阈前后及片尾在 360×640 模拟画面中的辨识度。
+- **配乐。** 保留 144 BPM 原创合成声部；开场节选做 0.12 秒收尾，不更改 45 秒母轨。修正音轨 QA 将片段误判为全长的参数覆盖问题：片段只按实际全局索引验证重击和真峰值，不用节选响度代替全片响度，也不要求不存在的片尾。M2.49、M2.50 已编码 AAC 分别复验通过。
+
+复现入口（先生成已验证的轨迹）：
+
+```bash
+python -m engine.lorenz --out renders/EP021/track.npz
+blender -b -t 8 --python-exit-code 1 -P engine/blender_lorenz.py -- --trajectory renders/EP021/track.npz --out renders/EP021/native-intro --width 1080 --fps 60 --samples 16 --interval 0 3 --border
+python -m engine.compose_lorenz_blender --trajectory renders/EP021/track.npz --geometry renders/EP021/native-intro --out renders/EP021/native-intro-composite --video --formula-backend manim --formula-motion fade --crf 14 --score-preset kinetic --audio-tail .12
+python -m engine.qa_lorenz_layout --trajectory renders/EP021/track.npz --out renders/EP021/native-overlay --width 1080 --fps 60
+python -m engine.archive_lorenz_geometry --geometry renders/EP021/native-intro --out renders/EP021/native-intro-archive
+```
+
+**实测结果。** 开场 0–3 秒、180 帧实际渲染和一次编码；几何渲染合计 310.98 秒。解码帧数与 PTS、三张 BT.709 参考帧和移动尺寸截图抽查通过。此段 F03 连续清晰显示 3.0 秒，解码字形与首帧的最小 IoU 为 0.99984；没有声称其余两式已在 1080p 视频中通过持帧验收。源层全片预检使用 [87,231,864,1497] 像素安全区，限定视频亮像素带横向越界 0；两项均不是实体手机测试。解码 AAC -15.65 LUFS-I、-2.89 dBTP（仅开场节选）；80 项单测通过。完整 1080p、原生 4K60 正式母版、正式 Sculta 合成、实体手机、艺术终审、发布均未确认；正式计数 0/5、0/100。
+
+180 张原生透明几何封存为 8 个 FFV1 分卷。归档程序逐帧比对解码 BGRA 和原始 PNG 的 BGRA，180/180 像素一致；恢复所得 PNG 不承诺文件字节相同。可通过清单项 `native_opening_m251` 和证据包使用 `engine.recover_lorenz_geometry` 接回原生合成。

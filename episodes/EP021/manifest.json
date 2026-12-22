@@ -3402,5 +3402,347 @@
       "full_native_4k_master": "NOT_RUN",
       "published": "NOT_RUN"
     }
+  },
+  "native_opening_m251": {
+    "status": "NATIVE_1080P_OPENING_RENDERED_AND_CHECKED",
+    "source_interval": [
+      0,
+      3
+    ],
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "frames": 180,
+    "new_geometry_frames": 180,
+    "noncontiguous_keyframes": [
+      204,
+      539,
+      540,
+      552,
+      564,
+      924,
+      1593,
+      1594,
+      2640,
+      2699
+    ],
+    "geometry_job_sha256": "019cf58fe6050c19db228257cec54e6a5db7c117efbbe70151334e8f40245efb",
+    "geometry_receipt_sha256": "4c83948fe02ff616d9f54cf853862b94bdc9e4b1ee37e8ef1ae553dc1a6b9495",
+    "geometry_elapsed_seconds": 310.98,
+    "blender": "4.3.2 Cycles CPU, 16 samples",
+    "output": {
+      "filename": "EP021_M251_原生1080p60开场.mp4",
+      "size_bytes": 1431754,
+      "sha256": "f2683fe4f10453422ce40c34143f417947161fdb7f8c8f971f47281d2c1687ce"
+    },
+    "score": {
+      "bpm": 144,
+      "master_wav_sha256": "8f08241c8fea569d709eb0086d9bbe8a8da6ef4d1d7122b764f3d12d3fb6cf1b",
+      "excerpt_tail_seconds": 0.12
+    },
+    "evidence": {
+      "filename": "EP021_M251_开场与无损恢复凭据.zip",
+      "bytes": 3548294,
+      "sha256": "a7c4149f26fe4365d82ff84c17414de26762868a7ffb134fbf3b7eda3c9cd8c7"
+    },
+    "lossless_geometry": {
+      "parts": [
+        {
+          "file": "geometry-01.mkv",
+          "bytes": 12460668,
+          "sha256": "6bcee82778bc5695a471c5cf5ff75362293c5f440698d3901516828887dc863c",
+          "frames": 24,
+          "global_frames": [
+            0,
+            24
+          ]
+        },
+        {
+          "file": "geometry-02.mkv",
+          "bytes": 12444512,
+          "sha256": "1ed0c7103e3d6254d34f1d65f0ca91b347fd2bc65d24fc7186df1bc035bc6abf",
+          "frames": 24,
+          "global_frames": [
+            24,
+            48
+          ]
+        },
+        {
+          "file": "geometry-03.mkv",
+          "bytes": 12461542,
+          "sha256": "3aefd33b77e82e2ccd4c296672a107ff67f3237cb204195a9b8e55648cd6c71b",
+          "frames": 24,
+          "global_frames": [
+            48,
+            72
+          ]
+        },
+        {
+          "file": "geometry-04.mkv",
+          "bytes": 12553705,
+          "sha256": "1736c0511a642a7b723a6436e1d00d36f433ba311e00a7b9e3af50aae6c30f32",
+          "frames": 24,
+          "global_frames": [
+            72,
+            96
+          ]
+        },
+        {
+          "file": "geometry-05.mkv",
+          "bytes": 12670951,
+          "sha256": "26345e2a2fa6be8639ee83403ab63668f8fd3dd90d811394e275bd635f4bb43c",
+          "frames": 24,
+          "global_frames": [
+            96,
+            120
+          ]
+        },
+        {
+          "file": "geometry-06.mkv",
+          "bytes": 12804515,
+          "sha256": "6e8da7f675894230c512f43e9dfd6c5dc4891b7ef9083c009658c658ae90f6b9",
+          "frames": 24,
+          "global_frames": [
+            120,
+            144
+          ]
+        },
+        {
+          "file": "geometry-07.mkv",
+          "bytes": 12888405,
+          "sha256": "7e2e4e3f67a2150170eee9a42171f899c839c9439ee8b91142a7bb8a2bf68644",
+          "frames": 24,
+          "global_frames": [
+            144,
+            168
+          ]
+        },
+        {
+          "file": "geometry-08.mkv",
+          "bytes": 6412382,
+          "sha256": "4dae28c84cc3e3926edcbb4bab6fac9f68ee6cb589fe28e88be41e889a825892",
+          "frames": 12,
+          "global_frames": [
+            168,
+            180
+          ]
+        }
+      ],
+      "original_png_bytes_restored": false,
+      "canonical_pixel_format": "BGRA"
+    },
+    "source_overlay_preflight": {
+      "status": "PASS_SOURCE_OVERLAY_ONLY",
+      "frames": 2700,
+      "safe_xyxy": [
+        87,
+        231,
+        864,
+        1497
+      ],
+      "element_union_xyxy": {
+        "series": [
+          285,
+          244,
+          668,
+          270
+        ],
+        "title": [
+          208,
+          306,
+          743,
+          359
+        ],
+        "brand": [
+          393,
+          1466,
+          560,
+          1494
+        ],
+        "note": [
+          242,
+          1424,
+          710,
+          1460
+        ],
+        "formula": [
+          108,
+          400,
+          844,
+          566
+        ],
+        "graph_title": [
+          165,
+          1218,
+          696,
+          1250
+        ],
+        "tick_-5": [
+          120,
+          1351,
+          152,
+          1373
+        ],
+        "tick_0": [
+          136,
+          1274,
+          151,
+          1296
+        ],
+        "legend": [
+          165,
+          1391,
+          550,
+          1421
+        ]
+      },
+      "trace_sha256": "9fd8eb301d87f3dcababd5bf7af1e75271066068fea6ecf9e684d902b3724933"
+    },
+    "quality": {
+      "unit_tests": 80,
+      "math": {
+        "decimal_rk4_50_digit_at_selected_samples": {
+          "0": "0.00001",
+          "4311": "0.98383908955327987524619421163357749932035243797235",
+          "4312": "1.0251436045602336585354934710705201970527594086149",
+          "first_strict_crossing": 4312,
+          "4313": "1.0673196719484890676223077747414871341686713567144"
+        },
+        "production_binary64_at_selected_samples": {
+          "0": 1.0000000000065512e-05,
+          "4311": 0.9838391236539683,
+          "4312": 1.0251436401019747,
+          "4313": 1.0673197089630646
+        },
+        "source_frame_samples": {
+          "1593": 4310,
+          "1594": 4313
+        },
+        "note": "Recomputed finite-grid result, no long-horizon or continuous-root claim."
+      },
+      "media": {
+        "status": "PARTIAL_PREVIEW_CHECKS_PASS",
+        "source_interval": [
+          0.0,
+          3.0
+        ],
+        "frames": 180,
+        "unsafe_x": 0,
+        "bounds_min": [
+          136,
+          824,
+          556,
+          1309
+        ],
+        "bounds_max": [
+          136,
+          824,
+          556,
+          1309
+        ],
+        "lufs_i": -15.65,
+        "dbtp": -2.89,
+        "sha256": "f2683fe4f10453422ce40c34143f417947161fdb7f8c8f971f47281d2c1687ce",
+        "limitations": [
+          "bright pixel band only",
+          "not physical mobile test",
+          "not final master"
+        ]
+      },
+      "formula_opening": {
+        "status": "PASS_DECODED_OPENING_HOLD",
+        "formula_id": "F03",
+        "hold_frames": 180,
+        "hold_seconds": 3.0,
+        "hold_shape_min_iou": 0.9998417220639443,
+        "roi_xywh": [
+          86,
+          400,
+          778,
+          168
+        ]
+      },
+      "video_color": {
+        "status": "PASS_SAMPLED_ENCODED_COLOR",
+        "metadata": {
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_primaries": "bt709",
+          "color_transfer": "bt709"
+        },
+        "reference_frames": [
+          {
+            "frame": 0,
+            "reference": "frame_0000.png",
+            "ycbcr_errors": [
+              {
+                "mae": 0.1679513888888889,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.1511400462962963,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.16052083333333333,
+                "p95": 1.0
+              }
+            ]
+          },
+          {
+            "frame": 90,
+            "reference": "frame_0090.png",
+            "ycbcr_errors": [
+              {
+                "mae": 0.2101634837962963,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.18381944444444445,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.1961766975308642,
+                "p95": 1.0
+              }
+            ]
+          },
+          {
+            "frame": 179,
+            "reference": "frame_0179.png",
+            "ycbcr_errors": [
+              {
+                "mae": 0.2532624421296296,
+                "p95": 2.0
+              },
+              {
+                "mae": 0.2036130401234568,
+                "p95": 1.0
+              },
+              {
+                "mae": 0.22224922839506173,
+                "p95": 1.0
+              }
+            ]
+          }
+        ],
+        "patch_test": "PASS_DISPLAY_REFERRED_COLOR_PATCHES",
+        "scope": "sampled decoded YCbCr against actual RGB reference; not calibrated display or linear-light rendering"
+      },
+      "encoded_audio": {
+        "duration_ts": 144000,
+        "expected_pcm_samples": 144000,
+        "scope": "muxed track timestamps; decoded AAC may contain tail padding",
+        "start_pts": 0,
+        "time_base": "1/48000"
+      },
+      "all_three_formulas_compiled": true
+    },
+    "full_1080p_episode": "NOT_YET_VALIDATED",
+    "physical_phone": "NOT_RUN",
+    "formal_4k_master": "NOT_RUN",
+    "sculta_in_EP021": "NOT_RUN",
+    "formal_art_review": "NOT_RUN",
+    "public_platform_release": "NOT_RUN"
   }
 }

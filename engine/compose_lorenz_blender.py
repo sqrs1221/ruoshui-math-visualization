@@ -198,6 +198,8 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                         clearance=border_clearance(bbox,record.get('render_border_pixels'),w,h)
                     image=graphics.compose(np.asarray(im),record['shot'],record['sample'],f)
                 row={'frame':f,'sample':record['sample'],'alpha_bbox':list(bbox),'geometry_sha256':actual_sha}
+                if graphics.last_layout is not None:
+                    row['overlay_ink']=graphics.last_layout
                 if expected_pixels is not None:
                     row.update(original_png_sha256=record['sha256'],source_bgra_md5=expected_pixels)
                 if clearance is not None:

@@ -1,5 +1,7 @@
 """Shared EP021 display-referred formula, subtitle and distance graph composition."""
 import hashlib
+import math
+from functools import lru_cache
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -21,6 +23,32 @@ def crossing_cue(shot, sample, first):
     """Hold the claim only just after the first crossing in the explanation."""
     return (shot == 3 and first is not None
             and 0 <= sample - first < round(2.0 / DT))
+
+
+@lru_cache(maxsize=4096)
+def text_ink(text, size, anchor=None):
+    """Exact nonzero glyph ink relative to the same Pillow drawing anchor."""
+    font=ImageFont.truetype(FONT,size,index=2)
+    x0,y0,x1,y1=font.getbbox(text,anchor=anchor)
+    patch=Image.new('L',(x1-x0+4,y1-y0+4))
+    ImageDraw.Draw(patch).text((2-x0,2-y0),text,font=font,anchor=anchor,fill=255)
+    a,b,c,d=patch.getbbox()
+    return a+x0-2,b+y0-2,c+x0-2,d+y0-2
+
+
+def ink_receipt(boxes,width,height):
+    """Check actual text/formula source ink against the project's safe area."""
+    safe=(math.ceil(.08*width),math.ceil(.12*height),math.floor(.8*width),math.floor(.78*height))
+    for name,(x0,y0,x1,y1) in boxes.items():
+        if not (safe[0]<=x0<x1<=safe[2] and safe[1]<=y0<y1<=safe[3]):
+            raise ValueError(f'{name} ink {(x0,y0,x1,y1)} exceeds safe area {safe}')
+    for i,(name,a) in enumerate(boxes.items()):
+        for other,b in list(boxes.items())[i+1:]:
+            if min(a[2],b[2])>max(a[0],b[0]) and min(a[3],b[3])>max(a[1],b[1]):
+                raise ValueError(f'{name} overlaps {other}')
+    if 'formula' in boxes and boxes['formula'][2]-boxes['formula'][0]>.95*(safe[2]-safe[0]):
+        raise ValueError('formula ink exceeds 95% of the safe width')
+    return dict(safe_xyxy=safe,ink_xyxy=boxes)
 
 
 class LorenzGraphics:
@@ -64,17 +92,32 @@ class LorenzGraphics:
                              'display_size':list(eqs[-1].size),'layer_backend':formula_backend,**extra})
         yy,xx=np.ogrid[:H,:W]; glow=np.exp(-(((xx-238*k)/(200*k))**2+((yy-454*k)/(310*k))**2)); bg=Image.fromarray(np.stack([5+glow*11,10+glow*20,21+glow*33],-1).astype(np.uint8)).convert('RGBA'); del yy,xx,glow
         layers=[]
+        self.strict=W>=1080
+        self.size=W,H
+        self.static_boxes=[]
+        self.last_layout=None
+        def text_at(draw,boxes,name,text,x,y,size,col,anchor=None):
+            x,y=px(x),px(y)
+            draw.text((x,y),text,font=font(size),anchor=anchor,fill=col)
+            if self.strict:
+                a,b,c,d=text_ink(text,px(size),anchor)
+                boxes[name]=(x+a,y+b,x+c,y+d)
+        self.text_at=text_at
         for j, shot in enumerate(SHOTS):
             title='规则确定，远期难预测' if j==4 else shot[5]
             note='有限时间数值演示' if j==5 else shot[6]
             layer=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(layer)
-            for text,y,size,col in [('MATHEMATICAL WONDERS / 021',122,13,(151,182,204)),(title,153,27,(244,243,231)),('三千弱水杂谈',740,15,(167,190,210))]:
-                d.text((px(238),px(y)),text,font=font(size),anchor='mt',fill=col)
+            boxes={}
+            text_at(d,boxes,'series','MATHEMATICAL WONDERS / 021',238,122,13,(151,182,204),'mt')
+            text_at(d,boxes,'title',title,238,153,27,(244,243,231),'mt')
+            text_at(d,boxes,'brand','三千弱水杂谈',238,733 if self.strict else 740,14 if self.strict else 15,(167,190,210),'mt')
+            self.note_y=712 if self.strict else 717
             if j != 3:
-                d.text((px(238),px(717)),note,font=font(16),anchor='mt',fill=(214,230,240))
+                text_at(d,boxes,'note',note,238,self.note_y,16,(214,230,240),'mt')
             eq=eqs[shot[4]]
             if formula_motion=='static':
-                layer.alpha_composite(eq,(px(238)-eq.width//2,px(200)))
+                self.place_formula(layer,eq,boxes,px)
+            self.static_boxes.append(boxes)
             box=layer.getbbox(); assert box[0]>=43*k and box[2]<=432*k and box[1]>=115*k and box[3]<=758*k,box
             layers.append(Image.alpha_composite(bg,layer))
         logs=np.log10(dist); lo=min(-6.,float(logs.min())); hi=2.; gx,gy,gw,gh=82,626,330,62
@@ -85,18 +128,27 @@ class LorenzGraphics:
         self.px,self.font=px,font
         self.graph,self.log_limits,self.graph_box=graph,(lo,hi),(gx,gy,gw,gh)
 
+    def place_formula(self,layer,eq,boxes,px):
+        x,y=px(238)-eq.width//2,px(200)
+        layer.alpha_composite(eq,(x,y))
+        if self.strict and (bounds:=eq.getchannel('A').getbbox()):
+            a,b,c,d=bounds
+            boxes['formula']=(x+a,y+b,x+c,y+d)
+
     def compose(self,rgba,j,n,frame=None):
-        layers=self.layers; px,font=self.px,self.font
+        layers=self.layers; px=self.px
         graph=self.graph; lo,hi=self.log_limits; gx,gy,gw,gh=self.graph_box
         layer=layers[j]
+        boxes=self.static_boxes[j].copy()
         if self.motion:
             step=formula_fade_index(frame,self.fps,j)
             formula=SHOTS[j][4]
             eq=self.eqs[formula] if step is None else self.motion[formula][step]
             layer=layer.copy()
-            layer.alpha_composite(eq,(px(238)-eq.width//2,px(200)))
+            self.place_formula(layer,eq,boxes,px)
         im=Image.alpha_composite(layer,Image.fromarray(rgba)); d=ImageDraw.Draw(im)
-        d.text((px(gx),px(604)),f'模型时间 {n*DT:05.2f}   ·   距离的常用对数',font=font(16),fill=(225,238,248))
+        model_time=f'{n*DT:06.3f}' if self.strict else f'{n*DT:05.2f}'
+        self.text_at(d,boxes,'graph_title',f'模型时间 {model_time}   ·   距离的常用对数',gx,604,16,(225,238,248))
         d.rectangle((px(gx),px(gy),px(gx+gw),px(gy+gh)),outline=(73,101,126),width=px(1))
         show=crossing_cue(j,n,self.first)
         if show:
@@ -104,11 +156,16 @@ class LorenzGraphics:
             d.line((px(gx),level,px(gx+gw),level),fill=(126,105,69),width=px(1))
         d.line(graph,fill=(159,206,229),width=px(2))
         for tick in (-5,0):
-            y=px(gy+gh*(hi-tick)/(hi-lo)); d.line((px(gx-3),y,px(gx),y),fill=(135,178,202),width=px(1)); d.text((px(gx-6),y),str(tick).replace('-', '−'),font=font(15),anchor='rm',fill=(225,238,248))
+            y=px(gy+gh*(hi-tick)/(hi-lo)); d.line((px(gx-3),y,px(gx),y),fill=(135,178,202),width=px(1)); self.text_at(d,boxes,f'tick_{tick}',str(tick).replace('-', '−'),gx-6,gy+gh*(hi-tick)/(hi-lo),15,(225,238,248),'rm')
         pos=px(gx+gw*n*DT/T); d.line((pos,px(gy),pos,px(gy+gh)),fill=(255,206,115),width=px(3))
-        d.text((px(gx),px(691)),'青圆：轨迹一    金方：轨迹二',font=font(15),fill=(216,234,245))
+        self.text_at(d,boxes,'legend','青圆：轨迹一    金方：轨迹二',gx,691,15,(216,234,245))
         if j == 3:
-            label='两条轨迹的距离首次超过 1' if show else SHOTS[3][6]
-            d.text((px(238),px(716 if show else 717)),label,font=font(18 if show else 16),
-                   anchor='mt',fill=(255,216,150) if show else (214,230,240))
+            label=SHOTS[3][6]
+            if show:
+                label=(f'首次超过 1：模型时刻 {self.first*DT:.3f}' if self.strict
+                       else '两条轨迹的距离首次超过 1')
+            self.text_at(d,boxes,'note',label,238,self.note_y if self.strict or not show else 716,
+                         18 if show else 16,(255,216,150) if show else (214,230,240),'mt')
+        if self.strict:
+            self.last_layout=ink_receipt(boxes,*self.size)
         return im
