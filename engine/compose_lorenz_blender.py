@@ -65,6 +65,24 @@ def validate_checkpoint(geometry, receipt, frames):
     return {k:v for k,v in job.items() if k!='frames'}
 
 
+def border_clearance(bbox, region, width, height):
+    """Distance from decoded Alpha to the render border, in native pixels.
+
+    Blender records a bottom-origin, half-open rectangle. Pillow reports a
+    top-origin, half-open bounding box. Zero clearance could hide clipping.
+    """
+    if not isinstance(region,(list,tuple)) or len(region)!=4 or any(type(x) is not int for x in region):
+        raise ValueError('invalid render border')
+    x0,y0,x1,y1=region
+    if not (0<=x0<x1<=width and 0<=y0<y1<=height):
+        raise ValueError('render border outside native canvas')
+    a,b,c,d=bbox
+    clearance=min(a-x0,b-(height-y1),x1-c,(height-y0)-d)
+    if clearance<=0:
+        raise ValueError('decoded Alpha reaches or crosses the render border')
+    return clearance
+
+
 def compose(geometry, trajectory, out, video=False):
     geometry,trajectory,out=map(Path,(geometry,trajectory,out))
     out.mkdir(parents=True,exist_ok=True)
@@ -107,8 +125,13 @@ def compose(geometry, trajectory, out, video=False):
                     k=w/540
                     if not bbox or not (bbox[0]>=43*k and bbox[2]<=432*k and bbox[1]>=284*k and bbox[3]<=600*k):
                         raise ValueError(f'nontransparent geometry outside allowed band: {f}: {bbox}')
+                    clearance=None
+                    if receipt.get('border'):
+                        clearance=border_clearance(bbox,record.get('render_border_pixels'),w,h)
                     image=graphics.compose(np.asarray(im),record['shot'],record['sample'])
                 row={'frame':f,'sample':record['sample'],'alpha_bbox':list(bbox),'geometry_sha256':record['sha256']}
+                if clearance is not None:
+                    row['border_clearance_px']=clearance
                 if not video or f in reference_frames:
                     ref=out/f'frame_{f:04}.png'; image.save(ref)
                     row['composite_sha256']=digest(ref)

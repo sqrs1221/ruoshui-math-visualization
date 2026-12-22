@@ -1253,5 +1253,80 @@
       "bytes": 353681,
       "sha256": "fcbafdc90250be93b9d99968555b3b71f2330b1eb3b3f4f4087ed539c9941ec9"
     }
+  },
+  "blender_m242": {
+    "baseline_main": "499ff3d3ca66aa333939546dcb209b84d6c3ef07",
+    "status": "PREVIEW_RENDERED",
+    "backend": "Blender 4.3.2 Cycles CPU / RK4 / pdfLaTeX / FFmpeg",
+    "source_interval": [
+      22,
+      22.5
+    ],
+    "width": 2160,
+    "height": 3840,
+    "fps": 60,
+    "frames": 30,
+    "reused_native_frames": 16,
+    "new_native_frames": 14,
+    "geometry_seconds_this_resume": 278.729,
+    "geometry_job_sha256": "0c195f1932335ee7e050be5b9309df1235edabda400e4806d24a9823b0834d7b",
+    "video": {
+      "file": "EP021_M242_原生4K60_22秒.mp4",
+      "bytes": 355544,
+      "sha256": "61a29423f2a7d68a608b58a8fb9addad73737568941ed7cc6bbf21fbf834f17e"
+    },
+    "lossless_geometry": {
+      "full": {
+        "file": "EP021_M242_原生透明无损帧.mkv",
+        "bytes": 53077079,
+        "sha256": "d7b168efd137ee305d09bff0d3636d1715578824ce657344e26c7c28cd854fd7"
+      },
+      "parts": [
+        {
+          "file": "EP021_M242_无损透明帧_01.mkv",
+          "bytes": 14135708,
+          "sha256": "da6b06b4d8d31a1f859904c9a9edd1963ef5383cd777b6c332cf6c350b3fab7b",
+          "frames": 8
+        },
+        {
+          "file": "EP021_M242_无损透明帧_02.mkv",
+          "bytes": 14170203,
+          "sha256": "6182fcbe179ba0268d1a2e9a7043aa4f7d2a7801d8ea5dcf87fce83eb6fca6ce",
+          "frames": 8
+        },
+        {
+          "file": "EP021_M242_无损透明帧_03.mkv",
+          "bytes": 14168278,
+          "sha256": "56272430587f6b3e0e4f1fe1c1363f0f7d6ed6cea07376b91f990a09f5eb13a4",
+          "frames": 8
+        },
+        {
+          "file": "EP021_M242_无损透明帧_04.mkv",
+          "bytes": 10605196,
+          "sha256": "c5cf414b59a9b027725ca96f0e4a601fc441762d9d5830baee013a574ded3a77",
+          "frames": 6
+        }
+      ],
+      "decoded_pixels_match_source_png": true,
+      "frame_count": 30
+    },
+    "evidence": {
+      "file": "EP021_M242_验收凭据.zip",
+      "bytes": 360333,
+      "sha256": "830a3086313344564f6c7b00962643873e09fbe5daac0e289fe88e43924082ed"
+    },
+    "qa": {
+      "formulas": 3,
+      "unittests": 56,
+      "minimum_alpha_clearance_px": 46,
+      "decoded_frames": 30,
+      "limited_bright_band_out_of_bounds": 0,
+      "lufs_i": -14.85,
+      "dbtp": -7.87,
+      "sampled_color": "PASS_SAMPLED_ENCODED_COLOR",
+      "mobile_size_decode": "PASS_SAMPLED",
+      "physical_phone": "NOT_RUN",
+      "full_master": "NOT_RUN"
+    }
   }
 }

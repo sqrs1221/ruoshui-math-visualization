@@ -72,3 +72,20 @@ class JobBindingTests(unittest.TestCase):
             with self.assertRaises(ValueError): validate_checkpoint(p,{'frames':records},[1,2])
             (p/'checkpoint.json').write_text(json.dumps({'job_sha256':sha,'records':records[:1]}))
             with self.assertRaises(ValueError): validate_checkpoint(p,receipt,[1,2])
+
+
+class BorderClearanceTests(unittest.TestCase):
+    def test_pillow_top_and_blender_bottom_use_distinct_y_origins(self):
+        from engine.compose_lorenz_blender import border_clearance
+        # Blender y=30..70 on a 140-pixel image means Pillow y=70..110.
+        self.assertEqual(border_clearance((12,74,28,101),(8,30,40,70),80,140),4)
+
+    def test_reject_touch_outside_and_invalid_metadata(self):
+        from engine.compose_lorenz_blender import border_clearance
+        for bbox,region in (((8,74,28,101),(8,30,40,70)),
+                            ((12,69,28,101),(8,30,40,70)),
+                            ((12,74,28,110),(8,30,40,70)),
+                            ((12,74,28,101),(8,30,81,70)),
+                            ((12,74,28,101),None)):
+            with self.subTest(bbox=bbox,region=region), self.assertRaises(ValueError):
+                border_clearance(bbox,region,80,140)
