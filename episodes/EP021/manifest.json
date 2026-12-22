@@ -1520,5 +1520,86 @@
     "physical_phone": "NOT_RUN",
     "full_master": "NOT_RUN",
     "mathtex_animation": "NOT_RUN"
+  },
+  "manim_m244": {
+    "baseline_main": "ab2062c71386276215ef42b0fffb3ac62f6a5958",
+    "status": "PREVIEW_RENDERED",
+    "backend": "Blender 4.3.2 Cycles CPU + real pdfLaTeX SVG and Manim 0.19.0 FadeIn",
+    "source_interval": [
+      8.75,
+      11.5
+    ],
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 165,
+    "new_blender_frames": 165,
+    "geometry_seconds": 84.254,
+    "fade": {
+      "from_formula": "F01",
+      "to_formula": "F02",
+      "source_video_time": 9.0,
+      "seconds": 0.4,
+      "decoded_qa": {
+        "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+        "source_first_frame": 525,
+        "cue_frame": 540,
+        "fade_frames": 24,
+        "hold_frames": 126,
+        "hold_seconds": 2.1,
+        "roi_xywh": [
+          43,
+          200,
+          389,
+          84
+        ],
+        "relative_decoded_ink_energy": {
+          "initial": 0.0,
+          "middle": 0.2771444967589634,
+          "hold_min": 0.9971763202170255
+        }
+      }
+    },
+    "qa": {
+      "unittests": 61,
+      "real_formulas": 3,
+      "decoded_frames": 165,
+      "limited_bright_band_out_of_bounds": 0,
+      "alpha_clearance_min": 23,
+      "lufs_i": -14.2,
+      "dbtp": -4.66,
+      "sampled_color": "PASS_SAMPLED_ENCODED_COLOR",
+      "previously_stable_composite_rgb_equal": 3,
+      "physical_phone": "NOT_RUN",
+      "full_master": "NOT_RUN"
+    },
+    "video": {
+      "file": "EP021_M244_公式切换_540p60.mp4",
+      "bytes": 206322,
+      "sha256": "8147cd044e339dc1b4ee220c264f1e1db65a4e059924d9760ab02c24cdbf5611"
+    },
+    "evidence": {
+      "file": "EP021_M244_公式动画验收.zip",
+      "bytes": 600334,
+      "sha256": "c3ffc661147fb88b2785eb7c358cdaae010f3d8951eac31f573c1cc9246d9cee"
+    },
+    "lossless_geometry": {
+      "frames": 165,
+      "decoded_matches_png": true,
+      "parts": [
+        {
+          "file": "EP021_M244_透明几何_01.mkv",
+          "bytes": 13815292,
+          "sha256": "6d566c87af95d9442b60fdac0971a47e63639c67a783eae92433833740633e62",
+          "frames": 83
+        },
+        {
+          "file": "EP021_M244_透明几何_02.mkv",
+          "bytes": 13709760,
+          "sha256": "05feb7d5b8237661122cec79939e233455a1eeda5eb693f8ed5a95183c76c24f",
+          "frames": 82
+        }
+      ]
+    }
   }
 }

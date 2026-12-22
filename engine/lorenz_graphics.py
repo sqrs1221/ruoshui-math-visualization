@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from engine.lorenz import DT,T
+from engine.lorenz_formula_timeline import FORMULA_FADE_SECONDS, formula_fade_index
 from engine.lorenz_timeline import SHOTS
 from engine.latex import compile_formula
 
@@ -23,30 +24,40 @@ def crossing_cue(shot, sample, first):
 
 
 class LorenzGraphics:
-    def __init__(self,width,out,dist,formula_backend='latex'):
+    def __init__(self,width,out,dist,formula_backend='latex',formula_motion='static',fps=60):
         if formula_backend not in ('latex','manim'):
             raise ValueError('unsupported formula backend')
+        if formula_motion not in ('static','fade') or (formula_motion=='fade' and formula_backend!='manim'):
+            raise ValueError('formula fade requires the Manim backend')
         W,H=width,width*16//9; k=W/540; out=Path(out)
         out.mkdir(parents=True,exist_ok=True)
         def px(x): return round(x*k)
         def font(s): return ImageFont.truetype(FONT,px(s),index=2)
         def digest(path):
             with Path(path).open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
-        eqs=[]; formulas=[]
+        eqs=[]; formulas=[]; motion=[]
         for i,s in enumerate(Path('episodes/EP021/formulas.tex').read_text().splitlines()):
             path=out/f'F{i+1:02}.png'; display=s
             if i==2: display=r'\begin{gathered}'+s.replace(r',\qquad',r'\\')+r'\end{gathered}'
             eq=compile_formula(display,path)
-            extra={}
+            extra={}; masks=[]
             if formula_backend=='manim':
                 from engine.manim_formula_asset import render_formula
                 manim_png=out/f'F{i+1:02}-manim.png'
-                eq,extra=render_formula(path.with_suffix('.pdf'),eq,manim_png)
+                eq,extra,masks=render_formula(path.with_suffix('.pdf'),eq,manim_png,
+                                              round(FORMULA_FADE_SECONDS*fps) if formula_motion=='fade' else 0)
                 extra.update(svg_sha256=digest(manim_png.with_suffix('.svg')),
                              source_svg_sha256=digest(manim_png.with_suffix('.poppler.svg')),
                              manim_png_sha256=digest(manim_png))
             scale=min(368*k/eq.width,83*k/eq.height)
             eqs.append(eq.resize((max(1,round(eq.width*scale)),max(1,round(eq.height*scale))),Image.Resampling.LANCZOS))
+            if masks:
+                rgba=[]
+                for mask in masks:
+                    f=eqs[-1].copy()
+                    f.putalpha(mask.resize(f.size,Image.Resampling.LANCZOS))
+                    rgba.append(f)
+                motion.append(rgba)
             formulas.append({'tex':s,'display_tex':display,'png_sha256':digest(path),
                              'pdf_sha256':digest(path.with_suffix('.pdf')),
                              'log_sha256':digest(path.with_suffix('.log')),
@@ -59,19 +70,30 @@ class LorenzGraphics:
                 d.text((px(238),px(y)),text,font=font(size),anchor='mt',fill=col)
             if j != 3:
                 d.text((px(238),px(717)),shot[6],font=font(16),anchor='mt',fill=(214,230,240))
-            eq=eqs[shot[4]]; layer.alpha_composite(eq,(px(238)-eq.width//2,px(200))); box=layer.getbbox(); assert box[0]>=43*k and box[2]<=432*k and box[1]>=115*k and box[3]<=758*k,box
+            eq=eqs[shot[4]]
+            if formula_motion=='static':
+                layer.alpha_composite(eq,(px(238)-eq.width//2,px(200)))
+            box=layer.getbbox(); assert box[0]>=43*k and box[2]<=432*k and box[1]>=115*k and box[3]<=758*k,box
             layers.append(Image.alpha_composite(bg,layer))
         logs=np.log10(dist); lo=min(-6.,float(logs.min())); hi=2.; gx,gy,gw,gh=82,626,330,62
         graph=[(px(gx+gw*i/(len(logs)-1)),px(gy+gh*(hi-float(logs[i]))/(hi-lo))) for i in range(0,len(logs),10)]
         self.first=first_sample_above_one(dist)
         self.layers,self.formulas=layers,formulas
+        self.eqs,self.motion,self.fps=eqs,motion,fps
         self.px,self.font=px,font
         self.graph,self.log_limits,self.graph_box=graph,(lo,hi),(gx,gy,gw,gh)
 
-    def compose(self,rgba,j,n):
+    def compose(self,rgba,j,n,frame=None):
         layers=self.layers; px,font=self.px,self.font
         graph=self.graph; lo,hi=self.log_limits; gx,gy,gw,gh=self.graph_box
-        im=Image.alpha_composite(layers[j],Image.fromarray(rgba)); d=ImageDraw.Draw(im)
+        layer=layers[j]
+        if self.motion:
+            step=formula_fade_index(frame,self.fps,j)
+            formula=SHOTS[j][4]
+            eq=self.eqs[formula] if step is None else self.motion[formula][step]
+            layer=layer.copy()
+            layer.alpha_composite(eq,(px(238)-eq.width//2,px(200)))
+        im=Image.alpha_composite(layer,Image.fromarray(rgba)); d=ImageDraw.Draw(im)
         d.text((px(gx),px(604)),f'模型时间 {n*DT:05.2f}   ·   距离的常用对数',font=font(16),fill=(225,238,248))
         d.rectangle((px(gx),px(gy),px(gx+gw),px(gy+gh)),outline=(73,101,126),width=px(1))
         show=crossing_cue(j,n,self.first)

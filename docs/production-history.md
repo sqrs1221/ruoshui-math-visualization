@@ -449,3 +449,8 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.43 EP021 Manim 公式路径
 
 复用 pdfLaTeX 公式真源与两段已核验的 Blender 几何；Poppler 转真实 LaTeX 字形到 SVG，Inkscape 将笔画转为轮廓，Manim 0.19.0/Cairo 渲染覆盖率，最终合成透明公式。修正初次对照中的分数线颜色问题，新增字形丢失/变形和透明覆盖率回归。详见 [本集 QA](../episodes/EP021/qa.md)。这不是 MathTex 或公式动画验收，不重复计数几何帧；正式 0/5、0/100。
+
+
+## M2.44 EP021 公式换镜动画
+
+按共享时间轴在实际 9 秒切点完成 F01 方程组切出、F02 参数原位渐显；Manim 的真实透明动画复用现有公式矢量流程，不动画变形数学符号。新增 Blender 8.75–11.5 秒透明工程段，旧已验段不重渲。见 [本集 QA](../episodes/EP021/qa.md)。独立 540p60 工程验收，不计作 4K60 完整母版；正式 0/5、0/100。

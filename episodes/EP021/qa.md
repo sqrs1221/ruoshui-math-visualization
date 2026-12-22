@@ -204,3 +204,14 @@ python -m engine.qa_story --path renders/M240/composite-final/preview.mp4 --widt
 复现：可在正常的 Python 环境安装 Manim 0.19.0、Pango/Cairo 开发包及该 Python 的头文件；需要现有 TeX、Poppler（含 `pdftocairo`）、Inkscape、FFmpeg、数值依赖和品牌字体，不需要 `dvisvgm`。在当前云计算环境只向独立工作目录解包 Debian 开发包、构建 Manim 依赖，未替换系统库。合成沿用 M2.42 命令，加 `--formula-backend manim`；分段拼接须使用相同公式后端和同质渲染身份。
 
 实测 Python 3.13.5、Poppler 25.03、Inkscape 1.4、Manim 0.19.0/Cairo 1.18.4。三个公式资产均实际编译并后端对照；两个视频镜头实际显示 F03，F01 和 F02 的核验限独立公式资产。两次合成分别复用原 540×960 的 120 帧和原生 2160×3840 的 30 帧，逐帧几何 SHA-256 与采样索引对照一致。完整解码、60fps 媒体时序及三参考帧 BT.709 抽检通过；手机尺寸实解码画面已人工抽看，限定亮像素横向越界 0；59 项单测通过。物理真机、Sculta 本集正式合成、公式动画和全长母版仍未验收。
+
+
+## M2.44 Manim 公式换镜淡入与停留
+
+基线 `ab2062c71386276215ef42b0fffb3ac62f6a5958`。依共享分镜保持 9.000 视频秒的实际切点：F01 洛伦兹方程组切出，F02 经典参数淡入，不让数学意义不同的符号彼此形变。不在 22 秒的 F03 稳态片段人工重播入场。首页第一帧及后续不换公式的切点不淡入。
+
+选取以前没有同段 Blender 透明几何的 8.75–11.5 秒，保留新版已经验过的 21 秒以后片段，不重渲它们。复用原数学 NPZ、RK4 证据、相机与几何入口。公式仍从真实 pdfLaTeX PDF 的字形路径取得；由 Manim 0.19.0 的 `FadeIn` 在全局帧时刻逐样本渲染透明覆盖率。对齐规范色，不重画公式；检查 Alpha 单调、不得越界、终点与稳定层逐像素相同。合成身份单独记录动画模式，避免混拼静态模式。
+
+复现：按本集现有 Blender 命令配置 540×960、60fps、16 samples、`--interval 8.75 11.5 --border`。合成开启 `--formula-backend manim --formula-motion fade`。最终视频使用 `python -m engine.qa_formula_motion VIDEO --width 540 --fps 60 --first-frame 525 --cue-frame 540 --fade-frames 24 --hold-frames 126` 复验。
+
+实测：540×960/60fps 的 165 张新 Blender 帧耗时 84.254 秒。三条公式实编，61 项单测通过。实际解码的 F02 在 24 帧淡入后稳定显示 126 帧（2.1 秒）；合成首中末、字幕与水印抽看通过，限定亮像素横向越界为 0；三参考帧 BT.709 编码比对通过。旧过阈段选 3 帧逐像素 A/B 复核，静态模式与动画模式在稳态输出相同。两份 FFV1 透明几何无损存档逐帧解码对照源 PNG 一致。真机、4K 本镜头、完整母版和本集 Sculta 正式合成未运行。

@@ -32,9 +32,9 @@ def brand_formula_ink(alpha):
     return layer
 
 
-def render_formula(pdf, reference, output):
+def render_formula(pdf, reference, output, fade_steps=0):
     """Render one tight LaTeX PDF through real Manim, failing on clipped or lost glyphs."""
-    from manim import Scene, SVGMobject, tempconfig, __version__
+    from manim import FadeIn, Scene, SVGMobject, tempconfig, __version__
 
     pdf, output = Path(pdf), Path(output)
     svg = output.with_suffix('.svg')
@@ -58,14 +58,37 @@ def render_formula(pdf, reference, output):
         scene.add(formula)
         scene.renderer.update_frame(scene)
         rendered = scene.renderer.get_frame()
-    if rendered.ndim != 3 or rendered.shape[2] != 4:
-        raise RuntimeError('Manim formula needs a transparent RGBA frame')
-    alpha = Image.fromarray(rendered[:,:,3])
-    box = alpha.getbbox()
-    if not box or box[0]==0 or box[1]==0 or box[2]==alpha.width or box[3]==alpha.height:
-        raise ValueError('Manim formula layer is empty or clipped')
+        if rendered.ndim != 3 or rendered.shape[2] != 4:
+            raise RuntimeError('Manim formula needs a transparent RGBA frame')
+        alpha = Image.fromarray(rendered[:,:,3].copy())
+        box = alpha.getbbox()
+        if not box or box[0]==0 or box[1]==0 or box[2]==alpha.width or box[3]==alpha.height:
+            raise ValueError('Manim formula layer is empty or clipped')
+        if fade_steps:
+            animation=FadeIn(formula)
+            animation.begin()
+            frames=[]
+            for i in range(fade_steps+1):
+                animation.interpolate(i/fade_steps)
+                scene.renderer.update_frame(scene)
+                frame=Image.fromarray(scene.renderer.get_frame()[:,:,3].copy())
+                bounds=frame.getbbox()
+                if bounds and not (box[0]<=bounds[0]<=bounds[2]<=box[2] and box[1]<=bounds[1]<=bounds[3]<=box[3]):
+                    raise ValueError('Manim FadeIn left its stable ink rectangle')
+                frames.append(frame.crop(box))
+            animation.finish()
+        else:
+            frames=[]
     layer=brand_formula_ink(alpha.crop(box))
     agreement,ratio,coverage=check_glyph_masks(reference.getchannel('A'),layer.getchannel('A'))
     layer.save(output)
+    masses=[int(np.asarray(f).sum()) for f in frames]
+    fade={}
+    if frames:
+        if masses[0]!=0 or masses[-1]!=int(np.asarray(layer.getchannel('A')).sum()) or masses!=sorted(masses):
+            raise ValueError('Manim FadeIn must start transparent and end at stable coverage')
+        if not np.array_equal(np.asarray(frames[-1]),np.asarray(layer.getchannel('A'))):
+            raise ValueError('Manim FadeIn terminal pixels differ from the stable layer')
+        fade={'fade_alpha_masses':masses}
     return layer, {'manim_version':__version__,'renderer':'cairo','glyph_iou':agreement,
-                   'ink_aspect_drift':ratio,'glyph_coverage_at_2px':coverage}
+                   'ink_aspect_drift':ratio,'glyph_coverage_at_2px':coverage,**fade},frames[:-1]

@@ -83,7 +83,7 @@ def border_clearance(bbox, region, width, height):
     return clearance
 
 
-def compose(geometry, trajectory, out, video=False, formula_backend='latex'):
+def compose(geometry, trajectory, out, video=False, formula_backend='latex',formula_motion='static'):
     geometry,trajectory,out=map(Path,(geometry,trajectory,out))
     out.mkdir(parents=True,exist_ok=True)
     (out/'report.json').unlink(missing_ok=True)
@@ -98,7 +98,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex'):
     if video and frames!=list(range(frames[0],frames[-1]+1)):
         raise ValueError('video requires a contiguous native frame interval')
     start,end=frames[0]/fps,(frames[-1]+1)/fps
-    graphics=LorenzGraphics(w,out,dist,formula_backend)
+    graphics=LorenzGraphics(w,out,dist,formula_backend,formula_motion,fps)
     reference_frames={frames[0],frames[len(frames)//2],frames[-1]}
     pending=out/'preview.pending.mp4'
     proc=None
@@ -128,7 +128,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex'):
                     clearance=None
                     if receipt.get('border'):
                         clearance=border_clearance(bbox,record.get('render_border_pixels'),w,h)
-                    image=graphics.compose(np.asarray(im),record['shot'],record['sample'])
+                    image=graphics.compose(np.asarray(im),record['shot'],record['sample'],f)
                 row={'frame':f,'sample':record['sample'],'alpha_bbox':list(bbox),'geometry_sha256':record['sha256']}
                 if clearance is not None:
                     row['border_clearance_px']=clearance
@@ -147,7 +147,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex'):
                 'width':w,'height':h,'fps':fps,'frames':rows,'math':math_report,
                 'geometry_receipt_sha256':digest(geometry/'report.json'),
                 'trajectory_sha256':digest(trajectory),'formulas':graphics.formulas,
-                'formula_backend':formula_backend,'physical_phone':'NOT_RUN','formal_master':'NOT_RUN'}
+                'formula_backend':formula_backend,'formula_motion':formula_motion,'physical_phone':'NOT_RUN','formal_master':'NOT_RUN'}
         if video:
             check_video(pending,w,fps,len(frames))
             root=Path(__file__).resolve().parents[1]
@@ -156,10 +156,11 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex'):
                           {k:receipt[k] for k in ('blender','width','height','fps','samples','trajectory_sha256')},
                       'composite_sources':{p:digest(root/p) for p in (
                           'engine/compose_lorenz_blender.py','engine/lorenz_graphics.py',
-                          'engine/lorenz.py','engine/lorenz_timeline.py','engine/latex.py',
+                          'engine/lorenz.py','engine/lorenz_timeline.py','engine/lorenz_formula_timeline.py','engine/latex.py',
                           'engine/color_pipeline.py','engine/score.py','episodes/EP021/formulas.tex')},
                       'font_sha256':digest(FONT),'score_sha256':digest(score)}
             identity['formula_backend']=formula_backend
+            identity['formula_motion']=formula_motion
             if formula_backend=='manim':
                 provider='engine/manim_formula_asset.py'
                 identity['composite_sources'][provider]=digest(root/provider)
@@ -181,5 +182,6 @@ if __name__=='__main__':
     p.add_argument('--out',required=True)
     p.add_argument('--video',action='store_true')
     p.add_argument('--formula-backend',choices=('latex','manim'),default='latex')
+    p.add_argument('--formula-motion',choices=('static','fade'),default='static')
     a=p.parse_args()
-    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend)
+    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend,a.formula_motion)
