@@ -241,3 +241,16 @@ python -m engine.qa_story --path renders/M240/composite-final/preview.mp4 --widt
 复现：使用同一已核验数学 NPZ，按现有 Blender 入口在 540×960、60fps、16 samples、8 线程下分别输出 `--interval 0 1.5` 与 `--interval 1.5 3`。合成调用 `python -m engine.compose_lorenz_blender --geometry OPEN_A --geometry OPEN_B --trajectory TRACK --out OUTPUT --video --formula-backend manim --formula-motion fade`；对统一和分段版本均执行 `qa_seams VIDEO --joined-at 90`。四包保留原始 PNG 字节：A1/A2 同解压根恢复 open-a，B1/B2 恢复 open-b；各第一包含完整原作业报告。包内 PNG 逐一验收据 SHA-256。
 
 实测：180 张新 Blender 帧共 87.454 秒，3 条公式实编，66 项单测通过。统一版完整解码、60fps 帧时序、144000 PCM 源样本封装与三参考帧 BT.709 编码比对通过；限定亮像素横向越界 0；已人工抽看 360×640 实际解码画面。两个对照都读取同一批几何摘要和采样索引，三张编码前参考 RGBA 逐像素相同；1.5 秒边界，分段编码版 RGB 代理 MAE 约 0.445，统一版约 0.135（下降约 70%，落在相邻帧量测范围）。此 A/B 仅证明新开头这一个边界，未复现旧 12 秒的两个接缝；真机、全长同质母版、艺术终审及正式 Sculta 合成仍未验收。
+
+
+## M2.47 前 15 秒原始几何统一编码
+
+基线 `a01784a94ca5afad1022dacf5038b43d3882a35f`。按 60 fps 全局帧号复用 M2.46 [0,180) 的原 PNG，补渲 [180,525) 和 [690,900) 共 555 张无法取回的原始透明帧。M2.44 的 [525,690) 共 165 帧从当时留存的透明 FFV1 恢复；对照仓库清单的 FFV1 分包及验收 ZIP SHA-256，再核验验收包中从原 PNG 导出的逐帧 BGRA 像素摘要。恢复 PNG 有新文件散列，不借用旧 PNG 的字节散列。原始几何作业与收据字节保留，合成器在读取每张恢复图时再次验证像素。全程不使用上一版压缩成片作为几何输入。
+
+五个空间与时间配置一致的几何来源送同一个合成进程。Manim 与已实编公式继续使用全局时间轴，视频从未压缩的合成 RGB 只编码一次，音轨从原 PCM 精确取 [0,720000) 样本、只编码一次。用精确帧时序、公式淡入与停留、实际手机尺寸画面及旧接缝前后取样验收。旧 12 秒的两个接缝在新输出对应全局帧 525、690。
+
+复现中段：`python -m engine.recover_lorenz_geometry --entry manim_m244 --evidence M244验收.zip --out MIDDLE PART01.mkv PART02.mkv`，参数用清单规定的文件和顺序。然后向 `compose_lorenz_blender` 依序传五个 `--geometry`，选择 `--formula-backend manim --formula-motion fade`。本轮新原始帧分包（连同 job/checkpoint/report）保留原字节；解压到同一根后使用各自 before/after 子目录。恢复来源的 PNG 永远区别于原文件。正式成片和真机审查单列。
+
+实测：900 帧完整解码，PTS 精确 60fps，视频与音轨各从原始输入一次编码。3 条公式实编，68 项单测通过。第一版 H.264 CRF18 的 F01 停留轮廓重叠最低 0.942，未达到既有 0.95 门槛；不改门槛，只用同一几何改为 `--crf 14`。F01/F02 最低约 0.975/0.987，分别淡入后稳定 5.6 秒。3 张 BT.709 参考帧与手机尺寸实解码抽帧通过，限定亮像素横向越界 0。
+
+两处旧接缝的 RGB 代理相邻帧 MAE，从此前约 0.572/0.432 变为本版约 0.057/0.039 码值。因为两侧有补渲且编码配置不同，这是跨版本量测，不是同源单变量实验，也不证明所有设备上无感。两处的解码音频跳变量低于各自邻域 P95；AAC 标记封装 720000 个源样本，解码尾填充单列。全长 4K60、物理真机、艺术终审、正式 Sculta 合成仍未验收，正式 0/5、0/100。

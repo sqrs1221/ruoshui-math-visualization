@@ -14,6 +14,7 @@ from engine.lorenz import DT, verify
 from engine.lorenz_graphics import FONT, LorenzGraphics
 from engine.lorenz_timeline import frame_state
 from engine.score import make_score
+from engine.recover_lorenz_geometry import ORIGIN, read_evidence, pixel_md5_bgra
 
 
 def digest(path):
@@ -43,7 +44,7 @@ def validate_receipt(receipt, trajectory_hash, n):
     return w,h,fps,frames
 
 
-def validate_checkpoint(geometry, receipt, frames):
+def validate_checkpoint(geometry, receipt, frames, pinned_recovery=False):
     """Require a complete job-bound receipt when the checkpoint protocol is used."""
     geometry=Path(geometry)
     if 'job_sha256' not in receipt:
@@ -54,10 +55,12 @@ def validate_checkpoint(geometry, receipt, frames):
     if digest(jobfile)!=receipt['job_sha256']:
         raise ValueError('geometry job hash mismatch')
     job=json.loads(jobfile.read_text())
-    checkpoint=json.loads((geometry/'checkpoint.json').read_text())
-    if (job['frames']!=frames or checkpoint['job_sha256']!=receipt['job_sha256']
-            or checkpoint['records']!=receipt['frames']):
-        raise ValueError('geometry checkpoint incomplete or mismatched')
+    if job['frames']!=frames:
+        raise ValueError('geometry job frame list differs')
+    if not pinned_recovery:
+        checkpoint=json.loads((geometry/'checkpoint.json').read_text())
+        if checkpoint['job_sha256']!=receipt['job_sha256'] or checkpoint['records']!=receipt['frames']:
+            raise ValueError('geometry checkpoint incomplete or mismatched')
     for k in ('backend','blender','width','height','fps','samples','border','trajectory_sha256'):
         if job[k]!=receipt[k]:
             raise ValueError(f'geometry job metadata mismatch: {k}')
@@ -97,7 +100,20 @@ def geometry_spans(geometry, trajectory_hash, samples, video=False):
         report=root/'report.json'
         receipt=json.loads(report.read_text())
         w,h,fps,frames=validate_receipt(receipt,trajectory_hash,samples)
-        identity=validate_checkpoint(root,receipt,frames)
+        origin=root/'geometry-origin.json'
+        pixel_hashes=None
+        source={'origin':'original_png'}
+        if origin.exists():
+            recovery=json.loads(origin.read_text())
+            if recovery.get('kind')!=ORIGIN:
+                raise ValueError('unsupported geometry recovery origin')
+            archive=root/'source-evidence.zip'
+            _,job_bytes,report_bytes,pixel_hashes=read_evidence(archive,recovery['entry'])
+            if ((root/'job.json').read_bytes()!=job_bytes or report.read_bytes()!=report_bytes
+                    or list(pixel_hashes)!=frames or not receipt.get('job_sha256')):
+                raise ValueError('recovered original receipts do not match pinned evidence')
+            source={'origin':ORIGIN,'source_entry':recovery['entry'],'evidence_sha256':digest(archive)}
+        identity=validate_checkpoint(root,receipt,frames,pinned_recovery=pixel_hashes is not None)
         key=(w,h,fps,identity)
         if len(roots)>1:
             if identity is None:
@@ -111,12 +127,14 @@ def geometry_spans(geometry, trajectory_hash, samples, video=False):
         reference=key
         previous=frames[-1]
         sources.append({'global_frames':[frames[0],frames[-1]+1],
-                        'receipt_sha256':digest(report),'job_sha256':receipt.get('job_sha256')})
-        frame_items.extend((root,r,receipt.get('border')) for r in receipt['frames'])
+                        'receipt_sha256':digest(report),'job_sha256':receipt.get('job_sha256'),**source})
+        frame_items.extend((root,r,receipt.get('border'),None if pixel_hashes is None else pixel_hashes[r['frame']]) for r in receipt['frames'])
     return reference,sources,frame_items
 
 
-def compose(geometry, trajectory, out, video=False, formula_backend='latex',formula_motion='static'):
+def compose(geometry, trajectory, out, video=False, formula_backend='latex',formula_motion='static',crf=18):
+    if type(crf) is not int or not 12<=crf<=18:
+        raise ValueError('delivery CRF must be an integer between 12 and 18')
     trajectory,out=map(Path,(trajectory,out))
     roots=[geometry] if isinstance(geometry,(str,Path)) else list(geometry)
     if out.resolve() in [Path(p).resolve() for p in roots]:
@@ -127,7 +145,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                 and np.array_equal(np.arange(len(paths))*DT,data['t'])):
             raise ValueError('trajectory does not match verified mathematical model')
     (w,h,fps,job_identity),sources,items=geometry_spans(roots,digest(trajectory),len(paths),video)
-    frames=[r['frame'] for _,r,_ in items]
+    frames=[r['frame'] for _,r,_,_ in items]
     start,end=frames[0]/fps,(frames[-1]+1)/fps
     out.mkdir(parents=True,exist_ok=True)
     (out/'report.json').unlink(missing_ok=True)
@@ -143,17 +161,20 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                 '-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','-',
                 '-i',str(score),
                 '-filter_threads','1','-vf',MATRIX_FILTER,'-c:v','libx264','-threads','2',
-                '-preset','veryfast','-crf','18','-pix_fmt','yuv420p',*COLOR_ARGS,
+                '-preset','veryfast','-crf',str(crf),'-pix_fmt','yuv420p',*COLOR_ARGS,
                 '-af',f'atrim=start_sample={frames[0]*48000//fps}:end_sample={(frames[-1]+1)*48000//fps},asetpts=PTS-STARTPTS,volume=10.4dB','-c:a','aac','-b:a','192k','-movflags','+faststart',str(pending)],
                 stdin=subprocess.PIPE)
         try:
-            for root,record,use_border in items:
+            for root,record,use_border,expected_pixels in items:
                 f=record['frame']; path=root/record['path']
-                if digest(path)!=record['sha256']:
+                actual_sha=digest(path)
+                if expected_pixels is None and actual_sha!=record['sha256']:
                     raise ValueError('geometry PNG hash mismatch')
                 with Image.open(path) as im:
                     if im.size!=(w,h) or im.mode!='RGBA':
                         raise ValueError('geometry image format mismatch')
+                    if expected_pixels is not None and pixel_md5_bgra(im.tobytes('raw','BGRA'))!=expected_pixels:
+                        raise ValueError(f'recovered geometry differs from authenticated BGRA pixels: {f}')
                     bbox=im.getchannel('A').getbbox()
                     k=w/540
                     if not bbox or not (bbox[0]>=43*k and bbox[2]<=432*k and bbox[1]>=284*k and bbox[3]<=600*k):
@@ -162,7 +183,9 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                     if use_border:
                         clearance=border_clearance(bbox,record.get('render_border_pixels'),w,h)
                     image=graphics.compose(np.asarray(im),record['shot'],record['sample'],f)
-                row={'frame':f,'sample':record['sample'],'alpha_bbox':list(bbox),'geometry_sha256':record['sha256']}
+                row={'frame':f,'sample':record['sample'],'alpha_bbox':list(bbox),'geometry_sha256':actual_sha}
+                if expected_pixels is not None:
+                    row.update(original_png_sha256=record['sha256'],source_bgra_md5=expected_pixels)
                 if clearance is not None:
                     row['border_clearance_px']=clearance
                 if not video or f in reference_frames:
@@ -188,12 +211,13 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                       'legacy_geometry':None if job_identity is not None else
                           {k:json.loads((items[0][0]/'report.json').read_text())[k] for k in ('blender','width','height','fps','samples','trajectory_sha256')},
                       'composite_sources':{p:digest(root/p) for p in (
-                          'engine/compose_lorenz_blender.py','engine/lorenz_graphics.py',
+                          'engine/compose_lorenz_blender.py','engine/recover_lorenz_geometry.py','engine/lorenz_graphics.py',
                           'engine/lorenz.py','engine/lorenz_timeline.py','engine/lorenz_formula_timeline.py','engine/latex.py',
                           'engine/color_pipeline.py','engine/score.py','episodes/EP021/formulas.tex')},
                       'font_sha256':digest(FONT),'score_sha256':digest(score)}
             identity['formula_backend']=formula_backend
             identity['formula_motion']=formula_motion
+            identity['h264_crf']=crf
             if formula_backend=='manim':
                 provider='engine/manim_formula_asset.py'
                 identity['composite_sources'][provider]=digest(root/provider)
@@ -217,5 +241,6 @@ if __name__=='__main__':
     p.add_argument('--video',action='store_true')
     p.add_argument('--formula-backend',choices=('latex','manim'),default='latex')
     p.add_argument('--formula-motion',choices=('static','fade'),default='static')
+    p.add_argument('--crf',type=int,choices=range(12,19),default=18)
     a=p.parse_args()
-    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend,a.formula_motion)
+    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend,a.formula_motion,a.crf)

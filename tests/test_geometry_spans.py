@@ -33,7 +33,7 @@ class MultiSpanTests(unittest.TestCase):
             spec,sources,items=geometry_spans([a,b],'shared',7001,True)
             self.assertEqual(spec[:3],(540,960,60))
             self.assertEqual([d['global_frames'] for d in sources],[[5,7],[7,9]])
-            self.assertEqual([r['frame'] for _,r,_ in items],[5,6,7,8])
+            self.assertEqual([r['frame'] for _,r,_,_ in items],[5,6,7,8])
             self.assertEqual([d['job_sha256'] for d in sources],[digest(a/'job.json'),digest(b/'job.json')])
 
     def test_reject_gap_overlap_and_incompatible_job(self):
