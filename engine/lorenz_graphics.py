@@ -23,7 +23,9 @@ def crossing_cue(shot, sample, first):
 
 
 class LorenzGraphics:
-    def __init__(self,width,out,dist):
+    def __init__(self,width,out,dist,formula_backend='latex'):
+        if formula_backend not in ('latex','manim'):
+            raise ValueError('unsupported formula backend')
         W,H=width,width*16//9; k=W/540; out=Path(out)
         out.mkdir(parents=True,exist_ok=True)
         def px(x): return round(x*k)
@@ -34,12 +36,21 @@ class LorenzGraphics:
         for i,s in enumerate(Path('episodes/EP021/formulas.tex').read_text().splitlines()):
             path=out/f'F{i+1:02}.png'; display=s
             if i==2: display=r'\begin{gathered}'+s.replace(r',\qquad',r'\\')+r'\end{gathered}'
-            eq=compile_formula(display,path); scale=min(368*k/eq.width,83*k/eq.height)
+            eq=compile_formula(display,path)
+            extra={}
+            if formula_backend=='manim':
+                from engine.manim_formula_asset import render_formula
+                manim_png=out/f'F{i+1:02}-manim.png'
+                eq,extra=render_formula(path.with_suffix('.pdf'),eq,manim_png)
+                extra.update(svg_sha256=digest(manim_png.with_suffix('.svg')),
+                             source_svg_sha256=digest(manim_png.with_suffix('.poppler.svg')),
+                             manim_png_sha256=digest(manim_png))
+            scale=min(368*k/eq.width,83*k/eq.height)
             eqs.append(eq.resize((max(1,round(eq.width*scale)),max(1,round(eq.height*scale))),Image.Resampling.LANCZOS))
             formulas.append({'tex':s,'display_tex':display,'png_sha256':digest(path),
                              'pdf_sha256':digest(path.with_suffix('.pdf')),
                              'log_sha256':digest(path.with_suffix('.log')),
-                             'display_size':list(eqs[-1].size)})
+                             'display_size':list(eqs[-1].size),'layer_backend':formula_backend,**extra})
         yy,xx=np.ogrid[:H,:W]; glow=np.exp(-(((xx-238*k)/(200*k))**2+((yy-454*k)/(310*k))**2)); bg=Image.fromarray(np.stack([5+glow*11,10+glow*20,21+glow*33],-1).astype(np.uint8)).convert('RGBA'); del yy,xx,glow
         layers=[]
         for j, shot in enumerate(SHOTS):

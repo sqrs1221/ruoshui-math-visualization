@@ -83,7 +83,7 @@ def border_clearance(bbox, region, width, height):
     return clearance
 
 
-def compose(geometry, trajectory, out, video=False):
+def compose(geometry, trajectory, out, video=False, formula_backend='latex'):
     geometry,trajectory,out=map(Path,(geometry,trajectory,out))
     out.mkdir(parents=True,exist_ok=True)
     (out/'report.json').unlink(missing_ok=True)
@@ -98,7 +98,7 @@ def compose(geometry, trajectory, out, video=False):
     if video and frames!=list(range(frames[0],frames[-1]+1)):
         raise ValueError('video requires a contiguous native frame interval')
     start,end=frames[0]/fps,(frames[-1]+1)/fps
-    graphics=LorenzGraphics(w,out,dist)
+    graphics=LorenzGraphics(w,out,dist,formula_backend)
     reference_frames={frames[0],frames[len(frames)//2],frames[-1]}
     pending=out/'preview.pending.mp4'
     proc=None
@@ -147,7 +147,7 @@ def compose(geometry, trajectory, out, video=False):
                 'width':w,'height':h,'fps':fps,'frames':rows,'math':math_report,
                 'geometry_receipt_sha256':digest(geometry/'report.json'),
                 'trajectory_sha256':digest(trajectory),'formulas':graphics.formulas,
-                'physical_phone':'NOT_RUN','formal_master':'NOT_RUN'}
+                'formula_backend':formula_backend,'physical_phone':'NOT_RUN','formal_master':'NOT_RUN'}
         if video:
             check_video(pending,w,fps,len(frames))
             root=Path(__file__).resolve().parents[1]
@@ -159,6 +159,11 @@ def compose(geometry, trajectory, out, video=False):
                           'engine/lorenz.py','engine/lorenz_timeline.py','engine/latex.py',
                           'engine/color_pipeline.py','engine/score.py','episodes/EP021/formulas.tex')},
                       'font_sha256':digest(FONT),'score_sha256':digest(score)}
+            identity['formula_backend']=formula_backend
+            if formula_backend=='manim':
+                provider='engine/manim_formula_asset.py'
+                identity['composite_sources'][provider]=digest(root/provider)
+                identity['manim_version']=graphics.formulas[0]['manim_version']
             result.update(source_interval=[start,end],audio=check_audio(pending,round((end-start)*48000)),
                           sha256=digest(pending),frames=len(rows),frame_records=rows,
                           render_identity=identity,geometry_job_sha256=receipt.get('job_sha256'))
@@ -175,5 +180,6 @@ if __name__=='__main__':
     p.add_argument('--trajectory',required=True)
     p.add_argument('--out',required=True)
     p.add_argument('--video',action='store_true')
+    p.add_argument('--formula-backend',choices=('latex','manim'),default='latex')
     a=p.parse_args()
-    compose(a.geometry,a.trajectory,a.out,a.video)
+    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend)

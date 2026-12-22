@@ -444,3 +444,8 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.42 EP021 续渲原生 4K60 检查点
 
 复用经逐帧核验的 16 帧，新渲 14 帧，收齐本任务 22–22.5 秒的 Blender 原生 2160×3840/60fps。合成端新增透明几何距实际渲染矩形的净空检查，防止保守加速边界裁到真实几何。详见 [本集 QA](../episodes/EP021/qa.md)；独立技术片段，不作正式母版或五部样片完成数。
+
+
+## M2.43 EP021 Manim 公式路径
+
+复用 pdfLaTeX 公式真源与两段已核验的 Blender 几何；Poppler 转真实 LaTeX 字形到 SVG，Inkscape 将笔画转为轮廓，Manim 0.19.0/Cairo 渲染覆盖率，最终合成透明公式。修正初次对照中的分数线颜色问题，新增字形丢失/变形和透明覆盖率回归。详见 [本集 QA](../episodes/EP021/qa.md)。这不是 MathTex 或公式动画验收，不重复计数几何帧；正式 0/5、0/100。

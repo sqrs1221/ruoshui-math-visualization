@@ -1328,5 +1328,197 @@
       "physical_phone": "NOT_RUN",
       "full_master": "NOT_RUN"
     }
+  },
+  "manim_m243": {
+    "baseline_main": "28f77efada872b6afd1ab34fdb887b5d5e718c47",
+    "pipeline": "pdfLaTeX→Poppler SVG→Inkscape outlined strokes→Manim Cairo RGBA→Blender composition",
+    "status": "PREVIEW_RENDERED",
+    "manim_version": "0.19.0",
+    "unittests": 59,
+    "clips": [
+      {
+        "source_geometry": "M2.41",
+        "reused_frames": 120,
+        "new_geometry_frames": 0,
+        "source_interval": [
+          25.5,
+          27.5
+        ],
+        "width": 540,
+        "height": 960,
+        "fps": 60,
+        "video": {
+          "file": "EP021_M243_Manim_过阈预览.mp4",
+          "bytes": 200276,
+          "sha256": "0dc4e3e7164b0aa2590b7b1d1c8671c7c498d891429546497e254cddde220492"
+        },
+        "formulas": [
+          {
+            "display_size": [
+              156,
+              83
+            ],
+            "display_tex": "\\begin{aligned}\\dot x&=\\sigma(y-x),\\\\ \\dot y&=x(\\rho-z)-y,\\\\ \\dot z&=xy-\\beta z.\\end{aligned}",
+            "glyph_coverage_at_2px": 1.0,
+            "glyph_iou": 0.8178731009830206,
+            "ink_aspect_drift": 0.0005079948716708582,
+            "layer_backend": "manim",
+            "log_sha256": "9f439fe3d818207cf6cfd856da273c68aede19cd85d5cd5f8c28f8f77e8051b8",
+            "manim_png_sha256": "6e13ae61c7fa63a4304f7c7441fcaef2803b882094eb6c1b89458996803b2bd6",
+            "manim_version": "0.19.0",
+            "pdf_sha256": "5c37539f295cd83adf9e206e250af3515b9a7a74824e22d9dd5de6f979fb293c",
+            "png_sha256": "1a43c3989f6b2080d1d42fae681a4e560a973c550cbce74d000088e5c436f9db",
+            "renderer": "cairo",
+            "source_svg_sha256": "28df382ad3e2d0e5b0732a56823e49e73b360b8e7682fe033ec27ec26b09e992",
+            "svg_sha256": "6803f7846e44662b1925e96d8e9ad1b9ab0aed14f7a2e4c0912e21439d20d916",
+            "tex": "\\begin{aligned}\\dot x&=\\sigma(y-x),\\\\ \\dot y&=x(\\rho-z)-y,\\\\ \\dot z&=xy-\\beta z.\\end{aligned}"
+          },
+          {
+            "display_size": [
+              368,
+              67
+            ],
+            "display_tex": "\\sigma=10,\\quad\\rho=28,\\quad\\beta=\\frac83",
+            "glyph_coverage_at_2px": 1.0,
+            "glyph_iou": 0.6954346466541589,
+            "ink_aspect_drift": 0.0028523445205661524,
+            "layer_backend": "manim",
+            "log_sha256": "2f107e555b28f05b95273aedd89a6e2537be42c73c9b688c46aed368061a70ed",
+            "manim_png_sha256": "b6211638bd74abd7d8afc0dbb1141afe7dbff338358e6481fda44a0a3d2de22b",
+            "manim_version": "0.19.0",
+            "pdf_sha256": "1968561b060d90118e134a13a8c2a09db7dad712df991a96bb79922472ffdbc3",
+            "png_sha256": "2cbbc030ae6f5c88c9017efc1ab5c2c3ca4ef95d1efd40ecf61c8596005cfb2b",
+            "renderer": "cairo",
+            "source_svg_sha256": "bc90d36b391e560f420b0fb69314a0abbae67e104873507acb1ab59d3d879fa9",
+            "svg_sha256": "0a576f257f8e43cfa46f5342922a523830f9c48f892a077a262be7a3620219b0",
+            "tex": "\\sigma=10,\\quad\\rho=28,\\quad\\beta=\\frac83"
+          },
+          {
+            "display_size": [
+              325,
+              83
+            ],
+            "display_tex": "\\begin{gathered}\\delta(0)=10^{-5}\\\\\\delta(t)=\\|X_1(t)-X_2(t)\\|_2\\end{gathered}",
+            "glyph_coverage_at_2px": 1.0,
+            "glyph_iou": 0.8690476190476191,
+            "ink_aspect_drift": 0.0062678062678063196,
+            "layer_backend": "manim",
+            "log_sha256": "8d1ba44f9cad35bdf72cbcd4a67e7d48382cc30467797c15ef736cacdf48becc",
+            "manim_png_sha256": "24a397fc3e7b6ecc1ed08b31a089f682582b10c2e9b3087e74433b5288ebf365",
+            "manim_version": "0.19.0",
+            "pdf_sha256": "893b3b1a9d368e2a4714a4913a8387fc24e260a77cc921518a117c2a690d0602",
+            "png_sha256": "45e8560bb2e2fcb42abfc3fddcf944f8bc5004cba152d182e07683fe67923880",
+            "renderer": "cairo",
+            "source_svg_sha256": "b75d9e6986017afb91ea80d9a81c0361d182cf00a3574e54bb80d30b210c6fb5",
+            "svg_sha256": "296afb7d396548506e08db731f0c30bd71af0a9a0372da80c5325dfb6f987751",
+            "tex": "\\delta(0)=10^{-5},\\qquad\\delta(t)=\\|X_1(t)-X_2(t)\\|_2"
+          }
+        ],
+        "qa": {
+          "decoded_frames": 120,
+          "lufs_i": -14.36,
+          "dbtp": -3.34,
+          "limited_bright_band_out_of_bounds": 0,
+          "sampled_color": "PASS_SAMPLED_ENCODED_COLOR",
+          "mobile_size_decode": "PASS_SAMPLED"
+        }
+      },
+      {
+        "source_geometry": "M2.42",
+        "reused_frames": 30,
+        "new_geometry_frames": 0,
+        "source_interval": [
+          22.0,
+          22.5
+        ],
+        "width": 2160,
+        "height": 3840,
+        "fps": 60,
+        "video": {
+          "file": "EP021_M243_Manim_原生4K60.mp4",
+          "bytes": 356889,
+          "sha256": "141f5a2f1ba50c353ff1772b57747b4abcfe195d4717ee2f564421932ac51e49"
+        },
+        "formulas": [
+          {
+            "display_size": [
+              623,
+              332
+            ],
+            "display_tex": "\\begin{aligned}\\dot x&=\\sigma(y-x),\\\\ \\dot y&=x(\\rho-z)-y,\\\\ \\dot z&=xy-\\beta z.\\end{aligned}",
+            "glyph_coverage_at_2px": 1.0,
+            "glyph_iou": 0.8178731009830206,
+            "ink_aspect_drift": 0.0005079948716708582,
+            "layer_backend": "manim",
+            "log_sha256": "9f439fe3d818207cf6cfd856da273c68aede19cd85d5cd5f8c28f8f77e8051b8",
+            "manim_png_sha256": "6e13ae61c7fa63a4304f7c7441fcaef2803b882094eb6c1b89458996803b2bd6",
+            "manim_version": "0.19.0",
+            "pdf_sha256": "35b231b3079d2315d56c422866ba8340087b43eebfc4b7f50574d4a8e604df8d",
+            "png_sha256": "1a43c3989f6b2080d1d42fae681a4e560a973c550cbce74d000088e5c436f9db",
+            "renderer": "cairo",
+            "source_svg_sha256": "28df382ad3e2d0e5b0732a56823e49e73b360b8e7682fe033ec27ec26b09e992",
+            "svg_sha256": "6803f7846e44662b1925e96d8e9ad1b9ab0aed14f7a2e4c0912e21439d20d916",
+            "tex": "\\begin{aligned}\\dot x&=\\sigma(y-x),\\\\ \\dot y&=x(\\rho-z)-y,\\\\ \\dot z&=xy-\\beta z.\\end{aligned}"
+          },
+          {
+            "display_size": [
+              1472,
+              269
+            ],
+            "display_tex": "\\sigma=10,\\quad\\rho=28,\\quad\\beta=\\frac83",
+            "glyph_coverage_at_2px": 1.0,
+            "glyph_iou": 0.6954346466541589,
+            "ink_aspect_drift": 0.0028523445205661524,
+            "layer_backend": "manim",
+            "log_sha256": "2f107e555b28f05b95273aedd89a6e2537be42c73c9b688c46aed368061a70ed",
+            "manim_png_sha256": "b6211638bd74abd7d8afc0dbb1141afe7dbff338358e6481fda44a0a3d2de22b",
+            "manim_version": "0.19.0",
+            "pdf_sha256": "4ee1442a7fecf584b89e3ceca51cb79139caed9d3aa837599a936b587b0ae8d7",
+            "png_sha256": "2cbbc030ae6f5c88c9017efc1ab5c2c3ca4ef95d1efd40ecf61c8596005cfb2b",
+            "renderer": "cairo",
+            "source_svg_sha256": "bc90d36b391e560f420b0fb69314a0abbae67e104873507acb1ab59d3d879fa9",
+            "svg_sha256": "0a576f257f8e43cfa46f5342922a523830f9c48f892a077a262be7a3620219b0",
+            "tex": "\\sigma=10,\\quad\\rho=28,\\quad\\beta=\\frac83"
+          },
+          {
+            "display_size": [
+              1298,
+              332
+            ],
+            "display_tex": "\\begin{gathered}\\delta(0)=10^{-5}\\\\\\delta(t)=\\|X_1(t)-X_2(t)\\|_2\\end{gathered}",
+            "glyph_coverage_at_2px": 1.0,
+            "glyph_iou": 0.8690476190476191,
+            "ink_aspect_drift": 0.0062678062678063196,
+            "layer_backend": "manim",
+            "log_sha256": "8d1ba44f9cad35bdf72cbcd4a67e7d48382cc30467797c15ef736cacdf48becc",
+            "manim_png_sha256": "24a397fc3e7b6ecc1ed08b31a089f682582b10c2e9b3087e74433b5288ebf365",
+            "manim_version": "0.19.0",
+            "pdf_sha256": "3c320b12c4e1c4b391fbc44fc0eb99a0b5a14867b92ffceef947cb46b38726e0",
+            "png_sha256": "45e8560bb2e2fcb42abfc3fddcf944f8bc5004cba152d182e07683fe67923880",
+            "renderer": "cairo",
+            "source_svg_sha256": "b75d9e6986017afb91ea80d9a81c0361d182cf00a3574e54bb80d30b210c6fb5",
+            "svg_sha256": "296afb7d396548506e08db731f0c30bd71af0a9a0372da80c5325dfb6f987751",
+            "tex": "\\delta(0)=10^{-5},\\qquad\\delta(t)=\\|X_1(t)-X_2(t)\\|_2"
+          }
+        ],
+        "qa": {
+          "decoded_frames": 30,
+          "lufs_i": -14.85,
+          "dbtp": -7.87,
+          "limited_bright_band_out_of_bounds": 0,
+          "sampled_color": "PASS_SAMPLED_ENCODED_COLOR",
+          "mobile_size_decode": "PASS_SAMPLED"
+        }
+      }
+    ],
+    "evidence": {
+      "file": "EP021_M243_编译与验收凭据.zip",
+      "bytes": 1148724,
+      "sha256": "e25f5d91ae4dccaa8d5fd8f8683fef710c0175c8a333b34236a0375c52011339"
+    },
+    "tested_visible_formula": "F03",
+    "physical_phone": "NOT_RUN",
+    "full_master": "NOT_RUN",
+    "mathtex_animation": "NOT_RUN"
   }
 }
