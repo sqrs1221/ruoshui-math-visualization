@@ -3744,5 +3744,579 @@
     "sculta_in_EP021": "NOT_RUN",
     "formal_art_review": "NOT_RUN",
     "public_platform_release": "NOT_RUN"
+  },
+  "native_details_m252": {
+    "status": "TWO_NONCONTIGUOUS_NATIVE_EXCERPTS_ENCODED_AND_CHECKED",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "unit_tests": 85,
+    "evidence": {
+      "filename": "EP021_M252_两段实渲验收凭据.zip",
+      "bytes": 827975,
+      "sha256": "b4127556a001d299793c4212408273dd85fdd2cbad6602530e228dedee9b25a6"
+    },
+    "formal_master": "NOT_RUN",
+    "physical_phone": "NOT_RUN",
+    "episode1080_full": "NOT_YET_VALIDATED",
+    "render_plan": "engine/lorenz_native_plan.py",
+    "segments": {
+      "parameters": {
+        "source_interval": [
+          8.75,
+          11.5
+        ],
+        "frames": 165,
+        "geometry_job_sha256": "caf14b7be0617aff8a782efea3be8bfba33bd0365ddd0868f79f0729c3951a7e",
+        "geometry_render_seconds": 285.644,
+        "geometry_receipt_sha256": "7c226358ed412288b6bf6d3114396aa79fd90b08d64475528d7d8d74d61e92ed",
+        "original_score_sha256": "8f08241c8fea569d709eb0086d9bbe8a8da6ef4d1d7122b764f3d12d3fb6cf1b",
+        "file": {
+          "filename": "EP021_M252_原生1080p60_参数与分式.mp4",
+          "bytes": 717217,
+          "sha256": "8c9977488aaa97100c2d7536e1c0f6fb375747129d3b31f8888772e9115d0f7c"
+        },
+        "archive_entry": "native_parameters_lossless_m252",
+        "media": {
+          "status": "PARTIAL_PREVIEW_CHECKS_PASS",
+          "source_interval": [
+            8.75,
+            11.5
+          ],
+          "frames": 165,
+          "unsafe_x": 0,
+          "bounds_min": [
+            136,
+            824,
+            556,
+            1309
+          ],
+          "bounds_max": [
+            136,
+            824,
+            637,
+            1309
+          ],
+          "lufs_i": -17.02,
+          "dbtp": -5.51,
+          "sha256": "8c9977488aaa97100c2d7536e1c0f6fb375747129d3b31f8888772e9115d0f7c",
+          "limitations": [
+            "bright pixel band only",
+            "not physical mobile test",
+            "not final master"
+          ]
+        },
+        "color": {
+          "status": "PASS_SAMPLED_ENCODED_COLOR",
+          "metadata": {
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_primaries": "bt709",
+            "color_transfer": "bt709"
+          },
+          "reference_frames": [
+            {
+              "frame": 0,
+              "reference": "frame_0525.png",
+              "ycbcr_errors": [
+                {
+                  "mae": 0.1638503086419753,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.1545235339506173,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.16702353395061728,
+                  "p95": 1.0
+                }
+              ]
+            },
+            {
+              "frame": 82,
+              "reference": "frame_0607.png",
+              "ycbcr_errors": [
+                {
+                  "mae": 0.19802903163580246,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.17567322530864196,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.19701003086419752,
+                  "p95": 1.0
+                }
+              ]
+            },
+            {
+              "frame": 164,
+              "reference": "frame_0689.png",
+              "ycbcr_errors": [
+                {
+                  "mae": 0.19170814043209877,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.17776041666666667,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.196352237654321,
+                  "p95": 1.0
+                }
+              ]
+            }
+          ],
+          "patch_test": "PASS_DISPLAY_REFERRED_COLOR_PATCHES",
+          "scope": "sampled decoded YCbCr against actual RGB reference; not calibrated display or linear-light rendering"
+        },
+        "detail_audit": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 60,
+          "clip_global_frames": [
+            525,
+            690
+          ],
+          "status": "PASS_DECODED_BETA_FRACTION",
+          "formula": "F02",
+          "stable_global_frames": [
+            564,
+            690
+          ],
+          "fraction_coverage_min": {
+            "numerator": 0.997275204359673,
+            "rule": 1.0,
+            "denominator": 1.0
+          },
+          "ink_reference_pixels": {
+            "numerator": 367,
+            "rule": 66,
+            "denominator": 372
+          },
+          "roi": [
+            108,
+            400,
+            844,
+            535
+          ]
+        },
+        "formula_motion": {
+          "status": "MEASURED_VISIBLE_FORMULA_PROGRAM",
+          "opening": null,
+          "window_frames": [
+            525,
+            690
+          ],
+          "fps": 60,
+          "window_seconds": [
+            "35/4",
+            "23/2"
+          ],
+          "cues": [
+            {
+              "formula_id": "F02",
+              "cue_frame": 540,
+              "fade_frames": 24,
+              "available_hold_through_frame": 690,
+              "next_formula_change_frame": 900,
+              "hold_frames": 126,
+              "minimum_hold_visible": true,
+              "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+              "source_first_frame": 525,
+              "pre_cut_frame_available": true,
+              "hold_seconds": 2.1,
+              "hold_shape_min_iou": 0.998272884283247,
+              "roi_xywh": [
+                86,
+                400,
+                778,
+                168
+              ],
+              "relative_decoded_ink_energy": {
+                "initial": 0.0,
+                "middle": 0.3236195071300628,
+                "hold_min": 0.9991376772901472
+              }
+            }
+          ],
+          "scope": "Decoded formula switches in this interval, not a full episode art or device gate."
+        }
+      },
+      "crossing": {
+        "source_interval": [
+          25.5,
+          28.0
+        ],
+        "frames": 150,
+        "geometry_job_sha256": "d0ab9c07635ecf553f663d9058ea0076d0975f00c93dbac49b7d88d97894b276",
+        "geometry_render_seconds": 225.023,
+        "geometry_receipt_sha256": "f7104384417654b73f7e674b8a89f790fa62ce560b3b48a941ca593a302e0df5",
+        "original_score_sha256": "8f08241c8fea569d709eb0086d9bbe8a8da6ef4d1d7122b764f3d12d3fb6cf1b",
+        "file": {
+          "filename": "EP021_M252_原生1080p60_分离与重击.mp4",
+          "bytes": 1019443,
+          "sha256": "586833418b99fade7ae69260506181eeba75113ebcfb6e90457543dd3ecc9808"
+        },
+        "archive_entry": "native_crossing_lossless_m252",
+        "media": {
+          "status": "PARTIAL_PREVIEW_CHECKS_PASS",
+          "source_interval": [
+            25.5,
+            28.0
+          ],
+          "frames": 150,
+          "unsafe_x": 0,
+          "bounds_min": [
+            136,
+            824,
+            556,
+            1309
+          ],
+          "bounds_max": [
+            136,
+            824,
+            556,
+            1309
+          ],
+          "lufs_i": -15.41,
+          "dbtp": -4.88,
+          "sha256": "586833418b99fade7ae69260506181eeba75113ebcfb6e90457543dd3ecc9808",
+          "limitations": [
+            "bright pixel band only",
+            "not physical mobile test",
+            "not final master"
+          ]
+        },
+        "color": {
+          "status": "PASS_SAMPLED_ENCODED_COLOR",
+          "metadata": {
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_primaries": "bt709",
+            "color_transfer": "bt709"
+          },
+          "reference_frames": [
+            {
+              "frame": 0,
+              "reference": "frame_1530.png",
+              "ycbcr_errors": [
+                {
+                  "mae": 0.15785445601851852,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.14254822530864197,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.14874421296296297,
+                  "p95": 1.0
+                }
+              ]
+            },
+            {
+              "frame": 75,
+              "reference": "frame_1605.png",
+              "ycbcr_errors": [
+                {
+                  "mae": 0.1969478202160494,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.17480131172839505,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.17942708333333332,
+                  "p95": 1.0
+                }
+              ]
+            },
+            {
+              "frame": 149,
+              "reference": "frame_1679.png",
+              "ycbcr_errors": [
+                {
+                  "mae": 0.2116845100308642,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.17819444444444443,
+                  "p95": 1.0
+                },
+                {
+                  "mae": 0.18474922839506172,
+                  "p95": 1.0
+                }
+              ]
+            }
+          ],
+          "patch_test": "PASS_DISPLAY_REFERRED_COLOR_PATCHES",
+          "scope": "sampled decoded YCbCr against actual RGB reference; not calibrated display or linear-light rendering"
+        },
+        "detail_audit": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 60,
+          "clip_global_frames": [
+            1530,
+            1680
+          ],
+          "status": "PASS_DECODED_CROSSING_LABEL",
+          "global_frame": 1594,
+          "local_frame": 64,
+          "decoded_waveform": {
+            "lag_samples": 0,
+            "lag_ms": 0.0,
+            "correlation": 0.9934181974235232,
+            "search_radius_samples": 960,
+            "maximum_allowed_abs_lag_samples": 48
+          },
+          "global_pcm_sample": 1275200,
+          "local_pcm_sample": 51200,
+          "model_indices": [
+            4310,
+            4313
+          ],
+          "model_distances": [
+            0.9435083381660393,
+            1.0673197089630646
+          ],
+          "max_gold_pixels_before": 0,
+          "min_gold_pixels_after": 2975,
+          "roi": [
+            242,
+            1424,
+            710,
+            1460
+          ]
+        },
+        "score": {
+          "status": "PASS_DECODED_SCORE_CUE",
+          "decoded_loudness": {
+            "lufs_i": -15.41,
+            "dbtp": -4.88
+          },
+          "cue_frame": 1594,
+          "cue_pcm_sample": 1275200,
+          "source_first_frame": 1530,
+          "local_cue_sample": 51200,
+          "program_loudness_gate": "NOT_APPLICABLE_TO_EXCERPT",
+          "stereo": {
+            "pre_rms": 0.01842671270701321,
+            "post_rms": 0.24325933656036636,
+            "increase_db": 22.41243306396462
+          },
+          "small_speaker_proxy": {
+            "pre_rms": 0.013797163707604629,
+            "post_rms": 0.155870453917062,
+            "increase_db": 21.05947965545775
+          },
+          "proxy_filter": "mono, highpass 180 Hz, lowpass 8 kHz",
+          "physical_phone": "NOT_RUN",
+          "scope": "Level, timing and band-limited proxy, not audience results."
+        },
+        "excerpt_audio_adjustment": {
+          "gain_db": -2.5,
+          "parent_sha256": "9141273846b3f1f48cbe4e8f4c0bb87987364787a7c82d03326ae222c6e5ad97",
+          "video_packet_hash": "SHA256=828504825420f2df9bdf84c03be6ce979830725dee7631624dc596ac074f5d74",
+          "video_stream_copied": true,
+          "final_decoded_levels": {
+            "lufs_i": -15.41,
+            "dbtp": -4.88
+          },
+          "source_pcm_start": 1224000,
+          "source_pcm_end": 1344000
+        }
+      }
+    }
+  },
+  "native_parameters_lossless_m252": {
+    "status": "PIXEL_EXACT_NATIVE_GEOMETRY_ARCHIVED",
+    "source_interval": [
+      8.75,
+      11.5
+    ],
+    "frames": 165,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "evidence": {
+      "filename": "EP021_M252_parameters_恢复.zip",
+      "bytes": 16141,
+      "sha256": "51e09e1cd4422a642f8f74ab104f9f952b6fef3fc1f7d94aac285baeb85768f4"
+    },
+    "lossless_geometry": {
+      "parts": [
+        {
+          "file": "geometry-01.mkv",
+          "bytes": 12999356,
+          "sha256": "8d03102152a7ca87183c6cef232dec4225ea4f4ffc7fa2d6f567d43c0b456989",
+          "frames": 24,
+          "global_frames": [
+            525,
+            549
+          ]
+        },
+        {
+          "file": "geometry-02.mkv",
+          "bytes": 13018200,
+          "sha256": "8c3b4205af2dbaad880b2452d3a484bb72d346a0375bd95c946fa924dec7bf3d",
+          "frames": 24,
+          "global_frames": [
+            549,
+            573
+          ]
+        },
+        {
+          "file": "geometry-03.mkv",
+          "bytes": 13036871,
+          "sha256": "37de7f1fb5bcc66585ce76efa7a9d65fd149c27d8571d6bb597a77ed7f7e1daf",
+          "frames": 24,
+          "global_frames": [
+            573,
+            597
+          ]
+        },
+        {
+          "file": "geometry-04.mkv",
+          "bytes": 13047129,
+          "sha256": "abd574175ca624f23bbe2f7d0d6991ed4bc31402b3afd84a059359281a74b74b",
+          "frames": 24,
+          "global_frames": [
+            597,
+            621
+          ]
+        },
+        {
+          "file": "geometry-05.mkv",
+          "bytes": 13056201,
+          "sha256": "4c4eb60dc7adffcf8849d52b20fbb316e394d0e8f96b2f04067388a6a8136fde",
+          "frames": 24,
+          "global_frames": [
+            621,
+            645
+          ]
+        },
+        {
+          "file": "geometry-06.mkv",
+          "bytes": 13063333,
+          "sha256": "41527e8ddc2784090681e4aaf1cc05bb2c789881a4be670340964f43c1a6f32f",
+          "frames": 24,
+          "global_frames": [
+            645,
+            669
+          ]
+        },
+        {
+          "file": "geometry-07.mkv",
+          "bytes": 11439734,
+          "sha256": "53046181cdbbfe3aac7a1c3f4a9038889654aa530653257e9322f965c9de3772",
+          "frames": 21,
+          "global_frames": [
+            669,
+            690
+          ]
+        }
+      ],
+      "canonical_pixel_format": "BGRA",
+      "original_png_bytes_restored": false
+    }
+  },
+  "native_crossing_lossless_m252": {
+    "status": "PIXEL_EXACT_NATIVE_GEOMETRY_ARCHIVED",
+    "source_interval": [
+      25.5,
+      28.0
+    ],
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "evidence": {
+      "filename": "EP021_M252_crossing_恢复.zip",
+      "bytes": 14950,
+      "sha256": "684990fd2dc13db3a9e0cdc757cd97e48634668c4e396e0293649fe6e4c8ab22"
+    },
+    "lossless_geometry": {
+      "parts": [
+        {
+          "file": "geometry-01.mkv",
+          "bytes": 11832530,
+          "sha256": "5ecd3e3ab328ce629ccf280beb54d5617eead097eb1ec29d640b65992947ae25",
+          "frames": 24,
+          "global_frames": [
+            1530,
+            1554
+          ]
+        },
+        {
+          "file": "geometry-02.mkv",
+          "bytes": 11840018,
+          "sha256": "7e22c106c476695cdcaf3ec17fc26d6c2b83fbb34d8d30d88a22b417c7b04930",
+          "frames": 24,
+          "global_frames": [
+            1554,
+            1578
+          ]
+        },
+        {
+          "file": "geometry-03.mkv",
+          "bytes": 11768142,
+          "sha256": "a871c5c45acc3741d7a323f0e634b4e7c3d93e4757ffafb703662522f87ae537",
+          "frames": 24,
+          "global_frames": [
+            1578,
+            1602
+          ]
+        },
+        {
+          "file": "geometry-04.mkv",
+          "bytes": 11789720,
+          "sha256": "4aa84038d4cbda2934baa1ac54989615c43794dd0b1e68ade583e0b84e7b3cb0",
+          "frames": 24,
+          "global_frames": [
+            1602,
+            1626
+          ]
+        },
+        {
+          "file": "geometry-05.mkv",
+          "bytes": 11738113,
+          "sha256": "7d427d18f807ee95e1485a6cc580d312b08b358ae6d8d19dada67856f108f9f2",
+          "frames": 24,
+          "global_frames": [
+            1626,
+            1650
+          ]
+        },
+        {
+          "file": "geometry-06.mkv",
+          "bytes": 11673539,
+          "sha256": "da5fe94371fb51da113c617d18b7fde5c69147165d92ecce0c8087608dc82a34",
+          "frames": 24,
+          "global_frames": [
+            1650,
+            1674
+          ]
+        },
+        {
+          "file": "geometry-07.mkv",
+          "bytes": 2895072,
+          "sha256": "b8b968b1527e20d23c05f0dde958e5944060feb8770a5aecf40bd4a39dc9c1a2",
+          "frames": 6,
+          "global_frames": [
+            1674,
+            1680
+          ]
+        }
+      ],
+      "canonical_pixel_format": "BGRA",
+      "original_png_bytes_restored": false
+    }
   }
 }
