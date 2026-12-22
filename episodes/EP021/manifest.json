@@ -1770,5 +1770,115 @@
       "physical_phone": "NOT_RUN",
       "full_master": "NOT_RUN"
     }
+  },
+  "one_pass_m246": {
+    "baseline_main": "d9760c126993206e56cb8df3177ccfc3bda8cdd6",
+    "status": "PREVIEW_RENDERED",
+    "source_interval": [
+      0,
+      3
+    ],
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 180,
+    "new_blender_frames": 180,
+    "geometry_seconds": 87.454,
+    "source_spans": [
+      {
+        "global_frames": [
+          0,
+          90
+        ],
+        "job_sha256": "28fcfcc0f57b3e0b8f9c3b4e2b5a1e0829dbc434c8ae31da5c1ab6d778bd1ecc",
+        "receipt_sha256": "ade70f2917cda21d3515de4e367b7735e0916354094015301cc012adcfce375c"
+      },
+      {
+        "global_frames": [
+          90,
+          180
+        ],
+        "job_sha256": "a09c19058a77213a12b6b4346aeaaada5af7aea00c45d8752842d5eccb583bd6",
+        "receipt_sha256": "6efe5fb5bc266f8a10ddff72564484cc0def83172bf242f62b17ad844cad089b"
+      }
+    ],
+    "video": {
+      "file": "EP021_M246_开头连续3秒.mp4",
+      "bytes": 328016,
+      "sha256": "97c633035299f5ffeed17c36d1ae165de9ed450386f6aec1bfb39f6cb8b4fbb1"
+    },
+    "evidence": {
+      "file": "EP021_M246_单次编码验收.zip",
+      "bytes": 603173,
+      "sha256": "7fc446be5bf798dcd4203ddb792665ba6d7250aa0ca8104ee6ea6119c2ffd821"
+    },
+    "original_png_archives": [
+      {
+        "file": "EP021_M246_原始透明帧_A1.zip",
+        "bytes": 14509689,
+        "sha256": "6f0be7e9a87b3bcd8caec4a48a1a8cdb716c57cf27f28ea57494ff29829ce2b2",
+        "frame_range": [
+          0,
+          45
+        ]
+      },
+      {
+        "file": "EP021_M246_原始透明帧_A2.zip",
+        "bytes": 14488553,
+        "sha256": "1e19275ef44c387ca639fc03d131354f5d7e2fc0627dd09e11f32fccdf488ef2",
+        "frame_range": [
+          45,
+          90
+        ]
+      },
+      {
+        "file": "EP021_M246_原始透明帧_B1.zip",
+        "bytes": 14688058,
+        "sha256": "566f0d2294d9df871d71b1c66f5d1195ac57ef27d7313b14d3a1e4d552c6e29f",
+        "frame_range": [
+          90,
+          135
+        ]
+      },
+      {
+        "file": "EP021_M246_原始透明帧_B2.zip",
+        "bytes": 14758505,
+        "sha256": "e8af5c15050d324083b5b26a5e5348dd026f6c6ecf1bc89b898736679b315389",
+        "frame_range": [
+          135,
+          180
+        ]
+      }
+    ],
+    "qa": {
+      "unittests": 66,
+      "formulas": 3,
+      "decoded_frames": 180,
+      "one_pass_ab": {
+        "same_geometry_and_sample_per_frame": true,
+        "pre_encode_reference_rgba_exact_global_frames": [
+          0,
+          90,
+          179
+        ],
+        "segmentation_mae": 0.44545572916666665,
+        "one_pass_mae": 0.13462673611111112,
+        "relative_reduction": 0.6977775179523156,
+        "scope": "opening A/B only; does not cover the previous M2.45 seams"
+      },
+      "mobile_size_decode": "PASS_SAMPLED",
+      "full_master": "NOT_RUN",
+      "physical_phone": "NOT_RUN",
+      "missing_original_spans": [
+        [
+          3,
+          8.75
+        ],
+        [
+          11.5,
+          15
+        ]
+      ]
+    }
   }
 }

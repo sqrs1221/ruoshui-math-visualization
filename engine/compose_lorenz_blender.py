@@ -83,21 +83,54 @@ def border_clearance(bbox, region, width, height):
     return clearance
 
 
+def geometry_spans(geometry, trajectory_hash, samples, video=False):
+    """Validate original, adjacent geometry receipts without rewriting checkpoints."""
+    roots=[geometry] if isinstance(geometry,(str,Path)) else list(geometry)
+    roots=[Path(p).resolve() for p in roots]
+    if not roots or len(set(roots))!=len(roots):
+        raise ValueError('missing or duplicate geometry sources')
+    sources=[]
+    frame_items=[]
+    previous=None
+    reference=None
+    for root in roots:
+        report=root/'report.json'
+        receipt=json.loads(report.read_text())
+        w,h,fps,frames=validate_receipt(receipt,trajectory_hash,samples)
+        identity=validate_checkpoint(root,receipt,frames)
+        key=(w,h,fps,identity)
+        if len(roots)>1:
+            if identity is None:
+                raise ValueError('multi-span composition requires job-bound geometry')
+            if reference is not None and key!=reference:
+                raise ValueError('geometry spans have incompatible render identities')
+            if previous is not None and frames[0]!=previous+1:
+                raise ValueError('geometry spans have a gap, overlap or wrong order')
+        if (video or len(roots)>1) and frames!=list(range(frames[0],frames[-1]+1)):
+            raise ValueError('video requires a contiguous native frame interval')
+        reference=key
+        previous=frames[-1]
+        sources.append({'global_frames':[frames[0],frames[-1]+1],
+                        'receipt_sha256':digest(report),'job_sha256':receipt.get('job_sha256')})
+        frame_items.extend((root,r,receipt.get('border')) for r in receipt['frames'])
+    return reference,sources,frame_items
+
+
 def compose(geometry, trajectory, out, video=False, formula_backend='latex',formula_motion='static'):
-    geometry,trajectory,out=map(Path,(geometry,trajectory,out))
-    out.mkdir(parents=True,exist_ok=True)
-    (out/'report.json').unlink(missing_ok=True)
-    receipt=json.loads((geometry/'report.json').read_text())
+    trajectory,out=map(Path,(trajectory,out))
+    roots=[geometry] if isinstance(geometry,(str,Path)) else list(geometry)
+    if out.resolve() in [Path(p).resolve() for p in roots]:
+        raise ValueError('composition output must not alias a geometry source')
     paths,dist,math_report=verify()
     with np.load(trajectory,allow_pickle=False) as data:
         if not (np.array_equal(paths,data['paths']) and np.array_equal(dist,data['distance'])
                 and np.array_equal(np.arange(len(paths))*DT,data['t'])):
             raise ValueError('trajectory does not match verified mathematical model')
-    w,h,fps,frames=validate_receipt(receipt,digest(trajectory),len(paths))
-    job_identity=validate_checkpoint(geometry,receipt,frames)
-    if video and frames!=list(range(frames[0],frames[-1]+1)):
-        raise ValueError('video requires a contiguous native frame interval')
+    (w,h,fps,job_identity),sources,items=geometry_spans(roots,digest(trajectory),len(paths),video)
+    frames=[r['frame'] for _,r,_ in items]
     start,end=frames[0]/fps,(frames[-1]+1)/fps
+    out.mkdir(parents=True,exist_ok=True)
+    (out/'report.json').unlink(missing_ok=True)
     graphics=LorenzGraphics(w,out,dist,formula_backend,formula_motion,fps)
     reference_frames={frames[0],frames[len(frames)//2],frames[-1]}
     pending=out/'preview.pending.mp4'
@@ -108,14 +141,14 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
             score=make_score(out/'score.wav')
             proc=subprocess.Popen(['ffmpeg','-y','-v','error','-xerror','-f','rawvideo',
                 '-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','-',
-                '-ss',str(start),'-t',str(end-start),'-i',str(score),
+                '-i',str(score),
                 '-filter_threads','1','-vf',MATRIX_FILTER,'-c:v','libx264','-threads','2',
                 '-preset','veryfast','-crf','18','-pix_fmt','yuv420p',*COLOR_ARGS,
-                '-af','volume=10.4dB','-c:a','aac','-b:a','192k','-movflags','+faststart',str(pending)],
+                '-af',f'atrim=start_sample={frames[0]*48000//fps}:end_sample={(frames[-1]+1)*48000//fps},asetpts=PTS-STARTPTS,volume=10.4dB','-c:a','aac','-b:a','192k','-movflags','+faststart',str(pending)],
                 stdin=subprocess.PIPE)
         try:
-            for record in receipt['frames']:
-                f=record['frame']; path=geometry/record['path']
+            for root,record,use_border in items:
+                f=record['frame']; path=root/record['path']
                 if digest(path)!=record['sha256']:
                     raise ValueError('geometry PNG hash mismatch')
                 with Image.open(path) as im:
@@ -126,7 +159,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                     if not bbox or not (bbox[0]>=43*k and bbox[2]<=432*k and bbox[1]>=284*k and bbox[3]<=600*k):
                         raise ValueError(f'nontransparent geometry outside allowed band: {f}: {bbox}')
                     clearance=None
-                    if receipt.get('border'):
+                    if use_border:
                         clearance=border_clearance(bbox,record.get('render_border_pixels'),w,h)
                     image=graphics.compose(np.asarray(im),record['shot'],record['sample'],f)
                 row={'frame':f,'sample':record['sample'],'alpha_bbox':list(bbox),'geometry_sha256':record['sha256']}
@@ -145,7 +178,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                     raise RuntimeError('preview encoding failed')
         result={'status':'BLENDER_PREVIEW_ONLY' if video else 'BLENDER_SAMPLE_FRAMES_ONLY',
                 'width':w,'height':h,'fps':fps,'frames':rows,'math':math_report,
-                'geometry_receipt_sha256':digest(geometry/'report.json'),
+                'geometry_sources':sources,'geometry_receipt_sha256':sources[0]['receipt_sha256'] if len(sources)==1 else None,
                 'trajectory_sha256':digest(trajectory),'formulas':graphics.formulas,
                 'formula_backend':formula_backend,'formula_motion':formula_motion,'physical_phone':'NOT_RUN','formal_master':'NOT_RUN'}
         if video:
@@ -153,7 +186,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
             root=Path(__file__).resolve().parents[1]
             identity={'backend':'Blender Cycles','geometry':job_identity,
                       'legacy_geometry':None if job_identity is not None else
-                          {k:receipt[k] for k in ('blender','width','height','fps','samples','trajectory_sha256')},
+                          {k:json.loads((items[0][0]/'report.json').read_text())[k] for k in ('blender','width','height','fps','samples','trajectory_sha256')},
                       'composite_sources':{p:digest(root/p) for p in (
                           'engine/compose_lorenz_blender.py','engine/lorenz_graphics.py',
                           'engine/lorenz.py','engine/lorenz_timeline.py','engine/lorenz_formula_timeline.py','engine/latex.py',
@@ -167,7 +200,8 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                 identity['manim_version']=graphics.formulas[0]['manim_version']
             result.update(source_interval=[start,end],audio=check_audio(pending,round((end-start)*48000)),
                           sha256=digest(pending),frames=len(rows),frame_records=rows,
-                          render_identity=identity,geometry_job_sha256=receipt.get('job_sha256'))
+                          render_identity=identity,geometry_job_sha256=sources[0]['job_sha256'] if len(sources)==1 else None,
+                          continuous_video_encoded_once_from_rgba=True,continuous_audio_encoded_once=True)
             pending.replace(out/'preview.mp4')
         atomic_json(out/'report.json',result)
         return result
@@ -177,7 +211,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--geometry',required=True)
+    p.add_argument('--geometry',required=True,action='append',help='Repeat for adjacent job-bound geometry in timeline order')
     p.add_argument('--trajectory',required=True)
     p.add_argument('--out',required=True)
     p.add_argument('--video',action='store_true')
