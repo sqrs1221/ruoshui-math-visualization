@@ -1188,5 +1188,70 @@
       "version": "0.4.7",
       "scope": "EP001 vertex GLB export and Blender import only; not EP021 renderer"
     }
+  },
+  "blender_m241": {
+    "baseline_main": "89b2e8e15246441e890b0b817817aba5ed1309bb",
+    "status": "PREVIEW_RENDERED",
+    "backend": "Blender 4.3.2 Cycles CPU / RK4 / pdfLaTeX / FFmpeg",
+    "source_interval": [
+      25.5,
+      27.5
+    ],
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 120,
+    "geometry_elapsed_seconds": 82.396,
+    "threshold": 1,
+    "first_model_sample": 4312,
+    "first_model_grid_time": 21.56,
+    "first_visible_video_frame": 1594,
+    "solver_comparison": [
+      {
+        "method": "RK4",
+        "index": 4312,
+        "t": 21.56,
+        "previous": 0.9838391236539683,
+        "crossing": 1.0251436401019747,
+        "at_35": 7.561100662931631
+      },
+      {
+        "method": "DOP853 rtol=2e-12",
+        "index": 4312,
+        "t": 21.56,
+        "previous": 0.9886327598287975,
+        "crossing": 1.0304178718121373,
+        "at_35": 27.688511780437533
+      },
+      {
+        "method": "DOP853 rtol=2e-13",
+        "index": 4312,
+        "t": 21.56,
+        "previous": 0.9886332676561873,
+        "crossing": 1.0304184317378258,
+        "at_35": 27.564674946771046
+      }
+    ],
+    "qa": {
+      "unittests": 54,
+      "formulas": 3,
+      "limited_bright_band_out_of_bounds": 0,
+      "lufs_i": -14.36,
+      "dbtp": -3.34,
+      "sampled_color": "PASS_SAMPLED_ENCODED_COLOR",
+      "mobile_size_decode": "PASS_SAMPLED",
+      "physical_phone": "NOT_RUN",
+      "full_master": "NOT_RUN"
+    },
+    "video": {
+      "file": "EP021_M241_距离首次超过1.mp4",
+      "bytes": 200477,
+      "sha256": "1840b954ec51b7c3c0b13eb0ba0c9ed4f0d4213acde1f224e91788fe11513e9b"
+    },
+    "evidence": {
+      "file": "EP021_M241_验收记录.zip",
+      "bytes": 353681,
+      "sha256": "fcbafdc90250be93b9d99968555b3b71f2330b1eb3b3f4f4087ed539c9941ec9"
+    }
   }
 }
