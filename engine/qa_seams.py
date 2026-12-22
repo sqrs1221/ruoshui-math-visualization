@@ -74,12 +74,46 @@ def audit(left, right, window=480):
             'scope':'Decoded RGB and PCM edge measurements, not a guarantee of gapless muxing, artistic continuity, or physical phone playback.'}
 
 
+def audit_joined(path, boundaries, window=480):
+    """Measure boundaries after the score has been encoded once on the joined track."""
+    _,audio,fps,frames=probe(path)
+    rate,channels=int(audio['sample_rate']),int(audio['channels'])
+    if not boundaries or boundaries != sorted(set(boundaries)) or window<2:
+        raise ValueError('need ordered unique seam frames and a PCM window')
+    decoded=pcm(path,channels)
+    expected=Fraction(frames*rate,1)/fps
+    if expected.denominator!=1 or not 0<=len(decoded)-expected<=1024:
+        raise ValueError('joined decoded PCM length is outside AAC padding allowance')
+    results=[]
+    for boundary in boundaries:
+        sample=Fraction(boundary*rate,1)/fps
+        if (not 3<=boundary<=frames-3 or sample.denominator!=1
+                or not window<=sample<=expected-window):
+            raise ValueError('joined seam outside the frame or PCM evidence window')
+        j=int(sample)
+        edge=edge_frames(path,boundary-3,fps,count=6).astype(np.int16)
+        mae=np.abs(np.diff(edge,axis=0)).mean(axis=(1,2,3)).tolist()
+        diffs=np.max(np.abs(np.diff(decoded[j-window:j+window].astype(np.float64),axis=0)),axis=1)
+        jump=float(diffs[window-1])
+        nearby=np.delete(diffs,window-1)
+        results.append({'local_frame':boundary,'local_pcm_sample':j,
+                        'video_boundary_mae':mae[2],'nearby_video_mae':mae[:2]+mae[3:],
+                        'joined_audio_jump':jump,'nearby_audio_jump_p95':float(np.percentile(nearby,95))})
+    return {'status':'MEASURED_JOINED_BOUNDARIES','frames':frames,'expected_pcm_samples':int(expected),
+            'audio_sample_rate':rate,'decoded_trailing_samples':len(decoded)-int(expected),
+            'boundaries':results,'scope':'Decoded adjacent-frame and PCM diagnostics, not an art gate.'}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('left',type=Path); p.add_argument('right',type=Path)
+    p.add_argument('left',type=Path); p.add_argument('right',type=Path,nargs='?')
+    p.add_argument('--joined-at',type=int,nargs='+',help='Local boundary frame IDs in the joined video')
     p.add_argument('--window',type=int,default=480)
     a=p.parse_args()
-    print(json.dumps(audit(a.left,a.right,a.window),indent=2))
+    if (a.right is None)==(a.joined_at is None):
+        p.error('provide either a right segment or --joined-at with one video')
+    result=audit_joined(a.left,a.joined_at,a.window) if a.joined_at else audit(a.left,a.right,a.window)
+    print(json.dumps(result,indent=2))
 
 
 if __name__ == '__main__':

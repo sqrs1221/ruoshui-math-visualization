@@ -59,6 +59,20 @@ def common_render_identity(reports):
     return None
 
 
+def verify_join_score(identity, score_hash):
+    """An identified composite may not be silently re-scored during a join."""
+    recorded=None if identity is None else identity.get('score_sha256')
+    if recorded is not None and recorded!=score_hash:
+        raise ValueError('join score differs from the recorded render score')
+
+
+def verify_global_records(report, first, count):
+    """When available, the source identities must match the claimed global grid."""
+    records=report.get('frame_records')
+    if records is not None and [r.get('frame') for r in records]!=list(range(first,first+count)):
+        raise ValueError('source global frame IDs differ from the claimed interval')
+
+
 def join(folders, score, out, gain_db=10.4, provenance=None):
     folders = [Path(p).resolve() for p in folders]
     out = Path(out).resolve(); score = Path(score).resolve()
@@ -66,6 +80,8 @@ def join(folders, score, out, gain_db=10.4, provenance=None):
         raise ValueError('missing or duplicate inputs, or output aliases input')
     reports = [json.loads((p/'report.json').read_text()) for p in folders]
     identity=common_render_identity(reports)
+    score_hash=digest(score)
+    verify_join_score(identity,score_hash)
     w,fps = reports[0]['width'],reports[0]['fps']
     if w not in (540,720,1080,2160) or fps not in (30,60):
         raise ValueError('unsupported native specification')
@@ -78,6 +94,7 @@ def join(folders, score, out, gain_db=10.4, provenance=None):
             raise ValueError('gap, overlap or invalid frame count')
         if (r['width'],r['height'],r['fps'])!=(w,w*16//9,fps):
             raise ValueError('mixed render specification')
+        verify_global_records(r,int(a*fps),int(n))
         if digest(p/'preview.mp4')!=r['sha256']:
             raise ValueError('source file hash mismatch')
         refs.append({'interval':[float(a),float(b)],'sha256':r['sha256'],'frames':int(n)})
@@ -110,7 +127,7 @@ def join(folders, score, out, gain_db=10.4, provenance=None):
         if frame_hashes(target,'yuv420p')!=expected:
             raise ValueError('decoded output frame sequence differs')
         result=audit(target,w,fps,float(start),float(end))
-        result.update(status='JOINED_PREVIEW_CHECKS_PASS',segments=refs,video_reencoded=False,video_pts_grid_exact=True,decoded_sequence_sha256=sequence_digest(expected),score_sha256=digest(score),source_audio_samples=[int(a),int(b)],continuous_audio_encoded_once=True,audio_track_timing=audio_timing,physical_phone='NOT_RUN',formal_master='NOT_RUN')
+        result.update(status='JOINED_PREVIEW_CHECKS_PASS',segments=refs,video_reencoded=False,video_pts_grid_exact=True,decoded_sequence_sha256=sequence_digest(expected),score_sha256=score_hash,source_audio_samples=[int(a),int(b)],continuous_audio_encoded_once=True,audio_track_timing=audio_timing,physical_phone='NOT_RUN',formal_master='NOT_RUN')
         if provenance is not None:
             result['manifest_preflight'] = provenance
         if identity is not None:

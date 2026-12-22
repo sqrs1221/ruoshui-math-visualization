@@ -1601,5 +1601,174 @@
         }
       ]
     }
+  },
+  "manim_m245": {
+    "baseline_main": "f4b944a05f194824b253d7cb51f2ebe507670497",
+    "status": "PREVIEW_RENDERED",
+    "source_interval": [
+      3,
+      15
+    ],
+    "global_frames_half_open": [
+      180,
+      900
+    ],
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 720,
+    "new_blender_frames": 555,
+    "reused_preverified_frames": 165,
+    "intervals": [
+      {
+        "interval": [
+          3.0,
+          8.75
+        ],
+        "sha256": "1650fa862a9e32d3c1d052e75beae2d1db46874b5309a54831a8b282b23c3d34",
+        "frames": 345
+      },
+      {
+        "interval": [
+          8.75,
+          11.5
+        ],
+        "sha256": "8147cd044e339dc1b4ee220c264f1e1db65a4e059924d9760ab02c24cdbf5611",
+        "frames": 165
+      },
+      {
+        "interval": [
+          11.5,
+          15.0
+        ],
+        "sha256": "d88687bc0262c7b66dbe53a8776e969e0941740a7eb497cf6b8e9feb96022dc0",
+        "frames": 210
+      }
+    ],
+    "geometry_render_seconds": 294.564,
+    "video": {
+      "file": "EP021_M245_方程到双翼_连续12秒.mp4",
+      "bytes": 1043877,
+      "sha256": "688d3a2f64e651a9c87417365cb9615e3e556f283c122ac62634c946108f606f"
+    },
+    "evidence": {
+      "file": "EP021_M245_拼接与验收凭据.zip",
+      "bytes": 1730490,
+      "sha256": "22228f4cb017adb17bf7e428fdae774b215c16d0e2b9441ab1a068871d1d0a9f"
+    },
+    "qa": {
+      "unittests": 63,
+      "decoded_pixel_sequence_sha256": "3b396140a7f144426b42ae9277163b33713cb3a822b32fd562835ad927481358",
+      "video_pts_exact": true,
+      "video_reencoded": false,
+      "one_time_audio_encoding": true,
+      "pcm_source_sample_range": [
+        144000,
+        720000
+      ],
+      "audio_track": {
+        "start_pts": 0,
+        "duration_ts": 576000,
+        "time_base": "1/48000",
+        "expected_pcm_samples": 576000,
+        "scope": "muxed track timestamps; decoded AAC may contain tail padding"
+      },
+      "lufs_i": -14.96,
+      "dbtp": -3.7,
+      "limited_bright_band_out_of_bounds": 0,
+      "formula_holds": {
+        "F01": {
+          "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+          "source_first_frame": 180,
+          "cue_frame": 180,
+          "pre_cut_frame_available": false,
+          "fade_frames": 24,
+          "hold_frames": 336,
+          "hold_seconds": 5.6,
+          "hold_shape_min_iou": 0.9516441005802708,
+          "roi_xywh": [
+            43,
+            200,
+            389,
+            84
+          ],
+          "relative_decoded_ink_energy": {
+            "initial": 0.0,
+            "middle": 0.2245071779986776,
+            "hold_min": 0.9974672479295312
+          }
+        },
+        "F02": {
+          "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+          "source_first_frame": 180,
+          "cue_frame": 540,
+          "pre_cut_frame_available": true,
+          "fade_frames": 24,
+          "hold_frames": 336,
+          "hold_seconds": 5.6,
+          "hold_shape_min_iou": 0.9558232931726908,
+          "roi_xywh": [
+            43,
+            200,
+            389,
+            84
+          ],
+          "relative_decoded_ink_energy": {
+            "initial": 0.0,
+            "middle": 0.26947049387177974,
+            "hold_min": 0.9695649692796409
+          }
+        }
+      },
+      "joined_boundaries": {
+        "status": "MEASURED_JOINED_BOUNDARIES",
+        "frames": 720,
+        "expected_pcm_samples": 576000,
+        "audio_sample_rate": 48000,
+        "decoded_trailing_samples": 512,
+        "boundaries": [
+          {
+            "local_frame": 345,
+            "local_pcm_sample": 276000,
+            "video_boundary_mae": 0.5715017361111111,
+            "nearby_video_mae": [
+              0.030380497685185186,
+              0.021773726851851853,
+              0.04659143518518519,
+              0.026762152777777777
+            ],
+            "joined_audio_jump": 0.0030281096696853638,
+            "nearby_audio_jump_p95": 0.003357237577438354
+          },
+          {
+            "local_frame": 510,
+            "local_pcm_sample": 408000,
+            "video_boundary_mae": 0.43151475694444447,
+            "nearby_video_mae": [
+              0.019487847222222222,
+              0.0235546875,
+              0.032486979166666666,
+              0.07844762731481482
+            ],
+            "joined_audio_jump": 0.0015252754092216492,
+            "nearby_audio_jump_p95": 0.005895958095788955
+          }
+        ],
+        "scope": "Decoded adjacent-frame and PCM diagnostics, not an art gate."
+      },
+      "uncompressed_seam_references": [
+        {
+          "boundary_global_frame": 525,
+          "uncompressed_reference_mae": 0.06209201388888889
+        },
+        {
+          "boundary_global_frame": 690,
+          "uncompressed_reference_mae": 0.051040219907407404
+        }
+      ],
+      "mobile_size_decode": "PASS_SAMPLED",
+      "physical_phone": "NOT_RUN",
+      "full_master": "NOT_RUN"
+    }
   }
 }
