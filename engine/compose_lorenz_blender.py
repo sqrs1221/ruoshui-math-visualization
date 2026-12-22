@@ -132,9 +132,11 @@ def geometry_spans(geometry, trajectory_hash, samples, video=False):
     return reference,sources,frame_items
 
 
-def compose(geometry, trajectory, out, video=False, formula_backend='latex',formula_motion='static',crf=18):
+def compose(geometry, trajectory, out, video=False, formula_backend='latex',formula_motion='static',crf=18,score_preset='legacy',audio_tail=0):
     if type(crf) is not int or not 12<=crf<=18:
         raise ValueError('delivery CRF must be an integer between 12 and 18')
+    if score_preset not in ('legacy','kinetic') or not 0<=audio_tail<=.25:
+        raise ValueError('invalid score options')
     trajectory,out=map(Path,(trajectory,out))
     roots=[geometry] if isinstance(geometry,(str,Path)) else list(geometry)
     if out.resolve() in [Path(p).resolve() for p in roots]:
@@ -156,13 +158,25 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
     rows=[]
     try:
         if video:
-            score=make_score(out/'score.wav')
+            score_report=None
+            if score_preset=='kinetic':
+                from engine.lorenz_score import make_lorenz_score
+                score,score_report=make_lorenz_score(out/'score.wav',dist)
+            else:
+                score=make_score(out/'score.wav')
+            audio_filter=f'atrim=start_sample={frames[0]*48000//fps}:end_sample={(frames[-1]+1)*48000//fps},asetpts=PTS-STARTPTS'
+            if score_preset=='legacy':
+                audio_filter+=',volume=10.4dB'
+            if audio_tail:
+                if audio_tail>=end-start:
+                    raise ValueError('audio tail fade is longer than the clip')
+                audio_filter+=f',afade=t=out:st={end-start-audio_tail:.9f}:d={audio_tail:.9f}'
             proc=subprocess.Popen(['ffmpeg','-y','-v','error','-xerror','-f','rawvideo',
                 '-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','-',
                 '-i',str(score),
                 '-filter_threads','1','-vf',MATRIX_FILTER,'-c:v','libx264','-threads','2',
                 '-preset','veryfast','-crf',str(crf),'-pix_fmt','yuv420p',*COLOR_ARGS,
-                '-af',f'atrim=start_sample={frames[0]*48000//fps}:end_sample={(frames[-1]+1)*48000//fps},asetpts=PTS-STARTPTS,volume=10.4dB','-c:a','aac','-b:a','192k','-movflags','+faststart',str(pending)],
+                '-af',audio_filter,'-c:a','aac','-b:a','192k','-movflags','+faststart',str(pending)],
                 stdin=subprocess.PIPE)
         try:
             for root,record,use_border,expected_pixels in items:
@@ -218,6 +232,13 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
             identity['formula_backend']=formula_backend
             identity['formula_motion']=formula_motion
             identity['h264_crf']=crf
+            if score_preset!='legacy' or audio_tail:
+                identity.update(score_preset=score_preset,audio_tail_seconds=audio_tail)
+            if score_preset=='kinetic':
+                identity['composite_sources']['engine/lorenz_score.py']=digest(root/'engine/lorenz_score.py')
+                result['score']=score_report
+            if audio_tail:
+                result['audio_tail_seconds']=audio_tail
             if formula_backend=='manim':
                 provider='engine/manim_formula_asset.py'
                 identity['composite_sources'][provider]=digest(root/provider)
@@ -242,5 +263,7 @@ if __name__=='__main__':
     p.add_argument('--formula-backend',choices=('latex','manim'),default='latex')
     p.add_argument('--formula-motion',choices=('static','fade'),default='static')
     p.add_argument('--crf',type=int,choices=range(12,19),default=18)
+    p.add_argument('--score-preset',choices=('legacy','kinetic'),default='legacy')
+    p.add_argument('--audio-tail',type=float,default=0,help='Preview-only tail fade in seconds')
     a=p.parse_args()
-    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend,a.formula_motion,a.crf)
+    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend,a.formula_motion,a.crf,a.score_preset,a.audio_tail)

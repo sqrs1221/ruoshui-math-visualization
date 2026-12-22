@@ -2571,5 +2571,371 @@
       "physical_phone": "NOT_RUN",
       "full_master": "NOT_RUN"
     }
+  },
+  "kinetic_m249": {
+    "baseline_main": "f9e89aae5a37fa1e095ccd5cb8cea7f7c2c06f13",
+    "status": "PREVIEW_RENDERED",
+    "source_interval": [
+      0,
+      29
+    ],
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames": 1740,
+    "previous_geometry_reused": 1260,
+    "new_blender_frames": 480,
+    "new_geometry_seconds": 197.672,
+    "geometry_spans": [
+      {
+        "global_frames": [
+          0,
+          90
+        ],
+        "job_sha256": "28fcfcc0f57b3e0b8f9c3b4e2b5a1e0829dbc434c8ae31da5c1ab6d778bd1ecc",
+        "origin": "original_png",
+        "receipt_sha256": "ade70f2917cda21d3515de4e367b7735e0916354094015301cc012adcfce375c"
+      },
+      {
+        "global_frames": [
+          90,
+          180
+        ],
+        "job_sha256": "a09c19058a77213a12b6b4346aeaaada5af7aea00c45d8752842d5eccb583bd6",
+        "origin": "original_png",
+        "receipt_sha256": "6efe5fb5bc266f8a10ddff72564484cc0def83172bf242f62b17ad844cad089b"
+      },
+      {
+        "global_frames": [
+          180,
+          525
+        ],
+        "job_sha256": "9305369f96e0351031a4f43260b2feda834c893b98e63da3a4d4e26289d0a3c9",
+        "origin": "original_png",
+        "receipt_sha256": "f3e94c4b2642c4abfd29d354f883d7fcf13ee055aa33d9192f775b0d99d0841f"
+      },
+      {
+        "evidence_sha256": "c3ffc661147fb88b2785eb7c358cdaae010f3d8951eac31f573c1cc9246d9cee",
+        "global_frames": [
+          525,
+          690
+        ],
+        "job_sha256": "634d963b44c437148950771c99c578e587b08128f93bd3ed9b4b85513913c760",
+        "origin": "ffv1_bgra_verified",
+        "receipt_sha256": "4993a723c34067862897e2dfc45f1ff1e1bbe479249de1a9acb1b0dec7c1cdad",
+        "source_entry": "manim_m244"
+      },
+      {
+        "global_frames": [
+          690,
+          900
+        ],
+        "job_sha256": "36819eab8110ca68b0e2d3c50842acb7a8000df7fe1e6a40bf1fd1c01b4a6308",
+        "origin": "original_png",
+        "receipt_sha256": "516b5d26055a19ac39f6ec0dfbc6593d2fe646736da4fe33b52edc16bccde15f"
+      },
+      {
+        "global_frames": [
+          900,
+          1260
+        ],
+        "job_sha256": "59934e52cbeb46bbaaa07517f79638e2f9527dc849b23981c111af71379a1693",
+        "origin": "original_png",
+        "receipt_sha256": "f379a75e4ef4bc9a20a7901d466a749d3e8424910a5970656b6957318a52efbd"
+      },
+      {
+        "global_frames": [
+          1260,
+          1740
+        ],
+        "job_sha256": "414e7c2315ca5ec84ecf5d78745030f7329a558227f26bbdb3289936b31f47fc",
+        "origin": "original_png",
+        "receipt_sha256": "a00a440d1d13a1aa41147e3d37b378a2f96ea231e1afd8f2c1f4ab7d9dec9d46"
+      }
+    ],
+    "video": {
+      "file": "EP021_M249_前29秒原创配乐版.mp4",
+      "bytes": 4304090,
+      "sha256": "83fb8ded4467591ea776de9a134ab3df7133d71ee626ddd84517f84afb687de2"
+    },
+    "score": {
+      "file": "EP021_M249_144BPM原创配乐母轨.wav",
+      "bytes": 8640044,
+      "sha256": "e700dd8ee4d9bf5536ca2ce6bd649b099602cc2ed8da7230ceee7e12e9a9fbbe"
+    },
+    "score_cues": {
+      "bpm": 144,
+      "cue_frame": 1594,
+      "cue_pcm_sample": 1275200,
+      "cue_seconds": 26.566666666666666,
+      "sample_rate": 48000,
+      "external_samples": false,
+      "voiceover": false,
+      "calibration_seconds": 29,
+      "gain_db": -2.3499999999999996,
+      "pcm_reference": {
+        "lufs_i": -15.0,
+        "dbtp": -3.69
+      },
+      "pcm_full": {
+        "lufs_i": -14.71,
+        "dbtp": -3.65
+      }
+    },
+    "evidence": {
+      "file": "EP021_M249_音画与配乐验收.zip",
+      "bytes": 937562,
+      "sha256": "4477ddf5a41e5348aa098ba68f9afc1ba2b8367b39a2b28f619d1300b94ddb14"
+    },
+    "new_original_png_archives": [
+      {
+        "file": "EP021_M249_原透明帧_C01.zip",
+        "bytes": 18033287,
+        "sha256": "6835d583e06ab2bfc0b3e3dd67fa8c2f93f511fe9e1a6cc37f97ac1f23286392",
+        "frame_range": [
+          1260,
+          1315
+        ]
+      },
+      {
+        "file": "EP021_M249_原透明帧_C02.zip",
+        "bytes": 17575272,
+        "sha256": "a7ec9974ba9a9457ef323b03cbb38d14de86dba788faec09d4b59b4f7c9199f3",
+        "frame_range": [
+          1315,
+          1370
+        ]
+      },
+      {
+        "file": "EP021_M249_原透明帧_C03.zip",
+        "bytes": 17489490,
+        "sha256": "34be4104fea8fc6024df4a35412197f2f1d9bbf05717a22c5b873fceed6bf2b8",
+        "frame_range": [
+          1370,
+          1425
+        ]
+      },
+      {
+        "file": "EP021_M249_原透明帧_C04.zip",
+        "bytes": 17364514,
+        "sha256": "4f7682af2d90b946d791e06e7cacaf65299b67a75ec47c2b9f951542103400e4",
+        "frame_range": [
+          1425,
+          1480
+        ]
+      },
+      {
+        "file": "EP021_M249_原透明帧_C05.zip",
+        "bytes": 17205530,
+        "sha256": "cf0e046ca599b31679dc8253fd805e5f3c10b4beff59608ac0f9def162a1a501",
+        "frame_range": [
+          1480,
+          1535
+        ]
+      },
+      {
+        "file": "EP021_M249_原透明帧_C06.zip",
+        "bytes": 17048525,
+        "sha256": "f4d59b27891e9179d27349d49541377679022007ad0de173b0c4b0dfde33da39",
+        "frame_range": [
+          1535,
+          1590
+        ]
+      },
+      {
+        "file": "EP021_M249_原透明帧_C07.zip",
+        "bytes": 16981985,
+        "sha256": "1039355809ffb23a3663dadb38d19f20255c062c2e2f3aa79a439a00ff17653c",
+        "frame_range": [
+          1590,
+          1645
+        ]
+      },
+      {
+        "file": "EP021_M249_原透明帧_C08.zip",
+        "bytes": 16856296,
+        "sha256": "2e2a86d563a0936f262cc30f6ebe1897bf23670559d64714bd217b5a7f1e4425",
+        "frame_range": [
+          1645,
+          1700
+        ]
+      },
+      {
+        "file": "EP021_M249_原透明帧_C09.zip",
+        "bytes": 12149057,
+        "sha256": "652bfb3cc709ca2514d229f1d3fe68cfc20f90ff0bbf7148f633e2a4d59739cf",
+        "frame_range": [
+          1700,
+          1740
+        ]
+      }
+    ],
+    "qa": {
+      "unittests": 74,
+      "formulas": 3,
+      "color": "PASS_SAMPLED_ENCODED_COLOR",
+      "media": {
+        "status": "PARTIAL_PREVIEW_CHECKS_PASS",
+        "source_interval": [
+          0.0,
+          29.0
+        ],
+        "frames": 1740,
+        "unsafe_x": 0,
+        "bounds_min": [
+          69,
+          413,
+          278,
+          654
+        ],
+        "bounds_max": [
+          69,
+          413,
+          319,
+          654
+        ],
+        "lufs_i": -15.11,
+        "dbtp": -1.76,
+        "sha256": "83fb8ded4467591ea776de9a134ab3df7133d71ee626ddd84517f84afb687de2",
+        "limitations": [
+          "bright pixel band only",
+          "not physical mobile test",
+          "not final master"
+        ]
+      },
+      "formula_program": {
+        "status": "MEASURED_VISIBLE_FORMULA_PROGRAM",
+        "window_frames": [
+          0,
+          1740
+        ],
+        "fps": 60,
+        "window_seconds": [
+          "0",
+          "29"
+        ],
+        "cues": [
+          {
+            "formula_id": "F01",
+            "cue_frame": 180,
+            "fade_frames": 24,
+            "available_hold_through_frame": 540,
+            "next_formula_change_frame": 540,
+            "hold_frames": 336,
+            "minimum_hold_visible": true,
+            "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+            "source_first_frame": 0,
+            "pre_cut_frame_available": true,
+            "hold_seconds": 5.6,
+            "hold_shape_min_iou": 0.9748549323017408,
+            "roi_xywh": [
+              43,
+              200,
+              389,
+              84
+            ],
+            "relative_decoded_ink_energy": {
+              "initial": 0.0,
+              "middle": 0.24722487371164426,
+              "hold_min": 0.9779598665794357
+            }
+          },
+          {
+            "formula_id": "F02",
+            "cue_frame": 540,
+            "fade_frames": 24,
+            "available_hold_through_frame": 900,
+            "next_formula_change_frame": 900,
+            "hold_frames": 336,
+            "minimum_hold_visible": true,
+            "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+            "source_first_frame": 0,
+            "pre_cut_frame_available": true,
+            "hold_seconds": 5.6,
+            "hold_shape_min_iou": 0.9869477911646586,
+            "roi_xywh": [
+              43,
+              200,
+              389,
+              84
+            ],
+            "relative_decoded_ink_energy": {
+              "initial": 0.0,
+              "middle": 0.2846713926190613,
+              "hold_min": 0.997982825197395
+            }
+          },
+          {
+            "formula_id": "F03",
+            "cue_frame": 900,
+            "fade_frames": 24,
+            "available_hold_through_frame": 1740,
+            "next_formula_change_frame": 2700,
+            "hold_frames": 816,
+            "minimum_hold_visible": true,
+            "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+            "source_first_frame": 0,
+            "pre_cut_frame_available": true,
+            "hold_seconds": 13.6,
+            "hold_shape_min_iou": 0.977326968973747,
+            "roi_xywh": [
+              43,
+              200,
+              389,
+              84
+            ],
+            "relative_decoded_ink_energy": {
+              "initial": 0.0,
+              "middle": 0.28491990846681925,
+              "hold_min": 0.9845461479786423
+            }
+          }
+        ],
+        "scope": "Decoded formula switches in this interval, not a full episode art or device gate."
+      },
+      "caption_cue": {
+        "global_frames": [
+          1593,
+          1594
+        ],
+        "amber_caption_pixels": [
+          0,
+          783
+        ],
+        "roi_xywh": [
+          43,
+          713,
+          389,
+          23
+        ]
+      },
+      "decoded_score": {
+        "status": "PASS_DECODED_SCORE_CUE",
+        "decoded_loudness": {
+          "lufs_i": -15.11,
+          "dbtp": -1.76
+        },
+        "cue_frame": 1594,
+        "cue_pcm_sample": 1275200,
+        "stereo": {
+          "pre_rms": 0.024597474703194996,
+          "post_rms": 0.32480472229993945,
+          "increase_db": 22.414636243473417
+        },
+        "small_speaker_proxy": {
+          "pre_rms": 0.0184106693189324,
+          "post_rms": 0.20722169163916704,
+          "increase_db": 21.027312743364934
+        },
+        "proxy_filter": "mono, highpass 180 Hz, lowpass 8 kHz",
+        "physical_phone": "NOT_RUN",
+        "scope": "Level, timing and band-limited proxy, not audience results."
+      },
+      "mobile_size_decode": "PASS_SAMPLED",
+      "mobile_audio_simulation": "PASS",
+      "physical_phone": "NOT_RUN",
+      "full_master": "NOT_RUN",
+      "platform_publication": "NOT_RUN"
+    }
   }
 }
