@@ -50,8 +50,15 @@ def loudness(path, duration=None):
 
 def synthesize(distance):
     """Place the main impact at the first on-screen crossing frame, not rounded time."""
-    f=cue_frame(distance); cue=f*RATE//FPS
-    rng=np.random.default_rng(210249)
+    return synthesize_cued(cue_frame(distance))
+
+
+def synthesize_cued(f, seed=210249):
+    """Reusable original 144 BPM theme with an episode-scoped, frame-locked impact."""
+    if type(f) is not int or not FPS<=f<CLOSING_FRAME-FPS:
+        raise ValueError('impact needs room for both the build and the closing cadence')
+    cue=f*RATE//FPS
+    rng=np.random.default_rng(seed)
     stereo=np.zeros((DURATION*RATE,2),np.float64)
 
     def place(at, seconds, shape, volume, pan=0):
@@ -127,15 +134,19 @@ def synthesize(distance):
 
 
 def make_lorenz_score(path,distance):
+    return make_cued_score(path,cue_frame(distance))
+
+
+def make_cued_score(path, frame, seed=210249, calibration_seconds=REF_SECONDS):
     path=Path(path)
-    stereo,meta=synthesize(distance)
+    stereo,meta=synthesize_cued(frame,seed)
     with tempfile.TemporaryDirectory(dir=path.parent) as temp:
         scratch=Path(temp)/'premaster.wav'
         _write(scratch,stereo)
-        pre=loudness(scratch,REF_SECONDS)
+        pre=loudness(scratch,calibration_seconds)
     gain=min(-15.0-pre['lufs_i'],-2.4-pre['dbtp'])
     _write(path,stereo*10**(gain/20))
-    result=dict(meta,calibration_seconds=REF_SECONDS,gain_db=gain,pcm_reference=loudness(path,REF_SECONDS),
+    result=dict(meta,calibration_seconds=calibration_seconds,gain_db=gain,pcm_reference=loudness(path,calibration_seconds),
                 pcm_full=loudness(path))
     path.with_suffix('.json').write_text(json.dumps(result,indent=2)+'\n')
     return path,result

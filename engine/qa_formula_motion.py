@@ -6,14 +6,16 @@ import subprocess
 import numpy as np
 
 
-def audit(path, width, fps, first_frame, cue_frame, fade_frames, hold_frames):
+def audit(path, width, fps, first_frame, cue_frame, fade_frames, hold_frames, roi=None):
     if width not in (540,720,1080,2160) or fps not in (30,60):
         raise ValueError('invalid video specification')
     offset=cue_frame-first_frame
     if offset < 0 or fade_frames < 4 or hold_frames < 2*fps:
         raise ValueError('need a nonnegative cue offset, a fade and at least 2 seconds of hold')
     k=width/540
-    x,y,w,h=[round(i*k) for i in (43,200,389,84)]
+    x,y,w,h=roi if roi is not None else [round(i*k) for i in (43,200,389,84)]
+    if not (0<=x<x+w<=width and 0<=y<y+h<=width*16//9):
+        raise ValueError('formula ROI outside the frame')
     # Decode only the specified evidence window, and bound memory to one
     # cropped frame even when checking a native 4K master.
     lead=int(offset>0)
