@@ -524,3 +524,7 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.60 EP021 原生 4K60 全长工程版
 
 固定归档哈希恢复前 21 秒 VTK 画面，用同一历史镜头原生补渲后 24 秒，只做一条连续原创 144 BPM 音轨；验证全部 VCL 切片、精确 PTS、静态公式和移动尺寸代理。补充共享像素掩码加速及等价性测试。不是完整 Blender/Manim 正式母版；详见 [本集 QA](../episodes/EP021/qa.md)。
+
+## M2.61 EP011 原生 4K60 全长工程版
+
+40 秒、2400 帧，不放大低分辨率素材。完整 1344² 缩放面板改用至少 64 位有效位的扩展精度；独立区间复算查出并验证三处原双精度临界差异。新增带数值签名的原生面板断点缓存，复用 Sculta／Blender 标记、TeX／Manim 字形与原创配乐。五部已有 4K60 工程全片，不计正式样片。见 [EP011 QA](../episodes/EP011/qa.md#m261-40-秒原生-4k60-工程全片)。

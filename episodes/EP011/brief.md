@@ -7,3 +7,5 @@ Mandelbrot Set / 数学视觉奇观 · 三千弱水杂谈
 后端分工：NumPy/Numba 进行有限逃逸迭代；VTK 渲染三维浮雕的光照与运动；Sculta 建模位置标记，Blender Cycles 渲染其透明图层；pdfLaTeX 真实编译，Manim Cairo 合成矢量公式；原创 144 BPM 合成音轨绑定 33 秒揭晓，39 秒收尾。深蓝区域不是已经证明的集合内部。
 设计依据：[总纲](../../docs/master-plan.md)、[制作标准](../../docs/production-standard.md)。数学证明为本集独立推导，见 math.md。
 关联：math.md、formulas.tex、storyboard.md、qa.md、manifest.json、publish.md。
+
+M2.61：40 秒原生 2160×3840/60fps 工程全片已交付；扩精重算整段缩放，既有 1080p60 兼容版保留。详见 [本轮清单](manifest_m261.json)及[质检](qa.md#m261-40-秒原生-4k60-工程全片)。尚无正式母版验收。

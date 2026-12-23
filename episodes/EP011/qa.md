@@ -1,3 +1,33 @@
+# M2.61 40 秒原生 4K60 工程全片
+
+基线 efa50347b1a76e16d6cd7c570e28e87e98c15f5d。实际渲染 **2160×3840、60 fps、40.000 秒、2400 帧**，无放大和插帧，既有 1080p60 兼容版不覆盖。见[本轮实测清单](manifest_m261.json)。
+
+| 门禁 | 结果与证据 |
+|---|---|
+| 数学 | 15–33 秒的 1080 帧逐帧按 1344×1344 个实像素中心算出，共 1,950,842,880 个数值样本；坐标保留 binary64，整个缩放面板的递推和严格逃逸比较改为 C long double，有效位不少于 64。7,560 个固定点通过 80 位十进制及独立向外舍入区间复算；与普通双精度不同的三点改成 378, 438, 504，并核对实际着色。未宣称逐个像素都有区间证明。 |
+| 三维与公式 | Sculta 0.4.7 实际导出，Blender 4.3.2 Cycles 实渲金珠图层，浮雕用 VTK 9.6.2，不称全片 Blender。三式经 pdfLaTeX 与 Manim 0.19.0 实际合成；四段稳定字形通过成片实解，最短 2.00 秒。 |
+| 画面 | 全 2400 帧检查精确 PTS 和 360×640 解码安全区，高亮越界 0。移动尺寸复核不是实体手机试播；轨道内的小字和轴标签仍需在实体屏幕复看。另外通过桌面 Chromium 的 360×640 触屏视口播放和六个分镜定位复检，非实体手机、音频或实时满帧验收。 |
+| 音画 | 沿用原创 144 BPM 母轨，PCM 散列与 M2.56 一致；第 1980 帧（33.000 秒）对应原 PCM 样本 1,584,000。实际 AAC 实测 -15.02 LUFS-I、-3.05 dBTP；实解同步见清单。 |
+| 回归、归档和发布 | 本地单元测试 138 项通过。MP4 与证据独立保存，不提交普通 Git。正式母版归档验收、实体手机、艺术终审均未完成，未公开发布。 |
+
+视频 SHA-256：34686b2ece97c24c5a2302de6296e6bfd0386fe9ce6f7c8cc20d0268211e43e9。
+
+## 复现
+
+需要 GCC/OpenMP 与至少 64 位有效位的 C long double（若不满足则失败，不降级）。由仓库根目录运行：
+
+    python -m engine.sculta_smoke --out renders/EP011_4k_assets
+    blender -b -t 5 --python-exit-code 1 -P engine/blender_probe.py -- renders/EP011_4k_assets/sphere.glb renders/EP011_4k_assets/probe.png
+    python -m engine.fractal_native --width 2160 --out renders/EP011_4k --zoom-cache renders/EP011_4k_wide_panels --glb renders/EP011_4k_assets/sphere.glb --probe renders/EP011_4k_assets/probe.png
+    python -m engine.qa_fractal_episode --prepare-intervals renders/EP011_4k/enclosures.json
+    python -m engine.qa_fractal_episode --video renders/EP011_4k/preview.mp4 --receipt renders/EP011_4k/report.json --score renders/EP011_4k/score.wav --out renders/EP011_4k/decoded
+
+如有 Chromium 与 Playwright，可另行复测 360×640 触屏视口：
+
+    python -m engine.qa_mobile_playback renders/EP011_4k/preview.mp4 renders/EP011_4k/browser --chromium "$CHROMIUM_BINARY" --native-width 2160 --fps 60 --frames 2400 --markers 0 240 690 1500 2060 2310
+
+---
+
 # EP011 · M2.56 原生 1080p60 全片验收
 
 基于 `main 97c4e48ab932ebde8e7ede1213c66ba123d2830a`。在云端 Linux 无显示环境实际渲染 40 秒 2400 帧；未读取历史媒体输入，不放大或插帧。按总纲走完边界浮雕、参数平面、三条轨道、连续深潜和逃逸判据。
