@@ -1,3 +1,34 @@
+# EP050 · M2.55 原生 1080p60 全片验收
+
+基于 `main 1915ad91cf1356d26a07037faef4334ddab2cbfe`。在本地可复现实验环境连续合成 0–45 秒新渲染，不从历史 540p 视频放大、插帧或剪接。几何是平面复向量链，由三维相机观看；Sculta 仅建模金色笔尖。没有把开放曲线当作封闭实体或把 VTK 全片称为 Blender 渲染。
+
+| 门禁 | 实测结果 |
+|---|---|
+| 数学 | 1024 个离散系数的独立直接求和最大差 `1.61e-16`；全频逆和还原最大差 `1.62e-14`。1/5/20/64 项采样 RMS 分别为 0.328945923、0.169453660、0.028600730、0.002109279；全体笔尖对照最大偏差 `1.83e-15`，不是连续轮廓误差界。 |
+| Sculta、Blender | Sculta 0.4.7 严格导出项目球体 GLB，Blender 4.3.2 实际导入并检查；该资产用作本集笔尖。镜头与数学曲线由 VTK 9.6.2 绘制，不是 Blender 全片。 |
+| 公式 | F01–F04 四条实际 pdfLaTeX 编译，无缺字、溢出或 TeX 致命错误。Poppler／Inkscape 矢量字形进入 Manim 0.19.0 Cairo，再合成原生画面；实际解码核对五个显示区间，最短稳定停留 3.00 秒。 |
+| 画面与移动尺寸 | VTK 原生 2700 帧均通过几何 alpha 包围盒；最终视频缩至 360×640 校验全部 2700 帧，高亮像素代理越界 0 帧。另查首、中、末和切换前后帧、分式及根号。此项是移动尺寸代理而非真机播放。 |
+| 完整媒体 | 1080×1920、60 fps，0 基 PTS 逐帧核对，H.264/yuv420p、BT.709、AAC 48 kHz 双声道，45.000 秒。程序实测 215.66 秒（含计算、编译及编码）。 |
+| 原创配乐 | 项目合成器 144 BPM，无外部采样。第 2220 帧（37 秒）对照与原 PCM 第 1776000 样本对齐；实际 AAC 相关系数 0.9985，估计偏移 0 样本；单声道 180Hz–8kHz 代理在该次重击前后短窗 RMS 增加 22.39 dB；整片 -15.03 LUFS-I、-2.96 dBTP。首轮 192 kb/s AAC 真峰值 −0.26 dBTP 不合格；从同一原 PCM 以 320 kb/s 编码后复验通过，H.264 码流哈希不变。 |
+| 回归和留档 | 94 项单元测试通过。视频及证据另外归档；SHA-256 见清单，实际播放文件不放进普通 Git。 |
+| 正式母版及发布 | 原生 4K60 完整母版、实体手机、正式 90 分艺术复核未运行；未发布抖音，不计正式 4K 标杆通过。 |
+
+## 复现
+
+```sh
+python -m engine.sculta_smoke --out renders/sculta_smoke
+LP_NUM_THREADS=2 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 \
+  python -m engine.fourier_preview --width 1080 --fps 60 --out renders/EP050_native \
+  --glb renders/sculta_smoke/sphere.glb --formula-backend manim --score-preset kinetic
+python -m engine.qa_fourier_episode --video renders/EP050_native/preview.mp4 \
+  --receipt renders/EP050_native/report.json --score renders/EP050_native/score.wav \
+  --out renders/EP050_native/decoded
+```
+
+最终 MP4 `05b314c12ad12da013b7704b7a48716b19ced2d4ac7c59e7db3ad18edead0d11`。验收证据包含逐帧检查统计、21 个移动尺寸解码抽样帧、4 份编译日志及矢量输出、原始 PCM 与 Sculta 导出凭据；不含全帧无损母带。
+
+---
+
 # EP050 首轮全长工程预览及构图复验 · 2026-12-15
 
 基线 main 82b823e14300cdf5e7f083de0a16561b2d6084ff。实际运行于会话Linux容器，不是用户电脑。使用既有 NumPy/SciPy/VTK 9.6.2/EGL、pdfLaTeX、FFmpeg；X显示警告后离屏渲染成功。没有本集Sculta、Blender或Manim运行。

@@ -1,74 +1,155 @@
-"""EP050: planar Fourier epicycles in a 3D VTK scene, full engineering preview."""
-import hashlib,json,subprocess,time
+"""EP050: native, computed Fourier drawing with a matched pen, TeX layers and score."""
+import argparse,json,subprocess,time
 from pathlib import Path
 import numpy as np
 import vtk
 from vtk.util.numpy_support import vtk_to_numpy
 from PIL import Image,ImageDraw,ImageFont
 from engine.fourier import verify,reconstruct
-from engine.latex import compile_formula
+from engine.vtk_preview import actor,set_lines,transparent_scene
+from engine.color_pipeline import encode_rgb709,MATRIX_FILTER,COLOR_ARGS
+from engine.episode_formula import compile_layer
+from engine.fourier_story import SHOTS,DURATION,REVEAL,GAIN,state,chain_at,growing_trace,residual_vectors
+from engine.frame_checkpoint import digest
+from engine.join_preview import check_audio,check_video
+from engine.sculta_asset import load_node
 from engine.score import make_score
-from engine.vtk_preview import actor, set_lines, transparent_scene
 
-W,H,FPS=540,960,30
 FONT='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
-SHOTS=[(0,3,64,2,'旋转的圆，画出一只水獭','原创闭合轮廓 · 64个旋转项'),(3,8,1,0,'先从一个旋转向量开始','一个非零频率 · 加上常数项'),(8,14,5,1,'把轮廓分解为频率','离散系数 · 按幅值排序'),(14,22,20,2,'让二十个向量一起旋转','向量首尾相接 · 同一周期'),(22,37,64,2,'从圆环中重建水獭','64个非零频率 · 实际重构'),(37,42,64,3,'越多项，误差越小','原始轮廓与有限和对照'),(42,45,64,3,'数学可以画出形状','三千弱水杂谈 · 傅里叶级数')]
+FADE=.4
 
 
-def xyz(z): return np.column_stack((np.real(z),np.imag(z),np.zeros(len(z))))
+def xyz(z):
+    return np.column_stack((np.real(z),np.imag(z),np.zeros(len(z))))
 
 
 def line_actor(poly,color,width):
     mapper=vtk.vtkPolyDataMapper(); mapper.SetInputData(poly); obj=vtk.vtkActor(); obj.SetMapper(mapper)
-    p=obj.GetProperty(); p.SetColor(*color); p.SetLineWidth(width); p.LightingOff(); return obj
+    p=obj.GetProperty(); p.SetColor(*color); p.SetLineWidth(width); p.LightingOff()
+    return obj
 
 
-def main():
-    start=time.monotonic(); z,center,k,c,math=verify(); out=Path('renders/EP050_fourier'); out.mkdir(parents=True,exist_ok=True); (out/'report.json').unlink(missing_ok=True)
-    np.savez_compressed(out/'coefficients.npz',outline=z,center=center,frequencies=k,coefficients=c)
-    eqs=[]
-    for i,s in enumerate(Path('episodes/EP050/formulas.tex').read_text().splitlines()):
-        eq=compile_formula(s,out/f'F{i+1:02}.png'); scale=min(368/eq.width,68/eq.height); eqs.append(eq.resize((round(eq.width*scale),round(eq.height*scale)),Image.Resampling.LANCZOS))
-    yy,xx=np.mgrid[:H,:W]; glow=np.exp(-(((xx-238)/205)**2+((yy-470)/300)**2)); bg=Image.fromarray(np.stack([6+glow*12,11+glow*22,23+glow*36],-1).astype(np.uint8)).convert('RGBA')
-    layers=[]
-    for s in SHOTS:
-        layer=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(layer)
-        for text,y,size,col in [('MATHEMATICAL WONDERS / 050',122,13,(149,181,202)),(s[4],151,25,(246,242,229)),(s[5],684,17,(219,231,243)),('三千弱水杂谈',729,16,(177,197,215))]:
-            d.text((238,y),text,font=ImageFont.truetype(FONT,size),anchor='mt',fill=col)
-        eq=eqs[s[3]]; layer.alpha_composite(eq,(238-eq.width//2,207)); box=layer.getbbox(); assert box[0]>=43 and box[2]<=432 and box[1]>=115 and box[3]<=748,box
+def layout(out,w,h,fps,backend,math):
+    k=w/540; eqs=[]; motion=[]; formulas=[]; boxes=[]
+    for i,source in enumerate(Path('episodes/EP050/formulas.tex').read_text().splitlines()):
+        eq,masks,record=compile_layer(source,source,out/f'F{i+1:02}.png',(359*k,89*k),backend,round(FADE*fps))
+        eqs.append(eq); motion.append(masks); formulas.append(record)
+    yy,xx=np.ogrid[:h,:w]; glow=np.exp(-(((xx-210*k)/(218*k))**2+((yy-458*k)/(278*k))**2))
+    warm=np.exp(-(((xx-384*k)/(125*k))**2+((yy-524*k)/(250*k))**2))
+    bg=Image.fromarray(np.stack([6+glow*11+warm*8,12+glow*20+warm*2,23+glow*27],-1).astype(np.uint8)).convert('RGBA')
+    layers=[]; fades={}
+    for j,(a,b,m,idx,title,caption) in enumerate(SHOTS):
+        layer=Image.new('RGBA',(w,h)); d=ImageDraw.Draw(layer)
+        for text,y,size,col in [('MATHEMATICAL WONDERS   /   050',122,13,(148,185,194)),
+                (title,152,28,(248,243,225)),(f'{m} 个旋转项   ·   离散误差 {math["rms_errors"][math["terms"].index(m)]:.5f}',648,18,(172,238,213)),
+                (caption,687,20,(225,233,237)),('三千弱水杂谈',730,16,(166,193,205))]:
+            pos=(round(238*k),round(y*k)); font=ImageFont.truetype(FONT,round(size*k))
+            while True:
+                box=d.textbbox(pos,text,font=font,anchor='mt')
+                if box[0]>=.08*w and box[2]<=.8*w: break
+                size-=1; font=ImageFont.truetype(FONT,round(size*k))
+            d.text(pos,text,font=font,anchor='mt',fill=col); boxes.append(list(box))
+        eq=eqs[idx]; pos=(round(238*k-eq.width/2),round(195*k))
+        if j and SHOTS[j-1][3]!=idx and motion[idx]:
+            fades[j]=(Image.alpha_composite(bg,layer),pos,motion[idx])
+        layer.alpha_composite(eq,pos)
+        x0,y0,x1,y1=layer.getbbox()
+        if not (.08*w<=x0<=x1<=.8*w and .12*h<=y0<=y1<=.78*h): raise ValueError((j,layer.getbbox()))
         layers.append(Image.alpha_composite(bg,layer))
-    r,win=transparent_scene(W,H, automatic_lights=True)
-    polys=[vtk.vtkPolyData() for _ in range(4)]
-    for p,col,width in zip(polys,[(.22,.38,.54),(.19,.69,.89),(1.,.65,.23),(.4,1.,.79)],[1.,1.5,2.,3.]): r.AddActor(line_actor(p,col,width))
-    sph=vtk.vtkSphereSource(); sph.SetRadius(.045); sph.SetThetaResolution(16); sph.SetPhiResolution(12); tip=actor(sph,(1.,.8,.32),.05); r.AddActor(tip)
+    return layers,fades,formulas,boxes
+
+
+def render(width=540,fps=30,out='renders/EP050_fourier',glb=None,formula_backend='latex',score_preset='legacy',first=0,last=45):
+    if width not in (540,720,1080,2160) or fps not in (30,60) or not 0<=first<last<=DURATION or any(t*fps!=round(t*fps) for t in [first,last]):
+        raise ValueError('invalid render specification or nonintegral interval')
+    start=time.monotonic(); w,h=width,width*16//9; resolution=w/540; total=round((last-first)*fps)
+    z,center,k,c,math=verify(); out=Path(out); out.mkdir(parents=True,exist_ok=True)
+    target=out/'preview.mp4'; pending=out/'preview.pending.mp4'; pending.unlink(missing_ok=True); (out/'report.json').unlink(missing_ok=True)
+    np.savez_compressed(out/'coefficients.npz',outline=z,center=center,frequencies=k,coefficients=c)
+    layers,fades,formulas,text_boxes=layout(out,w,h,fps,formula_backend,math)
+    r,win=transparent_scene(w,h,automatic_lights=True)
+    polys=[vtk.vtkPolyData() for _ in range(5)]
+    for p,col,thickness in zip(polys,[(.41,.60,.73),(.18,.47,.62),(1.,.69,.26),(.40,.98,.77),(1.,.72,.36)],[1.2,1.22,1.9,3.25,2.3]):
+        r.AddActor(line_actor(p,col,thickness*resolution))
+    asset=None
+    if glb: sph,asset=load_node(glb,radius=.047)
+    else:
+        sph=vtk.vtkSphereSource(); sph.SetRadius(.047); sph.SetThetaResolution(24); sph.SetPhiResolution(16)
+    tip=actor(sph,(1.,.83,.40),.08); tip.GetProperty().SetAmbient(.38); r.AddActor(tip)
     cam=r.GetActiveCamera(); cam.ParallelProjectionOn(); cam.SetWindowCenter(.12,0)
     grab=vtk.vtkWindowToImageFilter(); grab.SetInput(win); grab.SetInputBufferTypeToRGBA(); grab.ReadFrontBufferOff()
-    circle=np.exp(2j*np.pi*np.linspace(0,1,65)); tt=np.linspace(0,1,1025); recon={m:reconstruct(tt,center,k,c,m) for m in math['terms']}
-    # Conservative fixed bound for every epicycle point: triangle inequality.
-    radius=float(np.sum(np.abs(c[:64])))+.10
-    score=make_score(out/'score.wav'); target=out/'preview.mp4'
-    enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',str(score),'-c:v','libx264','-threads','2','-preset','fast','-crf','18','-pix_fmt','yuv420p','-af','volume=10.4dB','-c:a','aac','-b:a','192k','-movflags','+faststart',str(target)],stdin=subprocess.PIPE)
-    bounds=[]
+    circle=np.exp(2j*np.pi*np.linspace(0,1,97)); tt=np.linspace(0,1,len(z)+1)
+    recon={m:reconstruct(tt,center,k,c,m) for m in math['terms']}; errors=residual_vectors(z,recon[64][:-1])
+    original_xyz=xyz(np.r_[z,z[0]]); error_xyz=[xyz(pair) for pair in errors]
+    # Fit actual entire animation, including full epicycle envelopes, in one fixed camera framing.
+    xmin=xmax=center.real; ymin=ymax=center.imag
+    for f in range(DURATION*fps):
+        j,s,u=state(f,fps); m=s[2]
+        if j<5:
+            ch=chain_at(center,k,c,m,u); rad=np.abs(c[:m])
+            xmin=min(xmin,np.min(ch[:-1].real-rad)); xmax=max(xmax,np.max(ch[:-1].real+rad))
+            ymin=min(ymin,np.min(ch[:-1].imag-rad)); ymax=max(ymax,np.max(ch[:-1].imag+rad))
+    for line in [z,errors.ravel(),*(recon[m] for m in math['terms'])]:
+        xmin=min(xmin,line.real.min()); xmax=max(xmax,line.real.max()); ymin=min(ymin,line.imag.min()); ymax=max(ymax,line.imag.max())
+    xmid=(xmin+xmax)/2; ymid=(ymin+ymax)/2
+    zoom=max((xmax-xmin+.17)/(2*(w/h)*.66),(ymax-ymin+.17)/(2*.34))
+    score_meta=None
+    if score_preset=='kinetic':
+        from engine.lorenz_score import make_cued_score
+        score,score_meta=make_cued_score(out/'score.wav',REVEAL*60,50037,45)
+    elif score_preset=='legacy':
+        score=make_score(out/'score.wav')
+    else: raise ValueError('unknown score preset')
+    af=f'atrim=start_sample={round(first*48000)}:end_sample={round(last*48000)},asetpts=PTS-STARTPTS'
+    if score_preset=='legacy': af+=',volume=10.4dB'
+    audio_bitrate='320k' if score_preset=='kinetic' else '192k'
+    enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','-','-i',str(score),'-filter_threads','1','-vf',MATRIX_FILTER,'-c:v','libx264','-threads','2','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',*COLOR_ARGS,'-af',af,'-c:a','aac','-b:a',audio_bitrate,'-movflags','+faststart',str(pending)],stdin=subprocess.PIPE)
+    bounds=[]; tip_error=0.; max_trail_error=0.; previous=-1
+    capture=sorted(set([round((a+.7)*fps) for a,*_ in SHOTS]+[0,round(36.98*fps),37*fps,round(last*fps)-1]))
+    capture=[f for f in capture if round(first*fps)<=f<round(last*fps)]
     try:
-        for f in range(45*FPS):
-            t=f/FPS; j=next(i for i,s in enumerate(SHOTS) if s[0]<=t<s[1]); s=SHOTS[j]; m=s[2]; u=(t-s[0])/(s[1]-s[0]); phase=u if j<5 else 1.; terms=c[:m]*np.exp(2j*np.pi*k[:m]*phase); chain=np.r_[center,center+np.cumsum(terms)]
-            set_lines(polys[0],[xyz(np.r_[z,z[0]])] if j in (0,5) else [])
-            set_lines(polys[1],[xyz(chain[i]+abs(terms[i])*circle) for i in range(m)] if j<5 else [])
-            set_lines(polys[2],[xyz(chain)] if j<5 else [])
-            set_lines(polys[3],[xyz(recon[m][:1025 if j==0 else max(2,int(phase*1024)+1)])]); tip.SetPosition(chain[-1].real,chain[-1].imag,0); tip.SetVisibility(j<5)
-            tilt=.10+.10*np.sin(2*np.pi*t/45); focal=np.array([center.real,center.imag,0.]); cam.SetFocalPoint(*focal); cam.SetPosition(*(focal+np.array([0.,-12*np.sin(tilt),12*np.cos(tilt)]))); cam.SetViewUp(0,1,0); cam.SetParallelScale(radius/(W/H*.90))
-            r.ResetCameraClippingRange(); win.Render(); grab.Modified(); grab.Update()
-            rgba=vtk_to_numpy(grab.GetOutput().GetPointData().GetScalars()).reshape(H,W,4)[::-1].copy(); ys,xs=np.where(rgba[:,:,3]>0); assert len(xs)
-            box=[int(xs.min()),int(xs.max()),int(ys.min()),int(ys.max())]; assert box[0]>=43 and box[1]<=432 and box[2]>=278 and box[3]<=655,(f,box); bounds.append(box)
-            im=Image.alpha_composite(layers[j],Image.fromarray(rgba)); d=ImageDraw.Draw(im); err=math['rms_errors'][math['terms'].index(m)]
-            d.text((238,650),f'{m:02d} terms   RMS = {err:.5f}',font=ImageFont.truetype(FONT,15),anchor='mt',fill=(202,232,219))
-            if f in [round((s[0]+.7)*FPS) for s in SHOTS]+[89,239,419,659,1109,1349]: im.save(out/f'frame_{f:04}.png')
-            enc.stdin.write(im.tobytes())
-            if f%300==0: print(f'{f}/1350',flush=True)
-    finally:
-        enc.stdin.close(); code=enc.wait(); win.Finalize()
-        if code: raise RuntimeError('encoder failed')
-    report={'status':'PREVIEW_ONLY','frames':len(bounds),'width':W,'height':H,'fps':FPS,'duration':45,'math':math,'alpha_bounds_min':np.min(bounds,0).tolist(),'alpha_bounds_max':np.max(bounds,0).tolist(),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'coefficients_sha256':hashlib.sha256((out/'coefficients.npz').read_bytes()).hexdigest(),'elapsed_seconds':round(time.monotonic()-start,2)}
+        try:
+            for f in range(round(first*fps),round(last*fps)):
+                t=f/fps; j,s,u=state(f,fps); m=s[2]; chain=chain_at(center,k,c,m,u)
+                independent=center+np.dot(c[:m],np.cos(2*np.pi*k[:m]*u)+1j*np.sin(2*np.pi*k[:m]*u))
+                tip_error=max(tip_error,abs(chain[-1]-independent))
+                if j!=previous:
+                    set_lines(polys[0],[original_xyz] if j in (0,5) else [])
+                    set_lines(polys[4],error_xyz if j==5 else [])
+                    if j>=5: set_lines(polys[1],[]); set_lines(polys[2],[])
+                    if j in (0,5,6): set_lines(polys[3],[xyz(recon[m])])
+                if j<5:
+                    set_lines(polys[1],[xyz(ch+radius*circle) for ch,radius in zip(chain[:-1],np.abs(c[:m]))]); set_lines(polys[2],[xyz(chain)])
+                if j in (1,2,3,4):
+                    trail=growing_trace(recon[m],u,chain[-1]); max_trail_error=max(max_trail_error,abs(trail[-1]-independent)); set_lines(polys[3],[xyz(trail)])
+                tip.SetPosition(chain[-1].real,chain[-1].imag,.02)
+                tilt=.14+.085*np.sin(2*np.pi*t/45); focal=np.array([xmid,ymid,0.]); cam.SetFocalPoint(*focal); cam.SetPosition(*(focal+np.array([0.,-12*np.sin(tilt),12*np.cos(tilt)]))); cam.SetViewUp(0,1,0); cam.SetParallelScale(zoom)
+                r.ResetCameraClippingRange(); win.Render(); grab.Modified(); grab.Update()
+                rgba=vtk_to_numpy(grab.GetOutput().GetPointData().GetScalars()).reshape(h,w,4)[::-1]
+                box=Image.fromarray(rgba[:,:,3]).getbbox()
+                if not box or not (box[0]>=.08*w and box[2]<=.8*w and box[1]>=.305*h and box[3]<=.67*h):
+                    raise ValueError((f,box))
+                bounds.append(box); step=f-s[0]*fps; layer=layers[j]
+                if j in fades and step<len(fades[j][2]):
+                    base,pos,masks=fades[j]; layer=base.copy(); layer.alpha_composite(masks[step],pos)
+                im=layer.copy(); x0,y0,x1,y1=box; im.alpha_composite(Image.fromarray(np.ascontiguousarray(rgba[y0:y1,x0:x1])),(x0,y0))
+                im=im.convert('RGB')
+                if f in capture: im.save(out/f'frame_{f:04}.png')
+                enc.stdin.write(encode_rgb709(np.asarray(im)).tobytes()); previous=j
+                if f%300==0: print(f'{f}/{DURATION*fps}',flush=True)
+        finally:
+            enc.stdin.close(); code=enc.wait(); win.Finalize()
+            if code: raise RuntimeError('encoder failed')
+        if max(tip_error,max_trail_error)>1e-12: raise ValueError('Fourier pen missed mathematical endpoint')
+        check_video(pending,w,fps,total); audio=check_audio(pending,round((last-first)*48000)); pending.replace(target)
+    finally: pending.unlink(missing_ok=True)
+    report={'status':'PREVIEW_ONLY','formula_backend':formula_backend,'score_preset':score_preset,'audio_bitrate':audio_bitrate,'score':score_meta,'audio':audio,'frames':len(bounds),'width':w,'height':h,'fps':fps,'duration':last-first,'source_interval':[first,last],'math':math,'tip_error':float(tip_error),'growing_trail_error':float(max_trail_error),'residual_gain':GAIN,'residual_indices':list(range(0,len(z),16)),'node_asset':asset,'formulas':formulas,'text_boxes':text_boxes,'reference_frames':capture,'alpha_extrema_xyxy':[np.min(bounds,axis=0).tolist(),np.max(bounds,axis=0).tolist()],'sha256':digest(target),'coefficients_sha256':digest(out/'coefficients.npz'),'elapsed_seconds':round(time.monotonic()-start,2)}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n'); print(report,flush=True)
 
-if __name__=='__main__': main()
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--width',type=int,choices=[540,720,1080,2160],default=540); p.add_argument('--fps',type=int,choices=[30,60],default=30)
+    p.add_argument('--out',default='renders/EP050_fourier'); p.add_argument('--glb',type=Path); p.add_argument('--start',type=float,default=0); p.add_argument('--end',type=float,default=45)
+    p.add_argument('--formula-backend',choices=['latex','manim'],default='latex'); p.add_argument('--score-preset',choices=['legacy','kinetic'],default='legacy')
+    a=p.parse_args(); render(a.width,a.fps,a.out,a.glb,a.formula_backend,a.score_preset,a.start,a.end)

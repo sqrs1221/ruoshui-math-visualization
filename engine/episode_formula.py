@@ -1,0 +1,26 @@
+"""Compile one publication formula and optional Manim animation for any episode."""
+from pathlib import Path
+from PIL import Image
+from engine.frame_checkpoint import digest
+from engine.latex import compile_formula
+
+
+def compile_layer(source, display, path, box, backend, fade_frames):
+    path=Path(path)
+    eq=compile_formula(display,path)
+    fade=[]; evidence={}
+    if backend=='manim':
+        from engine.manim_formula_asset import render_formula
+        raster=path.with_name(path.stem+'-manim.png')
+        eq,evidence,fade=render_formula(path.with_suffix('.pdf'),eq,raster,fade_frames)
+        evidence.update(manim_sha256=digest(raster),svg_sha256=digest(raster.with_suffix('.svg')))
+    elif backend!='latex':
+        raise ValueError('unknown formula backend')
+    scale=min(box[0]/eq.width,box[1]/eq.height)
+    eq=eq.resize((max(1,round(eq.width*scale)),max(1,round(eq.height*scale))),Image.Resampling.LANCZOS)
+    masks=[]
+    for mask in fade:
+        ink=eq.copy()
+        ink.putalpha(mask.resize(eq.size,Image.Resampling.LANCZOS)); masks.append(ink)
+    return eq,masks,dict(tex=source,display_tex=display,png_sha256=digest(path),display_size=list(eq.size),
+                         pdf_sha256=digest(path.with_suffix('.pdf')),**evidence)

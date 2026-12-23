@@ -7,7 +7,7 @@ from vtk.util.numpy_support import vtk_to_numpy
 from PIL import Image,ImageDraw,ImageFont
 from engine.hopf import verify,BASES,hopf,project
 from engine.vtk_preview import actor,set_path,tube,transparent_scene
-from engine.latex import compile_formula
+from engine.episode_formula import compile_layer
 from engine.score import make_score
 from engine.color_pipeline import encode_rgb709,MATRIX_FILTER,COLOR_ARGS,assert_metadata
 from engine.sculta_asset import load_node
@@ -40,24 +40,8 @@ def render(width,fps,out,glb=None,first=0,last=45,formula_backend="latex",score_
         path=out/f'F{i+1:02}.png'; display=s
         if i==0:
             left,right=s.split(':',1); display=r'\begin{gathered}'+left+':'+r'\\'+right+r'\end{gathered}'
-        eq=compile_formula(display,path)
-        fade=[]; extra={}
-        if formula_backend=='manim':
-            from engine.manim_formula_asset import render_formula
-            raster=out/f'F{i+1:02}-manim.png'
-            eq,extra,fade=render_formula(path.with_suffix('.pdf'),eq,raster,round(FADE_SECONDS*FPS))
-            extra.update(manim_sha256=digest(raster),svg_sha256=digest(raster.with_suffix('.svg')))
-        scale=min(368*k/eq.width,91*k/eq.height)
-        eq=eq.resize((max(1,round(eq.width*scale)),max(1,round(eq.height*scale))),Image.Resampling.LANCZOS)
-        eqs.append(eq)
-        masks=[]
-        for mask in fade:
-            ink=eq.copy()
-            ink.putalpha(mask.resize(eq.size,Image.Resampling.LANCZOS))
-            masks.append(ink)
-        motion.append(masks)
-        formulas.append({'tex':s,'display_tex':display,'png_sha256':digest(path),'display_size':list(eq.size),
-                         'pdf_sha256':digest(path.with_suffix('.pdf')),**extra})
+        eq,masks,record=compile_layer(s,display,path,(368*k,91*k),formula_backend,round(FADE_SECONDS*FPS))
+        eqs.append(eq); motion.append(masks); formulas.append(record)
     yy,xx=np.ogrid[:H,:W]; glow=np.exp(-(((xx-238*k)/(215*k))**2+((yy-470*k)/(300*k))**2))
     bg=Image.fromarray(np.stack([5+glow*12,10+glow*18,23+glow*38],-1).astype(np.uint8)).convert('RGBA'); del yy,xx,glow
     layers=[]; fade_layers={}
