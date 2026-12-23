@@ -1,3 +1,26 @@
+## M2.65 全程 Blender 原生 1080p60 兼容版
+
+基线 `f2edaf42151381cf901b93068afb9ac4bd7b06df`。实际 45.000 秒，原生 1080×1920、60 fps，2700 帧。全片模型来自 Sculta 0.4.7 和 Blender 4.3.2 Cycles，不把旧 VTK 或 4K 工程版当作这版的源画面。
+
+| 门禁 | 实测 |
+|---|---|
+| 数学 | 9 条闭合纤维，沿每条 256 点取样，独立回代与相位复核共 2304 点；36 对高斯链接与 72 个定向圆盘相交检验相符。仅为这九条样本的数值复核，不以数值取样代替一般证明。 |
+| 原生几何 | 全 2700 帧读取并绑定真实透明 PNG 源及作业收据；成片移动尺寸实解亮区最低相关 0.99952，高亮越界 0。前 73 帧保留原 PNG 字节；仅调换 PNG 容器压缩配置，同一 Blender 验证帧的全部解码 RGBA 完全相同，不重复渲染已签收画面。 |
+| 公式与画面 | 五条真实 pdfLaTeX 与 Manim 合成。实际解码核对五条公式及 27 项中文标题、副题、品牌字形；Chromium 360×640 触屏视口实际播放并逐个对照 9 个已解码时点。 |
+| 音画 | 原创 144 BPM PCM 与既有母轨逐字节一致，重拍落在第 2040 帧、34.000 秒、48 kHz 第 1,632,000 个采样。六处成片波形测点均为 0 采样偏移；响度 -15.03 LUFS-I、真峰 -2.61 dBTP；小扬声器频带代理重拍强度较此前窗口增加 23.45 dB。 |
+| 回归、归档与限制 | 本地 175 项回归通过；2700 张源 PNG 以原字节无损分包，成片另存。实体手机、艺术终审、全程 Blender 4K 版、正式发布均未验收，不计正式标杆。 |
+
+[机器清单](manifest_m265.json) · 成片 SHA-256：`c3581ebf1c41378dee5fb0b1a766be75d1e8113522851a56e1f2025185160736`。
+
+复现（仓库根目录，原声和 Sculta 资产先按已有入口验证）：
+
+    python -m engine.sculta_smoke --out renders/EP008_sculta
+    blender -b -t 6 --python-exit-code 1 -P engine/blender_hopf.py -- --glb renders/EP008_sculta/sphere.glb --out renders/EP008_blender_geometry --width 1080
+    python -m engine.compose_hopf_blender renders/EP008_blender_geometry renders/EP008_blender_film
+    python -m engine.qa_hopf_blender_release renders/EP008_blender_film renders/EP008_blender_geometry renders/EP008_sculta/sphere.glb renders/EP008_blender_QA --chromium /path/to/chromium
+
+---
+
 ## M2.59 原生 4K60 全片复原与工程验收
 
 基线 `d78d4c0036823ea350bc4b4a343bc85acaadd207`。输出原生 2160×3840、60 fps、45.000 秒、2700 帧。历史凭据包中按主分支清单双重散列回收 9–27、34–45 秒的媒体及原始收据，共 1740 帧；基于档案中的同一渲染脚本补渲 [0,3)、[3,9)、[27,34) 秒，共 960 帧。没有从 1080p 放大，也没有重画已回收分段。三段新媒体有新散列，不视为找回历史原件。

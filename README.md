@@ -15,7 +15,7 @@
 | 标杆 | 当前入口 |
 |---|---|
 | EP001 | [45 秒原生 4K60 全程 Blender 版与 1080p60 兼容版](episodes/EP001/qa.md) |
-| EP008 | [45 秒原生 4K60 工程全片、1080p60 兼容版与验收](episodes/EP008/qa.md) |
+| EP008 | [45 秒原生 4K60 工程版与 1080p60 全程 Blender 版](episodes/EP008/qa.md) |
 | EP011 | [40 秒原生 4K60 工程全片、1080p60 兼容版与验收](episodes/EP011/qa.md) |
 | EP021 | [45 秒原生 4K60 工程版与 1080p60 全程 Blender 版](episodes/EP021/qa.md) |
 | EP050 | [45 秒原生 4K60 工程全片、1080p60 兼容版及质检](episodes/EP050/qa.md) |

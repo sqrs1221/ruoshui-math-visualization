@@ -9,3 +9,5 @@ Hopf Fibration / 数学视觉奇观 · 三千弱水杂谈
 - 实际后端：NumPy / VTK 9.6.2、真实 pdfLaTeX、FFmpeg。Sculta 0.4.7 严格重导出的球体与旧 GLB 逐字节对应，Blender 4.3.2 导入验证；4K 版保留原生档案的静态 TeX，不是全长 Blender、Manim 出图。
 - 参考：[百集总纲](../../docs/master-plan.md)、[制作标准](../../docs/production-standard.md)。数学独立推导见 math.md。
 - 关联 math.md、formulas.tex、storyboard.md、qa.md、manifest.json、publish.md。
+
+M2.65 新增原生 1080×1920／60 fps 全程 Blender Cycles 工程版：45 秒全片，保持既有 4K 工程版独立。字幕明确 S³ 的内在维数为 3、位于四维空间，并区分九条样本上的数值检验与一般证明。见 [本轮清单](manifest_m265.json)。

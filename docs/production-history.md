@@ -541,3 +541,7 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.64 EP001 全程 Blender 原生 4K60 工程全片
 
 保留既有 1080p Blender 与 4K VTK 版本。复用 Sculta、Blender、Manim 和 pdfLaTeX 管线，给原生 4K 几何、FFV1、公式及独立 QA 添加显式规格。新 4K 渲染按配置和原始 PNG 字节绑定；任何错误或替换帧均无法沿用原收据。全片见 [实际验收](../episodes/EP001/qa.md#m264-原生-4k60-全程-blender-工程版)。
+
+## M2.65 EP008 霍普夫纤维化全程 Blender 原生 1080p60
+
+复用真实 Sculta 网格、坐标、分镜、TeX 字形和原创 144 BPM 母轨。Blender Cycles 逐帧计算并交付原生透明几何；整片合成与完整源帧收据绑定。新版字幕将三维球面与四维所在空间分开，并明确九条纤维的数值结果不是整个纤维化的证明。详见 [验收](../episodes/EP008/qa.md#m265-全程-blender-原生-1080p60-兼容版)。

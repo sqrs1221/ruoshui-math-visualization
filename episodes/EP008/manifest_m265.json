@@ -1,0 +1,1312 @@
+{
+  "episode": "EP008",
+  "milestone": "M2.65",
+  "status": "PASS_FULL_NATIVE_1080_BLENDER_ENGINEERING",
+  "base_main": "f2edaf42151381cf901b93068afb9ac4bd7b06df",
+  "video": {
+    "file": "EP008-M265-Hopf-Blender-1080p60.mp4",
+    "bytes": 16374206,
+    "sha256": "c3581ebf1c41378dee5fb0b1a766be75d1e8113522851a56e1f2025185160736",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "frames": 2700,
+    "seconds": 45
+  },
+  "geometry_job": {
+    "alpha": "straight",
+    "blender": "4.3.2",
+    "engine": "CYCLES",
+    "fps": 60,
+    "height": 1920,
+    "samples": 4,
+    "sources": {
+      "blender_hopf.py": "48fe75bfb47fe9d5a8063be3812ea21b6b641a7e43fed1dfa9d19bf5b102e9ee",
+      "hopf.py": "f89275ce236afd94356cb79ca1597a897dbed9f4680c2608c0ecbd04b85d53b4",
+      "hopf_preview.py": "bbe85cabcaeee550f3db04bafb15d8efca563cec70c76a4c45ef969d3d7d8b16",
+      "sphere.glb": "ab27c5dc1c487249b2827723bb8d1b5e35657cdce0afb44f879beb327f42ef99"
+    },
+    "start": 0,
+    "stop": 2700,
+    "width": 1080
+  },
+  "geometry_job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b",
+  "verified_geometry_receipt_sha256": "1e13ae60f536325cd356180d3027640d29ae78093dc278466e546188a5aeb3be",
+  "native_source_volumes": [
+    {
+      "file": "EP008-M265-native-0000-0300.zip",
+      "bytes": 274451579,
+      "sha256": "f6d8522a3f3362e30d6186ba385eaf629f4cda58040f504492544e4af6f0fa00",
+      "global_frames": [
+        0,
+        300
+      ],
+      "job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b"
+    },
+    {
+      "file": "EP008-M265-native-0300-0750.zip",
+      "bytes": 361518911,
+      "sha256": "daf5d190c85d819b582202684697885c0a4f00c53de601393527fbb47984808e",
+      "global_frames": [
+        300,
+        750
+      ],
+      "job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b"
+    },
+    {
+      "file": "EP008-M265-native-0750-1200.zip",
+      "bytes": 309055941,
+      "sha256": "5ce9a34cace06acbd0225937ed19440c4ae7df6180771955f18e35bc25332cf5",
+      "global_frames": [
+        750,
+        1200
+      ],
+      "job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b"
+    },
+    {
+      "file": "EP008-M265-native-1200-1650.zip",
+      "bytes": 323627582,
+      "sha256": "50c49ba50ce0e1b77fdf1654cb0e080ee2a9af8f638372a3e59dbb9411abe91b",
+      "global_frames": [
+        1200,
+        1650
+      ],
+      "job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b"
+    },
+    {
+      "file": "EP008-M265-native-1650-2100.zip",
+      "bytes": 379520576,
+      "sha256": "b6df570efc701b86f328743c9bcb3264c6b220ddab22c8f178c3c22c73aed142",
+      "global_frames": [
+        1650,
+        2100
+      ],
+      "job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b"
+    },
+    {
+      "file": "EP008-M265-native-2100-2550.zip",
+      "bytes": 385157865,
+      "sha256": "5152b24d2db632a6e2b68a0a0963c11fe886fcd5948b50dc39b6f70124137b2f",
+      "global_frames": [
+        2100,
+        2550
+      ],
+      "job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b"
+    },
+    {
+      "file": "EP008-M265-native-2550-2700.zip",
+      "bytes": 126187435,
+      "sha256": "061608b7c126f5f1f5cf0f65b784db39cbd91b4e29a6066330686ebc26e42800",
+      "global_frames": [
+        2550,
+        2700
+      ],
+      "job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b"
+    }
+  ],
+  "codec_bridge": {
+    "compression_after": 65,
+    "compression_before": 10,
+    "new_job_sha256": "ba49658109895ce7f2e5b245d864072556059ac699b7b84c61bee47cbb50e17b",
+    "new_png_sha256": "ad1f3533a98d9a4a951532146caf61f68b62ebe63dbf38cab137e52e09b6d92b",
+    "old_job_sha256": "a3aa479a77b9eaacfc5469551a4351677c429e3c87a9ae3081e5ef2cd8252fc5",
+    "old_png_sha256": "2c45512546316ef6f5330698cd9b7c56b9e00cbe10c83923b5433a70caf3d3c2",
+    "reencoded_reused": 0,
+    "reference_rgba_sha256": "ba568680b11d6a2336a5f72a611f4854b344a6fc86b41c62d8672d6c4e8ee306",
+    "reused": 73
+  },
+  "captions": [
+    {
+      "detail": "画面展示九条纤维在三维空间中的投影",
+      "end": 3,
+      "start": 0,
+      "title": "九个圆环，两两相扣"
+    },
+    {
+      "detail": "S³ 位于四维空间；蓝球表示目标球面 S²",
+      "end": 9,
+      "start": 3,
+      "title": "从三维球面 S³ 出发"
+    },
+    {
+      "detail": "蓝球上的九个标记是选取的样点",
+      "end": 15,
+      "start": 9,
+      "title": "球面上的一点，对应一条圆形纤维"
+    },
+    {
+      "detail": "两个复坐标同时旋转相同的角度",
+      "end": 21,
+      "start": 15,
+      "title": "沿同一条纤维移动，映射值不变"
+    },
+    {
+      "detail": "所选纤维不经过投影极点",
+      "end": 27,
+      "start": 21,
+      "title": "把纤维投影到三维空间"
+    },
+    {
+      "detail": "互不相交的两个圆，也可以彼此相扣",
+      "end": 34,
+      "start": 27,
+      "title": "不同纤维互不相交"
+    },
+    {
+      "detail": "这 36 对的数值检验不是一般性证明",
+      "end": 42,
+      "start": 34,
+      "title": "九条纤维，两两相扣"
+    },
+    {
+      "detail": "三维球面由一族互不相交的圆组成",
+      "end": 45,
+      "start": 42,
+      "title": "看见霍普夫纤维化"
+    }
+  ],
+  "formula_assets": [
+    {
+      "display_size": [
+        582,
+        182
+      ],
+      "display_tex": "\\begin{gathered}S^3=\\{(z_1,z_2)\\in\\mathbb C^2:\\\\|z_1|^2+|z_2|^2=1\\}\\end{gathered}",
+      "fade_alpha_masses": [
+        0,
+        0,
+        116066,
+        231916,
+        405816,
+        638355,
+        985964,
+        1508409,
+        2262156,
+        3248590,
+        4408487,
+        5859071,
+        7425451,
+        8933069,
+        10383653,
+        11543550,
+        12529984,
+        13283731,
+        13806176,
+        14153785,
+        14386324,
+        14560224,
+        14676074,
+        14792140,
+        14792140
+      ],
+      "glyph_coverage_at_2px": 1.0,
+      "glyph_iou": 0.8167676584968798,
+      "ink_aspect_drift": 0.0010928961748635224,
+      "manim_sha256": "2ae9bec35fd8addc5a3dba28bc15b91cd3a3603cc5a106737b46bb3b0f6e83f2",
+      "manim_version": "0.19.0",
+      "pdf_sha256": "d8e7f57e7712852b7b5afb045e4fb3178729ee990755e094866f29c866595ca4",
+      "png_sha256": "064fa682286fcfbcdb9de8c505e57dd491057b039f9ff3120a01fdb84b90f1b2",
+      "renderer": "cairo",
+      "svg_sha256": "51b761defabd3c6e5b8a0df8224271c9fec1b659031421ab90b24f3d38d23639",
+      "tex": "S^3=\\{(z_1,z_2)\\in\\mathbb C^2:|z_1|^2+|z_2|^2=1\\}"
+    },
+    {
+      "display_size": [
+        595,
+        182
+      ],
+      "display_tex": "H(z_1,z_2)=\\begin{pmatrix}2\\operatorname{Re}(z_1\\overline{z_2})\\\\2\\operatorname{Im}(z_1\\overline{z_2})\\\\|z_1|^2-|z_2|^2\\end{pmatrix}",
+      "fade_alpha_masses": [
+        0,
+        0,
+        124588,
+        249118,
+        436162,
+        685518,
+        1059070,
+        1619827,
+        2429456,
+        3488214,
+        4733550,
+        6289830,
+        7969826,
+        9587213,
+        11142075,
+        12385708,
+        13442497,
+        14250392,
+        14809814,
+        15182485,
+        15431110,
+        15617650,
+        15741820,
+        15866038,
+        15866038
+      ],
+      "glyph_coverage_at_2px": 1.0,
+      "glyph_iou": 0.814197502205302,
+      "ink_aspect_drift": 0.006834371032605757,
+      "manim_sha256": "dcb38bb422b9d890f2d21bf343e76b3f7c92ea7345c43cfb79395dd37377288b",
+      "manim_version": "0.19.0",
+      "pdf_sha256": "23b0cf8cac8e2bccaae12f0b9a8eeb5d7444910df58fe0b432b9270454119257",
+      "png_sha256": "4e6cc4c47cf9aa6344e7b9211e69a8838f0f1c8349a9b5991a1b043e0e4217d2",
+      "renderer": "cairo",
+      "svg_sha256": "a0989a21272ab5682d29e7e0de21f3c73983e8ad48fabbd37078b7411e17e66a",
+      "tex": "H(z_1,z_2)=\\begin{pmatrix}2\\operatorname{Re}(z_1\\overline{z_2})\\\\2\\operatorname{Im}(z_1\\overline{z_2})\\\\|z_1|^2-|z_2|^2\\end{pmatrix}"
+    },
+    {
+      "display_size": [
+        736,
+        74
+      ],
+      "display_tex": "H(e^{it}z_1,e^{it}z_2)=H(z_1,z_2)",
+      "fade_alpha_masses": [
+        0,
+        0,
+        54793,
+        109156,
+        191462,
+        301063,
+        465057,
+        711307,
+        1066581,
+        1531664,
+        2078540,
+        2762528,
+        3500890,
+        4211733,
+        4895721,
+        5442597,
+        5907680,
+        6262954,
+        6509204,
+        6673198,
+        6782799,
+        6865105,
+        6919468,
+        6974261,
+        6974261
+      ],
+      "glyph_coverage_at_2px": 1.0,
+      "glyph_iou": 0.8779359430604983,
+      "ink_aspect_drift": 0.0,
+      "manim_sha256": "3a96dc8b8182293ed5eb268a02375167f2525a6cfab41ed9395f51ca0c8245de",
+      "manim_version": "0.19.0",
+      "pdf_sha256": "2be59f464edb34858f7c1b3eaffabccf8829e4f742b1ad785bb09ee892093f1c",
+      "png_sha256": "4d568a8e6517997ee1e9c7fbaf0cc5d0e1c51c8af5d10bf87e87d4554e8544fd",
+      "renderer": "cairo",
+      "svg_sha256": "84433d45f228d4381760599a8287cc83359a82e7b939a01c61f68288ef7719a4",
+      "tex": "H(e^{it}z_1,e^{it}z_2)=H(z_1,z_2)"
+    },
+    {
+      "display_size": [
+        736,
+        121
+      ],
+      "display_tex": "\\pi(a,b,c,d)=\\frac{(a,b,c)}{1-d},\\quad d\\ne1",
+      "fade_alpha_masses": [
+        0,
+        0,
+        52395,
+        104908,
+        183269,
+        288880,
+        446174,
+        682373,
+        1023371,
+        1469141,
+        1993014,
+        2648321,
+        3355518,
+        4035445,
+        4689697,
+        5212318,
+        5656623,
+        5996283,
+        6231515,
+        6388130,
+        6493212,
+        6571176,
+        6623411,
+        6675543,
+        6675543
+      ],
+      "glyph_coverage_at_2px": 1.0,
+      "glyph_iou": 0.7079683646568585,
+      "ink_aspect_drift": 0.0016664530188438276,
+      "manim_sha256": "8890dfb89a64d5d18a0bcf9d7d3857627dbcfb9571d4e3165d353c36778d60a1",
+      "manim_version": "0.19.0",
+      "pdf_sha256": "ed9a17ff2cab8f32615ae449c42a41fdc7d449ea3e359d56b86bd6a220c8cb2e",
+      "png_sha256": "c68ef045a174d9b9ec9c3732c53f712bc6cb8045b169ec80acdfa7abd7453472",
+      "renderer": "cairo",
+      "svg_sha256": "6e669c926ca55a9652a7a1852380d71e0b1e77c64cc0a783c0253b73b723d86b",
+      "tex": "\\pi(a,b,c,d)=\\frac{(a,b,c)}{1-d},\\quad d\\ne1"
+    },
+    {
+      "display_size": [
+        736,
+        71
+      ],
+      "display_tex": "|\\operatorname{Lk}(C_i,C_j)|=1\\quad(i\\ne j)",
+      "fade_alpha_masses": [
+        0,
+        0,
+        54992,
+        109856,
+        192304,
+        301428,
+        466711,
+        713229,
+        1069623,
+        1535700,
+        2083559,
+        2768310,
+        3506896,
+        4217951,
+        4901218,
+        5447310,
+        5911313,
+        6265862,
+        6511016,
+        6675344,
+        6783724,
+        6865614,
+        6920107,
+        6974710,
+        6974710
+      ],
+      "glyph_coverage_at_2px": 1.0,
+      "glyph_iou": 0.7677285487611376,
+      "ink_aspect_drift": 0.012287581699346628,
+      "manim_sha256": "07435b42ce384756a4421d783ad5508ba1ac8cfd43efed551a142b0388a7f15b",
+      "manim_version": "0.19.0",
+      "pdf_sha256": "9c1c943e14689f2ce9d022eca0c81149c30ea6b989cfb169329cc10acd8bc4ef",
+      "png_sha256": "7678adfe0f4fc365f24e046b81b5f8d69b6de3eac5a548e8d6c2f424fa217974",
+      "renderer": "cairo",
+      "svg_sha256": "14fe440236aab6ab3af95cd7b1d46edbfbf1161babfe1a5058dcd721db72eda1",
+      "tex": "|\\operatorname{Lk}(C_i,C_j)|=1\\quad(i\\ne j)"
+    }
+  ],
+  "music": {
+    "bpm": 144,
+    "calibration_seconds": 45,
+    "closing_frame": 2640,
+    "closing_pcm_sample": 2112000,
+    "cue_frame": 2040,
+    "cue_pcm_sample": 1632000,
+    "cue_seconds": 34.0,
+    "external_samples": false,
+    "gain_db": -2.5299999999999994,
+    "pcm_full": {
+      "dbtp": -3.53,
+      "lufs_i": -15.0
+    },
+    "pcm_reference": {
+      "dbtp": -3.53,
+      "lufs_i": -15.0
+    },
+    "sample_rate": 48000,
+    "voiceover": false
+  },
+  "verified": {
+    "artistic_panel": "NOT_RUN",
+    "browser": {
+      "browser_version": "156.0.8078.79",
+      "external_resource_requests": 0,
+      "frames": [
+        {
+          "frame": 42,
+          "presented_media_time": 0.7,
+          "screenshot": "chromium_mobile_0042.png",
+          "screenshot_sha256": "cd46cab740ddbeb9b4e0faddb3ba98deeb96408a86770e7363137956bb5ea97b"
+        },
+        {
+          "frame": 222,
+          "presented_media_time": 3.7,
+          "screenshot": "chromium_mobile_0222.png",
+          "screenshot_sha256": "e0e8424ef8082cae40bf087432a94bb51719de0bd48494a4ade54149c73337aa"
+        },
+        {
+          "frame": 582,
+          "presented_media_time": 9.7,
+          "screenshot": "chromium_mobile_0582.png",
+          "screenshot_sha256": "5fa0b5c9e6311bf6c072be0c824981216fb687135bc8d81b85de80464fa8e682"
+        },
+        {
+          "frame": 942,
+          "presented_media_time": 15.7,
+          "screenshot": "chromium_mobile_0942.png",
+          "screenshot_sha256": "67303418cfda121e2be57091d7a49c5470e235d360d3aa71c9d3b716426046d3"
+        },
+        {
+          "frame": 1302,
+          "presented_media_time": 21.7,
+          "screenshot": "chromium_mobile_1302.png",
+          "screenshot_sha256": "1479c556e47eb73adc139eda75d306a3840654c55c5c0db4c3a256ad0c369624"
+        },
+        {
+          "frame": 1662,
+          "presented_media_time": 27.7,
+          "screenshot": "chromium_mobile_1662.png",
+          "screenshot_sha256": "130ea7bc0d45524a3d6ad4a4a82435f4008ac58b79a4d5b605574f17eae79d50"
+        },
+        {
+          "frame": 2082,
+          "presented_media_time": 34.7,
+          "screenshot": "chromium_mobile_2082.png",
+          "screenshot_sha256": "539aefbe868b6a7dc73bb73b6ec7fdea62f3da17176e5dab6dea29579342b38f"
+        },
+        {
+          "frame": 2562,
+          "presented_media_time": 42.7,
+          "screenshot": "chromium_mobile_2562.png",
+          "screenshot_sha256": "5a4327e406bbd31fc7e9001e8845e0fd8e140bae3a2648944cf7fc15f46c194c"
+        },
+        {
+          "frame": 2699,
+          "presented_media_time": 44.983333,
+          "screenshot": "chromium_mobile_2699.png",
+          "screenshot_sha256": "8ac1c99c94f3070a6814ae4a41a467e15139b17ae203de383ca661195d4c10d0"
+        }
+      ],
+      "header": {
+        "dpr": 1,
+        "duration": 45,
+        "muted": true,
+        "native": [
+          1080,
+          1920
+        ],
+        "touch_points": 1,
+        "video_box": [
+          0,
+          0,
+          360,
+          640
+        ],
+        "viewport": [
+          360,
+          640
+        ]
+      },
+      "scope": "Isolated desktop Chromium touch/mobile layout, muted; not physical-phone, real-time 60fps/audio, art or platform acceptance.",
+      "short_playback": {
+        "dropped_frames_delta": 0,
+        "elapsed_wall_seconds": 1.111199999999255,
+        "first_media_time": 0.016667,
+        "from": 0.004166,
+        "last_media_time": 1.066667,
+        "presented_callbacks": 56,
+        "to": 1.074462,
+        "total_video_frames_delta": 66
+      },
+      "status": "PASS_LOCAL_CHROMIUM_MOBILE_VIEWPORT",
+      "video_sha256": "c3581ebf1c41378dee5fb0b1a766be75d1e8113522851a56e1f2025185160736"
+    },
+    "captions": [
+      {
+        "frame": 42,
+        "kind": "title",
+        "mask_iou": 0.9294947121034077,
+        "text": "九个圆环，两两相扣"
+      },
+      {
+        "frame": 42,
+        "kind": "subtitle",
+        "mask_iou": 0.815359477124183,
+        "text": "画面展示九条纤维在三维空间中的投影"
+      },
+      {
+        "frame": 42,
+        "kind": "brand",
+        "mask_iou": 0.9152542372881356,
+        "text": "三千弱水杂谈"
+      },
+      {
+        "frame": 222,
+        "kind": "title",
+        "mask_iou": 0.9297163995067818,
+        "text": "从三维球面 S³ 出发"
+      },
+      {
+        "frame": 222,
+        "kind": "subtitle",
+        "mask_iou": 0.7897923875432526,
+        "text": "S³ 位于四维空间；蓝球表示目标球面 S²"
+      },
+      {
+        "frame": 222,
+        "kind": "brand",
+        "mask_iou": 0.9037656903765691,
+        "text": "三千弱水杂谈"
+      },
+      {
+        "frame": 582,
+        "kind": "title",
+        "mask_iou": 0.9342934293429342,
+        "text": "球面上的一点，对应一条圆形纤维"
+      },
+      {
+        "frame": 582,
+        "kind": "subtitle",
+        "mask_iou": 0.8076923076923077,
+        "text": "蓝球上的九个标记是选取的样点"
+      },
+      {
+        "frame": 582,
+        "kind": "brand",
+        "mask_iou": 0.9037656903765691,
+        "text": "三千弱水杂谈"
+      },
+      {
+        "frame": 942,
+        "kind": "title",
+        "mask_iou": 0.9182582123758595,
+        "text": "沿同一条纤维移动，映射值不变"
+      },
+      {
+        "frame": 942,
+        "kind": "subtitle",
+        "mask_iou": 0.8306374881065651,
+        "text": "两个复坐标同时旋转相同的角度"
+      },
+      {
+        "frame": 942,
+        "kind": "brand",
+        "mask_iou": 0.9037656903765691,
+        "text": "三千弱水杂谈"
+      },
+      {
+        "frame": 1302,
+        "kind": "title",
+        "mask_iou": 0.921875,
+        "text": "把纤维投影到三维空间"
+      },
+      {
+        "frame": 1302,
+        "kind": "subtitle",
+        "mask_iou": 0.781021897810219,
+        "text": "所选纤维不经过投影极点"
+      },
+      {
+        "frame": 1302,
+        "kind": "brand",
+        "mask_iou": 0.9037656903765691,
+        "text": "三千弱水杂谈"
+      },
+      {
+        "frame": 1662,
+        "kind": "title",
+        "mask_iou": 0.89119804400978,
+        "text": "不同纤维互不相交"
+      },
+      {
+        "frame": 1662,
+        "kind": "subtitle",
+        "mask_iou": 0.7894736842105263,
+        "text": "互不相交的两个圆，也可以彼此相扣"
+      },
+      {
+        "frame": 1662,
+        "kind": "brand",
+        "mask_iou": 0.9037656903765691,
+        "text": "三千弱水杂谈"
+      },
+      {
+        "frame": 2082,
+        "kind": "title",
+        "mask_iou": 0.9196525515743756,
+        "text": "九条纤维，两两相扣"
+      },
+      {
+        "frame": 2082,
+        "kind": "subtitle",
+        "mask_iou": 0.8125585754451734,
+        "text": "这 36 对的数值检验不是一般性证明"
+      },
+      {
+        "frame": 2082,
+        "kind": "brand",
+        "mask_iou": 0.9037656903765691,
+        "text": "三千弱水杂谈"
+      },
+      {
+        "frame": 2562,
+        "kind": "title",
+        "mask_iou": 0.9090909090909091,
+        "text": "看见霍普夫纤维化"
+      },
+      {
+        "frame": 2562,
+        "kind": "subtitle",
+        "mask_iou": 0.7792792792792793,
+        "text": "三维球面由一族互不相交的圆组成"
+      },
+      {
+        "frame": 2562,
+        "kind": "brand",
+        "mask_iou": 0.9037656903765691,
+        "text": "三千弱水杂谈"
+      },
+      {
+        "frame": 2699,
+        "kind": "title",
+        "mask_iou": 0.9121245828698554,
+        "text": "看见霍普夫纤维化"
+      },
+      {
+        "frame": 2699,
+        "kind": "subtitle",
+        "mask_iou": 0.7842248413417952,
+        "text": "三维球面由一族互不相交的圆组成"
+      },
+      {
+        "frame": 2699,
+        "kind": "brand",
+        "mask_iou": 0.9037656903765691,
+        "text": "三千弱水杂谈"
+      }
+    ],
+    "episode": {
+      "audio": {
+        "duration_ts": 2160000,
+        "expected_pcm_samples": 2160000,
+        "scope": "muxed track timestamps; decoded AAC may contain tail padding",
+        "start_pts": 0,
+        "time_base": "1/48000"
+      },
+      "closing": {
+        "ending_sample": 2160000,
+        "excerpt_first_sample": 0,
+        "increase_db": 22.06633370184332,
+        "post_rms": 0.2560618648035784,
+        "pre_rms": 0.020184975140651373,
+        "tail_ratio": 0.013912524882455899,
+        "tail_rms": 0.003562467065527843
+      },
+      "cue_frame": 2040,
+      "cue_sample": 1632000,
+      "decoded_alignment": {
+        "correlation": 0.9985937301441056,
+        "lag_ms": 0.0,
+        "lag_samples": 0,
+        "maximum_allowed_abs_lag_samples": 48,
+        "search_radius_samples": 960
+      },
+      "formula_windows": [
+        {
+          "first": 0,
+          "formula_id": "F05",
+          "hold_seconds": 3.0,
+          "min_iou": 0.9997848537005164,
+          "stop": 180
+        },
+        {
+          "cue_frame": 180,
+          "fade_frames": 24,
+          "first": 180,
+          "formula_id": "F01",
+          "hold_frames": 336,
+          "hold_seconds": 5.6,
+          "hold_shape_min_iou": 0.9803921568627451,
+          "pre_cut_frame_available": true,
+          "relative_decoded_ink_energy": {
+            "hold_min": 0.9996498592776826,
+            "initial": 0.0,
+            "middle": 0.355723944487472
+          },
+          "roi_xywh": [
+            87,
+            387,
+            778,
+            190
+          ],
+          "source_first_frame": 0,
+          "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+          "stop": 540
+        },
+        {
+          "cue_frame": 540,
+          "fade_frames": 24,
+          "first": 540,
+          "formula_id": "F02",
+          "hold_frames": 336,
+          "hold_seconds": 5.6,
+          "hold_shape_min_iou": 0.9854172682645106,
+          "pre_cut_frame_available": true,
+          "relative_decoded_ink_energy": {
+            "hold_min": 0.996731962523795,
+            "initial": 0.0,
+            "middle": 0.3458101660427122
+          },
+          "roi_xywh": [
+            87,
+            387,
+            778,
+            190
+          ],
+          "source_first_frame": 0,
+          "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+          "stop": 900
+        },
+        {
+          "cue_frame": 900,
+          "fade_frames": 24,
+          "first": 900,
+          "formula_id": "F03",
+          "hold_frames": 336,
+          "hold_seconds": 5.6,
+          "hold_shape_min_iou": 0.9787095372583098,
+          "pre_cut_frame_available": true,
+          "relative_decoded_ink_energy": {
+            "hold_min": 0.9950938820354567,
+            "initial": 0.0,
+            "middle": 0.3305148892326153
+          },
+          "roi_xywh": [
+            87,
+            387,
+            778,
+            190
+          ],
+          "source_first_frame": 0,
+          "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+          "stop": 1260
+        },
+        {
+          "cue_frame": 1260,
+          "fade_frames": 24,
+          "first": 1260,
+          "formula_id": "F04",
+          "hold_frames": 336,
+          "hold_seconds": 5.6,
+          "hold_shape_min_iou": 0.9873617693522907,
+          "pre_cut_frame_available": true,
+          "relative_decoded_ink_energy": {
+            "hold_min": 0.9922479488064576,
+            "initial": 0.0,
+            "middle": 0.3356735084039192
+          },
+          "roi_xywh": [
+            87,
+            387,
+            778,
+            190
+          ],
+          "source_first_frame": 0,
+          "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+          "stop": 1620
+        },
+        {
+          "cue_frame": 1620,
+          "fade_frames": 24,
+          "first": 1620,
+          "formula_id": "F05",
+          "hold_frames": 1056,
+          "hold_seconds": 17.6,
+          "hold_shape_min_iou": 0.9838986689566337,
+          "pre_cut_frame_available": true,
+          "relative_decoded_ink_energy": {
+            "hold_min": 0.9950349881701889,
+            "initial": 0.0,
+            "middle": 0.32777474235072385
+          },
+          "roi_xywh": [
+            87,
+            387,
+            778,
+            190
+          ],
+          "source_first_frame": 0,
+          "status": "PASS_DECODED_FORMULA_FADE_AND_HOLD",
+          "stop": 2700
+        }
+      ],
+      "geometry_cut_rgb_mae": [
+        0.1700291755169804,
+        30.11449559315413,
+        0.15620437510681412
+      ],
+      "levels": {
+        "dbtp": -2.61,
+        "lufs_i": -15.03
+      },
+      "mono_speaker_reveal": {
+        "increase_db": 23.449102881104537,
+        "post_rms": 0.1976391578255896,
+        "pre_rms": 0.013286722069425385
+      },
+      "original_score_sha256": "a894bbdec552e7b103e5ee10545b288f87879e09db6a1952c0be0aa09988190c",
+      "scope": "Mobile-sized rendering is not physical device acceptance.",
+      "status": "PASS_FULL_DURATION_DECODE",
+      "stereo_reveal": {
+        "increase_db": 24.22986998851238,
+        "post_rms": 0.29965217076958556,
+        "pre_rms": 0.018412973527770653
+      }
+    },
+    "formula_identity": [
+      {
+        "frame": 42,
+        "id": "F05",
+        "iou": 0.935361216730038
+      },
+      {
+        "frame": 222,
+        "id": "F01",
+        "iou": 0.9436038514442916
+      },
+      {
+        "frame": 582,
+        "id": "F02",
+        "iou": 0.9375
+      },
+      {
+        "frame": 942,
+        "id": "F03",
+        "iou": 0.928
+      },
+      {
+        "frame": 1302,
+        "id": "F04",
+        "iou": 0.9474747474747475
+      },
+      {
+        "frame": 1662,
+        "id": "F05",
+        "iou": 0.9296577946768061
+      }
+    ],
+    "geometry": {
+      "checked": 2700,
+      "max_ink_mae": 1.9812942743301392,
+      "min_correlation": 0.9995181146468086,
+      "native_centerline_samples": [
+        {
+          "centerline_coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fibers": 9,
+          "frame": 42
+        },
+        {
+          "fibers": 0,
+          "frame": 222,
+          "outside_subject_pixels": 0,
+          "target_sphere_core_coverage": 1.0
+        },
+        {
+          "fibers": 0,
+          "frame": 582,
+          "outside_subject_pixels": 0,
+          "target_sphere_core_coverage": 1.0
+        },
+        {
+          "centerline_coverage": [
+            1.0
+          ],
+          "fibers": 1,
+          "frame": 942
+        },
+        {
+          "centerline_coverage": [
+            1.0,
+            1.0
+          ],
+          "fibers": 2,
+          "frame": 1302
+        },
+        {
+          "centerline_coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fibers": 5,
+          "frame": 1662
+        },
+        {
+          "centerline_coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fibers": 9,
+          "frame": 2082
+        },
+        {
+          "centerline_coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fibers": 9,
+          "frame": 2562
+        },
+        {
+          "centerline_coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fibers": 9,
+          "frame": 2699
+        }
+      ]
+    },
+    "native_4k_blender": "NOT_RUN",
+    "paired_viewport": {
+      "scope": "Correlations on two decoded crops; not identical resampling or physical-device playback.",
+      "scores": [
+        {
+          "artwork_correlation": 0.9879364818269103,
+          "formula_correlation": 0.9479485580254904,
+          "frame": 42
+        },
+        {
+          "artwork_correlation": 0.9933531649970678,
+          "formula_correlation": 0.9348018391488379,
+          "frame": 222
+        },
+        {
+          "artwork_correlation": 0.9931368769972206,
+          "formula_correlation": 0.9166759952114119,
+          "frame": 582
+        },
+        {
+          "artwork_correlation": 0.9942740658070719,
+          "formula_correlation": 0.9364474806764782,
+          "frame": 942
+        },
+        {
+          "artwork_correlation": 0.9926659338065764,
+          "formula_correlation": 0.9337683471358387,
+          "frame": 1302
+        },
+        {
+          "artwork_correlation": 0.9903779751455757,
+          "formula_correlation": 0.9482740637924244,
+          "frame": 1662
+        },
+        {
+          "artwork_correlation": 0.9854623631806362,
+          "formula_correlation": 0.9475954878316806,
+          "frame": 2082
+        },
+        {
+          "artwork_correlation": 0.9874178032378038,
+          "formula_correlation": 0.94755654630709,
+          "frame": 2562
+        },
+        {
+          "artwork_correlation": 0.9883181499188166,
+          "formula_correlation": 0.9475680847087424,
+          "frame": 2699
+        }
+      ],
+      "video_sha256": "c3581ebf1c41378dee5fb0b1a766be75d1e8113522851a56e1f2025185160736"
+    },
+    "physical_phone": "NOT_RUN",
+    "portrait": {
+      "checked_frames": 2700,
+      "formula_holds": [
+        {
+          "first": 0,
+          "id": "F05",
+          "min_iou": 0.9979674796747967,
+          "min_pixels": 491,
+          "seconds": 3.0,
+          "stop": 180
+        },
+        {
+          "first": 204,
+          "id": "F01",
+          "min_iou": 0.9812138728323699,
+          "min_pixels": 683,
+          "seconds": 5.6,
+          "stop": 540
+        },
+        {
+          "first": 564,
+          "id": "F02",
+          "min_iou": 0.9600591715976331,
+          "min_pixels": 658,
+          "seconds": 5.6,
+          "stop": 900
+        },
+        {
+          "first": 924,
+          "id": "F03",
+          "min_iou": 0.9914346895074947,
+          "min_pixels": 461,
+          "seconds": 5.6,
+          "stop": 1260
+        },
+        {
+          "first": 1284,
+          "id": "F04",
+          "min_iou": 0.9915254237288136,
+          "min_pixels": 469,
+          "seconds": 5.6,
+          "stop": 1620
+        },
+        {
+          "first": 1644,
+          "id": "F05",
+          "min_iou": 0.9878296146044625,
+          "min_pixels": 489,
+          "seconds": 17.6,
+          "stop": 2700
+        }
+      ],
+      "formula_roi_xyxy": [
+        28,
+        126,
+        286,
+        193
+      ],
+      "ink_threshold_max_rgb": 145,
+      "snapshots": {
+        "42": "decoded_mobile_0042.png",
+        "222": "decoded_mobile_0222.png",
+        "582": "decoded_mobile_0582.png",
+        "942": "decoded_mobile_0942.png",
+        "1302": "decoded_mobile_1302.png",
+        "1662": "decoded_mobile_1662.png",
+        "2082": "decoded_mobile_2082.png",
+        "2562": "decoded_mobile_2562.png",
+        "2699": "decoded_mobile_2699.png"
+      },
+      "target": [
+        360,
+        640
+      ],
+      "unsafe_frames": 0
+    },
+    "score": {
+      "accent": [
+        {
+          "increase_db": 24.22986998851238,
+          "post_rms": 0.29965217076958556,
+          "pre_rms": 0.018412973527770653
+        },
+        {
+          "increase_db": 23.449102881104537,
+          "post_rms": 0.1976391578255896,
+          "pre_rms": 0.013286722069425385
+        }
+      ],
+      "levels": {
+        "dbtp": -2.61,
+        "lufs_i": -15.03
+      },
+      "min_per_second_stereo_correlation": 0.9983855049027619,
+      "sha256": "a894bbdec552e7b103e5ee10545b288f87879e09db6a1952c0be0aa09988190c",
+      "track": {
+        "duration_ts": 2160000,
+        "expected_pcm_samples": 2160000,
+        "scope": "muxed track timestamps; decoded AAC may contain tail padding",
+        "start_pts": 0,
+        "time_base": "1/48000"
+      },
+      "waveform": [
+        {
+          "correlation": 0.9997714899898783,
+          "lag_ms": 0.0,
+          "lag_samples": 0,
+          "maximum_allowed_abs_lag_samples": 48,
+          "search_radius_samples": 960,
+          "second": 1
+        },
+        {
+          "correlation": 0.9997726063047653,
+          "lag_ms": 0.0,
+          "lag_samples": 0,
+          "maximum_allowed_abs_lag_samples": 48,
+          "search_radius_samples": 960,
+          "second": 8
+        },
+        {
+          "correlation": 0.9999191680836975,
+          "lag_ms": 0.0,
+          "lag_samples": 0,
+          "maximum_allowed_abs_lag_samples": 48,
+          "search_radius_samples": 960,
+          "second": 16
+        },
+        {
+          "correlation": 0.9999040671635928,
+          "lag_ms": 0.0,
+          "lag_samples": 0,
+          "maximum_allowed_abs_lag_samples": 48,
+          "search_radius_samples": 960,
+          "second": 24
+        },
+        {
+          "correlation": 0.9985937301441056,
+          "lag_ms": 0.0,
+          "lag_samples": 0,
+          "maximum_allowed_abs_lag_samples": 48,
+          "search_radius_samples": 960,
+          "second": 34
+        },
+        {
+          "correlation": 0.9999928750046839,
+          "lag_ms": 0.0,
+          "lag_samples": 0,
+          "maximum_allowed_abs_lag_samples": 48,
+          "search_radius_samples": 960,
+          "second": 44
+        }
+      ]
+    },
+    "status": "PASS_NATIVE_BLENDER_FULL_MEDIA_QA",
+    "topology": {
+      "gauss": {
+        "circle_radius_spread": 1.5543122344752192e-15,
+        "fibers": 9,
+        "link_coarse_error": 0.0006534915003020281,
+        "link_fine_error": 0.0001633145970643124,
+        "links": [
+          1.0001612713832557,
+          1.0001612713832557,
+          1.0001612713832557,
+          1.000163314597064,
+          1.0001437177113697,
+          1.0001437177113697,
+          1.0001437177113697,
+          1.0001633145970643,
+          1.0001437177113697,
+          1.0001255193820904,
+          1.0001437177113697,
+          1.0001437177113697,
+          1.0001633145970643,
+          1.0001255193820902,
+          1.0001255193820904,
+          1.0001400769872306,
+          1.0001183974508345,
+          1.0001183974508345,
+          1.0001494907690789,
+          1.0000999789603,
+          1.0000999789603,
+          1.0001183974508345,
+          1.0001400769872306,
+          1.0001183974508345,
+          1.0000999789603,
+          1.000149490769079,
+          1.0000999789603,
+          1.000073465439789,
+          1.0001183974508345,
+          1.0001183974508345,
+          1.0001400769872306,
+          1.0000999789602998,
+          1.0000999789603,
+          1.000149490769079,
+          1.000073465439789,
+          1.000073465439789
+        ],
+        "map_error": 9.43689570931383e-16,
+        "norm_error": 5.551115123125783e-16,
+        "pairs": 36,
+        "pole_den_min": 0.3368645573366503,
+        "sample_separation_min": 0.1601638217463064,
+        "samples_per_fiber": 256,
+        "unlinked_control": -5.53258108042665e-19
+      },
+      "independent": {
+        "checked_samples": 2304,
+        "disk": {
+          "absolute_link_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "curves": 9,
+          "disk_tests": 72,
+          "minimum_margin": 0.16016382174630572,
+          "pairs": 36,
+          "scope": "Numerical circle fit and transversality; proof is in math.md.",
+          "status": "PASS_PROJECTED_DISK_CROSSCHECK",
+          "unlinked_control": 0
+        },
+        "inverse_hopf_linf": 1.0547118733938987e-15,
+        "phase_recurrence_linf": 2.631954563432281e-15
+      },
+      "phase_clock": {
+        "computed_markers": 24300,
+        "first_frame": 0,
+        "frames": 2700,
+        "last_frame": 2699,
+        "max_coordinate_error": 3.863576125695545e-14,
+        "scope": "All 9 theoretical marker positions at each video timestamp, not a count of visible markers."
+      }
+    },
+    "video_sha256": "c3581ebf1c41378dee5fb0b1a766be75d1e8113522851a56e1f2025185160736"
+  },
+  "unit_tests": 175,
+  "native_4k_blender": "NOT_RUN",
+  "physical_phone": "NOT_RUN",
+  "artistic_panel": "NOT_RUN",
+  "public_release": "NOT_RUN"
+}
