@@ -73,7 +73,9 @@ def verify_global_records(report, first, count):
         raise ValueError('source global frame IDs differ from the claimed interval')
 
 
-def join(folders, score, out, gain_db=10.4, provenance=None):
+def join(folders, score, out, gain_db=10.4, provenance=None, audio_kbps=192):
+    if audio_kbps not in (192, 320):
+        raise ValueError("unsupported AAC target bitrate")
     folders = [Path(p).resolve() for p in folders]
     out = Path(out).resolve(); score = Path(score).resolve()
     if not folders or len(set(folders))!=len(folders) or out in folders:
@@ -121,13 +123,13 @@ def join(folders, score, out, gain_db=10.4, provenance=None):
             listing.append(f"file '{silent.name}'\nduration {n/fps:.9f}\n")
         playlist=tmp/'inputs.txt'; playlist.write_text(''.join(listing))
         target=tmp/'preview.mp4'
-        subprocess.run(['ffmpeg','-y','-v','error','-xerror','-f','concat','-safe','0','-i',str(playlist),'-i',str(score),'-map','0:v:0','-map','1:a:0','-c:v','copy','-af',f'atrim=start_sample={int(a)}:end_sample={int(b)},asetpts=PTS-STARTPTS,volume={gain_db}dB','-c:a','aac','-b:a','192k','-movflags','+faststart',str(target)],check=True)
+        subprocess.run(['ffmpeg','-y','-v','error','-xerror','-f','concat','-safe','0','-i',str(playlist),'-i',str(score),'-map','0:v:0','-map','1:a:0','-c:v','copy','-af',f'atrim=start_sample={int(a)}:end_sample={int(b)},asetpts=PTS-STARTPTS,volume={gain_db}dB','-c:a','aac','-b:a',f'{audio_kbps}k','-movflags','+faststart',str(target)],check=True)
         check_video(target,w,fps,count)
         audio_timing=check_audio(target,int(b-a))
         if frame_hashes(target,'yuv420p')!=expected:
             raise ValueError('decoded output frame sequence differs')
         result=audit(target,w,fps,float(start),float(end))
-        result.update(status='JOINED_PREVIEW_CHECKS_PASS',segments=refs,video_reencoded=False,video_pts_grid_exact=True,decoded_sequence_sha256=sequence_digest(expected),score_sha256=score_hash,source_audio_samples=[int(a),int(b)],continuous_audio_encoded_once=True,audio_track_timing=audio_timing,physical_phone='NOT_RUN',formal_master='NOT_RUN')
+        result.update(status='JOINED_PREVIEW_CHECKS_PASS',segments=refs,aac_target_kbps=audio_kbps,video_reencoded=False,video_pts_grid_exact=True,decoded_sequence_sha256=sequence_digest(expected),score_sha256=score_hash,source_audio_samples=[int(a),int(b)],continuous_audio_encoded_once=True,audio_track_timing=audio_timing,physical_phone='NOT_RUN',formal_master='NOT_RUN')
         if provenance is not None:
             result['manifest_preflight'] = provenance
         if identity is not None:
@@ -142,6 +144,7 @@ def main():
     p.add_argument('--score', required=True)
     p.add_argument('--out', required=True)
     p.add_argument('--gain-db', type=float, default=10.4)
+    p.add_argument('--audio-kbps', type=int, choices=[192, 320], default=192)
     p.add_argument('--manifest', type=Path, help='Require a complete manifest-bound archive')
     p.add_argument('--groups', nargs='+')
     p.add_argument('--root', type=Path)
@@ -158,7 +161,7 @@ def main():
         if not a.folders or a.groups is not None or a.root is not None:
             p.error('provide folders or --manifest with --groups and --root')
         folders, provenance = a.folders, None
-    print(json.dumps(join(folders, a.score, a.out, a.gain_db, provenance), indent=2))
+    print(json.dumps(join(folders, a.score, a.out, a.gain_db, provenance, a.audio_kbps), indent=2))
 
 
 if __name__ == '__main__':
