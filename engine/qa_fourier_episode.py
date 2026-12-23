@@ -4,11 +4,11 @@ import cmath
 import math
 import json
 from pathlib import Path
-import subprocess
 import wave
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
+from engine.qa_portrait import portrait_frames
 
 from engine.frame_checkpoint import digest
 from engine.join_preview import check_audio, check_video
@@ -25,63 +25,8 @@ SAMPLES = [0, 178, 180, 240, 477, 480, 545, 837, 840, 906, 1318, 1320,
 
 
 def mobile_frames(video, out):
-    """Decode every native frame at 360px wide for the portrait layout proxy."""
-    w, h = 360, 640
-    command = ['ffmpeg', '-v', 'error', '-xerror', '-threads', '2', '-i', str(video),
-               '-map','0:v:0','-an','-filter_threads','1','-vf','scale=360:640:flags=lanczos',
-               '-fps_mode','passthrough','-pix_fmt','rgb24','-threads','1','-f','rawvideo','-']
-    count, unsafe = 0, 0
-    hold_ref, hold_results, snapshots, frames = {}, {}, {}, {}
-    x0,x1,y0,y1 = 28,289,128,193
-    with subprocess.Popen(command, stdout=subprocess.PIPE) as p:
-        while b := p.stdout.read(w*h*3):
-            if len(b) != w*h*3:
-                raise ValueError('truncated mobile-size image')
-            rgb = np.frombuffer(b, np.uint8).reshape(h,w,3)
-            bright = rgb.max(2)>145
-            unsafe += int(bright[:, :28].any() or bright[:, 289:].any()
-                          or bright[:76].any() or bright[500:].any())
-            roi = bright[y0:y1, x0:x1]
-            for i,(a,z,f) in enumerate(HOLDS):
-                if a <= count < z:
-                    if i not in hold_ref:
-                        if roi.sum() < 20:
-                            raise ValueError(f'{f} has no readable contrast on hold frame {a}')
-                        hold_ref[i]=roi.copy()
-                        hold_results[i]=dict(id=f,first=a,stop=z,seconds=(z-a)/FPS,
-                                             min_iou=1.,min_pixels=int(roi.sum()))
-                    rec = hold_results[i]
-                    ref = hold_ref[i]
-                    rec['min_iou']=min(rec['min_iou'],float((roi&ref).sum()/(roi|ref).sum()))
-                    rec['min_pixels']=min(rec['min_pixels'],int(roi.sum()))
-                    break
-            if count in SAMPLES:
-                im=Image.fromarray(rgb)
-                name=f'decoded_mobile_{count:04d}.png'
-                im.save(out/name)
-                snapshots[count]=name
-                frames[count]=im
-            count+=1
-        if p.wait() or count != FRAMES:
-            raise ValueError(f'expected {FRAMES} RGB frames, decoded {count}')
-    if unsafe or len(hold_results)!=len(HOLDS) or min(r['min_iou'] for r in hold_results.values())<.93:
-        raise ValueError(f'unsafe {unsafe} or unstable decoded formulas: {hold_results}')
-    for old,new in zip(range(4),range(1,5)):
-        a,b=hold_ref[old],hold_ref[new]
-        if (a&b).sum()/(a|b).sum()>.85:
-            raise ValueError('adjacent formula states did not visibly change')
-    board=Image.new('RGB',(1072, 1180),(10,16,28))
-    d=ImageDraw.Draw(board)
-    font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',17)
-    chosen=[0,240,545,906,1550,1820,2290,2640,2699]
-    for i,j in enumerate(chosen):
-        xx=16+355*(i%3); yy=10+390*(i//3)
-        board.paste(frames[j].resize((200,356),Image.Resampling.LANCZOS),(xx+70,yy))
-        d.text((xx+70, yy+358),f'{j/FPS:05.2f}s | frame {j}',font=font,fill='white')
-    board.save(out/'mobile-contact.png')
-    return {'checked_frames':count,'unsafe_frames':unsafe,'ink_threshold_max_rgb':145,
-            'target': [360,640], 'formula_roi_xyxy': [x0,y0,x1,y1],
-            'formula_holds':list(hold_results.values()),'snapshots':snapshots}
+    return portrait_frames(video,out,frame_count=FRAMES,fps=FPS,holds=HOLDS,samples=SAMPLES,
+                           chosen=[0,240,545,906,1550,1820,2290,2640,2699],formula_roi=(28,128,289,193))
 
 
 def direct_math(samples):

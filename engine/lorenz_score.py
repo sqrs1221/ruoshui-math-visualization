@@ -53,13 +53,17 @@ def synthesize(distance):
     return synthesize_cued(cue_frame(distance))
 
 
-def synthesize_cued(f, seed=210249):
-    """Reusable original 144 BPM theme with an episode-scoped, frame-locked impact."""
-    if type(f) is not int or not FPS<=f<CLOSING_FRAME-FPS:
+def synthesize_cued(f, seed=210249, *, duration_seconds=DURATION, closing_seconds=44):
+    """Original theme with a frame-locked reveal and configurable full-episode cadence."""
+    if (type(duration_seconds) is not int or type(closing_seconds) is not int
+            or not 3 <= duration_seconds <= 60 or not 2 <= closing_seconds < duration_seconds):
+        raise ValueError('whole-second duration and closing cue must fit the episode')
+    closing_frame=closing_seconds*FPS
+    if type(f) is not int or not FPS<=f<closing_frame-FPS:
         raise ValueError('impact needs room for both the build and the closing cadence')
     cue=f*RATE//FPS
     rng=np.random.default_rng(seed)
-    stereo=np.zeros((DURATION*RATE,2),np.float64)
+    stereo=np.zeros((duration_seconds*RATE,2),np.float64)
 
     def place(at, seconds, shape, volume, pan=0):
         start=round(at*RATE)
@@ -91,7 +95,7 @@ def synthesize_cued(f, seed=210249):
 
     chords=((45,57,60,64),(41,57,60,65),(48,55,60,64),(43,55,59,62))
     event=cue/RATE
-    for i in range(int(DURATION/BEAT)+1):
+    for i in range(int(duration_seconds/BEAT)+1):
         at=i*BEAT; chord=chords[(i//4)%len(chords)]
         build=0.65+.35*np.clip((at-10)/15,0,1)
         intensity=(.98 if at<3 or event<=at<33 else .69 if at<9 else .87)*build
@@ -117,7 +121,7 @@ def synthesize_cued(f, seed=210249):
         for j,note in enumerate(notes):
             place(at+j*.032,.65,lambda t,n=note:pluck(t,n),weight,(j%2-.5)*.14)
     # Resolve the existing motif instead of letting a late kick fight the end.
-    ending=CLOSING_FRAME*RATE//FPS
+    ending=closing_frame*RATE//FPS
     duck=ending-round(.23*RATE)
     settle=duck+round(.08*RATE)
     stereo[duck:settle]*=np.linspace(1,.16,settle-duck)[:,None]
@@ -130,16 +134,19 @@ def synthesize_cued(f, seed=210249):
     stereo[-24000:]*=np.linspace(1,0,24000)[:,None]
     return stereo,{'bpm':BPM,'cue_frame':f,'cue_pcm_sample':cue,'cue_seconds':cue/RATE,
                    'sample_rate':RATE,'external_samples':False,'voiceover':False,
-                   'closing_frame':CLOSING_FRAME,'closing_pcm_sample':ending}
+                   'closing_frame':closing_frame,'closing_pcm_sample':ending}
 
 
 def make_lorenz_score(path,distance):
     return make_cued_score(path,cue_frame(distance))
 
 
-def make_cued_score(path, frame, seed=210249, calibration_seconds=REF_SECONDS):
+def make_cued_score(path, frame, seed=210249, calibration_seconds=REF_SECONDS, *,
+                    duration_seconds=DURATION, closing_seconds=44):
     path=Path(path)
-    stereo,meta=synthesize_cued(frame,seed)
+    if not 0 < calibration_seconds <= duration_seconds:
+        raise ValueError('calibration window exceeds full score')
+    stereo,meta=synthesize_cued(frame,seed,duration_seconds=duration_seconds,closing_seconds=closing_seconds)
     with tempfile.TemporaryDirectory(dir=path.parent) as temp:
         scratch=Path(temp)/'premaster.wav'
         _write(scratch,stereo)

@@ -2,7 +2,7 @@
 import hashlib, json, math, subprocess, time
 from pathlib import Path
 import numpy as np
-from numba import njit
+from numba import njit, prange
 from PIL import Image, ImageDraw, ImageFont
 from engine.fractal import escape, selftest
 from engine.latex import compile_formula
@@ -14,19 +14,61 @@ START=-.55+0j
 END=-.743643887+.131825904j
 FONT='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 
+@njit(cache=True,inline='always')
+def _escape_pixel(a,b,limit):
+    # The input scalar type controls the recurrence; avoid promoting binary32 via 2*u.
+    u=a-a; v=b-b
+    for n in range(1,limit+1):
+        uv=u*v
+        u,v=u*u-v*v+a,uv+uv+b
+        r2=u*u+v*v
+        if r2>4:
+            return n,n+1-math.log2(.5*math.log(float(r2)))
+    return 0,float(limit)
+
+
 @njit(cache=True)
 def grid(cr,ci,span,size,limit):
     count=np.zeros((size,size),np.int32); smooth=np.full((size,size),float(limit))
     for y in range(size):
         b=ci+span*(.5-(y+.5)/size)
         for x in range(size):
-            a=cr+span*((x+.5)/size-.5); u=v=0.
-            for n in range(1,limit+1):
-                u,v=u*u-v*v+a,2*u*v+b
-                r2=u*u+v*v
-                if r2>4:
-                    count[y,x]=n; smooth[y,x]=n+1-math.log2(.5*math.log(r2)); break
+            a=cr+span*((x+.5)/size-.5)
+            count[y,x],smooth[y,x]=_escape_pixel(a,b,limit)
     return count,smooth
+
+
+@njit(cache=True,parallel=True)
+def _colour_grid(xx,yy,limit,lut):
+    size=len(xx); count=np.empty((size,size),np.uint16); rgb=np.empty((size,size,3),np.uint8)
+    for y in prange(size):
+        for x in range(size):
+            n,nu=_escape_pixel(xx[x],yy[y],limit)
+            count[y,x]=n
+            if n:
+                q=min(1.,max(0.,math.log1p(max(nu,0.))/math.log1p(512.)))
+                rgb[y,x]=lut[int(q*(len(lut)-1)+.5)]
+            else:
+                rgb[y,x,0]=7; rgb[y,x,1]=17; rgb[y,x,2]=34
+    return count,rgb
+
+
+def native_window(u):
+    if not 0<=u<=1: raise ValueError('time outside zoom interval')
+    v=u*u*(3-2*u); k=min(u/.22,1.); q=k*k*(3-2*k)
+    return START*(1-q)+END*q,3.25*(.008/3.25)**v,256+int(256*v),'float64'
+
+
+def native_pixels(center,span,size,limit,precision):
+    if size<2 or span<=0 or precision not in ('float32','float64') or not 1<=limit<=512:
+        raise ValueError('invalid on-screen fractal field')
+    unit=(np.arange(size,dtype=np.float64)+.5)/size-.5
+    return _colour_grid((center.real+span*unit).astype(precision),(center.imag-span*unit).astype(precision),limit,PALETTE)
+
+
+_stops=[0,.24,.41,.56,.72,.87,1]
+_ink=np.array([[7,20,40],[16,49,77],[11,104,134],[37,163,164],[211,187,111],[249,171,78],[255,236,190]])
+PALETTE=np.stack([np.interp(np.linspace(0,1,4096),_stops,_ink[:,k]) for k in range(3)],axis=-1).astype(np.uint8)
 
 
 def verify():

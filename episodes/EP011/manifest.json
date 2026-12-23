@@ -1,7 +1,7 @@
 {
   "episode": "EP011",
-  "status": "PREVIEW_RENDERED",
-  "version": "M2-preview-0.2",
+  "status": "FULL_COMPATIBILITY_EXPORT_VERIFIED",
+  "version": "M2.56",
   "target": {
     "duration_seconds": 40,
     "width": 2160,
@@ -149,5 +149,198 @@
     "path": "renders/EP011_zoom/preview.mp4",
     "render_seconds": 48.13,
     "bytes": 8363702
+  },
+  "native_full_m256": {
+    "parent_main": "97c4e48ab932ebde8e7ede1213c66ba123d2830a",
+    "backend": {
+      "geometry": "NumPy 2.2.4 / Numba 0.65.1 pixel field + VTK 9.6.2 open relief",
+      "probe": "Sculta 0.4.7 strict export / Blender 4.3.2 Cycles CPU rendered RGBA",
+      "formula": "pdfLaTeX / Poppler / Inkscape SVG / Manim 0.19.0 Cairo",
+      "encoder": "FFmpeg 7.1.6"
+    },
+    "video": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "frames": 2400,
+      "exact_pts_grid": true,
+      "bytes": 51040270,
+      "sha256": "95d33fe20580353bfc8ef5052249882b9ffe269075a821cec3c166a142223714",
+      "duration_seconds": 40,
+      "codec": "h264/yuv420p BT.709 SDR",
+      "storage": "Library delivery; not embedded in ordinary Git"
+    },
+    "audio": {
+      "start_pts": 0,
+      "duration_ts": 1920000,
+      "time_base": "1/48000",
+      "expected_pcm_samples": 1920000,
+      "scope": "muxed track timestamps; decoded AAC may contain tail padding",
+      "codec": "AAC-LC stereo 48 kHz at target 320 kb/s",
+      "original_pcm_sha256": "3e867c943d4c93d22e55206f230abd68b1ced23f799f445a8ed62bec18a378b5",
+      "bpm": 144,
+      "reveal_frame": 1980,
+      "reveal_sample": 1584000,
+      "closing_seconds": 39,
+      "lufs_i": -15.02,
+      "dbtp": -3.05,
+      "cue": {
+        "lag_samples": 0,
+        "lag_ms": 0.0,
+        "correlation": 0.9993893107811403,
+        "search_radius_samples": 960,
+        "maximum_allowed_abs_lag_samples": 48
+      }
+    },
+    "render_seconds": 261.69,
+    "math": {
+      "span_endpoints": [
+        3.25,
+        0.008
+      ],
+      "zoom_ratio": 406.25,
+      "frame_count": 1080,
+      "computed_pixel_samples": 487710720,
+      "precision": "binary64",
+      "sentinels_checked_with_80_decimal_digits": 7560,
+      "disagreements": 0,
+      "min_max_escaped_fraction": [
+        0.22546635841836735,
+        0.9394553394274376
+      ],
+      "escape_of_c_0_2501": 312,
+      "scope": "All frames sampled at seven fixed pixels; not an enclosure of all raster points or a proof for dark areas.",
+      "full_zoom_trace_sha256": "365a4db4f1de0171dbaa6f72bdc6d3704d81927514866c71f2c914513d9fdf98",
+      "independent_200_decimal_interval_samples": 420,
+      "independent_interval_receipt_sha256": "10d8588734f005d6e694577c35f9aa42728a20780c91415eb3bb93581d632829"
+    },
+    "reliefs": [
+      {
+        "center": [
+          -0.743643887,
+          0.131825904
+        ],
+        "span": 0.06,
+        "vertices": 37249,
+        "triangles": 73728,
+        "escaped": 20559,
+        "not_escaped_at_limit": 16690
+      },
+      {
+        "center": [
+          -0.743643887,
+          0.131825904
+        ],
+        "span": 0.008,
+        "vertices": 37249,
+        "triangles": 73728,
+        "escaped": 31140,
+        "not_escaped_at_limit": 6109
+      }
+    ],
+    "sculta_and_blender_probe": {
+      "blender": "4.3.2",
+      "backend": "Cycles CPU",
+      "method": "true rendered transparent sphere",
+      "width": 128,
+      "height": 128,
+      "vertices": 482,
+      "faces": 960,
+      "source_glb_sha256": "ab27c5dc1c487249b2827723bb8d1b5e35657cdce0afb44f879beb327f42ef99",
+      "probe_png_sha256": "3e604bc588490777ef912032d79aae2806953216d3bab62a29f6614f06d9e749",
+      "samples": 48
+    },
+    "formulae": [
+      {
+        "tex": "z_0=0,\\qquad z_{n+1}=z_n^2+c",
+        "display_size": [
+          718,
+          73
+        ],
+        "pdf_sha256": "a196133bd057e8d2737edb4370a8c4b7678a88f6aa72c0cdedbf891129c08c68",
+        "svg_sha256": "ca92abe50698beae466da9742e5d4dae11ef2d3ede313f314588be079c8c045e",
+        "manim_sha256": "0460812b0edcd9aae92d6f14aa56a6cebc779c21dd4ad8579f91a509e258f50b"
+      },
+      {
+        "tex": "|z_n|>2\\ \\Longrightarrow\\ |z_k|\\to\\infty\\quad(k\\to\\infty)",
+        "display_size": [
+          718,
+          48
+        ],
+        "pdf_sha256": "905a550fd8f08e282be28e709f85e2f71b759eeaaf4b080cd1c3144aa8518664",
+        "svg_sha256": "fc50bd2a77181bf5dc3c69705c92e2d6526ca2dc7e1eaf2615e4d14736211304",
+        "manim_sha256": "d7d38d4e97ddb97311295561cbdb707ca502b5fb45afee9a01494961fa0c3f17"
+      },
+      {
+        "tex": "\\mathcal M=\\{c\\in\\mathbb C:\\sup_{n\\geq0}|z_n|<\\infty\\}",
+        "display_size": [
+          718,
+          101
+        ],
+        "pdf_sha256": "6b408fc540416b67439b2cb8d9cc9ed02744710af21002f250bd81be245c2783",
+        "svg_sha256": "3784d7b18873085368adba32e06c946d2a8a0c93ec1d8dc7631d9fe47c7a7207",
+        "manim_sha256": "e618b343905961871850e8eb157c9b96da5c713e176158b14308e430ab5473ee"
+      }
+    ],
+    "formula_holds": [
+      {
+        "id": "F03",
+        "first": 0,
+        "stop": 120,
+        "seconds": 2.0,
+        "min_iou": 1.0,
+        "min_pixels": 468
+      },
+      {
+        "id": "F01",
+        "first": 144,
+        "stop": 1980,
+        "seconds": 30.6,
+        "min_iou": 0.9728813559322034,
+        "min_pixels": 288
+      },
+      {
+        "id": "F02",
+        "first": 2004,
+        "stop": 2160,
+        "seconds": 2.6,
+        "min_iou": 0.994535519125683,
+        "min_pixels": 182
+      },
+      {
+        "id": "F03",
+        "first": 2184,
+        "stop": 2400,
+        "seconds": 3.6,
+        "min_iou": 0.9893162393162394,
+        "min_pixels": 464
+      }
+    ],
+    "validation": {
+      "unit_tests": 99,
+      "decoded_mobile_proxy_frames": 2400,
+      "decoded_mobile_proxy_unsafe_frames": 0,
+      "physical_phone": "NOT_RUN",
+      "native_4k60_master": "NOT_RUN",
+      "full_blender_geometry": "NOT_RUN",
+      "formal_art_review": "NOT_RUN",
+      "douyin_published": false
+    },
+    "source_blobs": {
+      "engine/fractal.py": "1f1a8d9bde66893386c4b13de2f54a3ba78f3d9d",
+      "engine/fractal_native.py": "e8d9c77a96c43d8a72f9fb3513f0995374c6c7fa",
+      "engine/fractal_zoom.py": "9f6e82206779c788b0db11b200352b86d7faa4f9",
+      "engine/qa_fractal_episode.py": "9f377e36f784568f87bb2fe882f95a209249c298",
+      "engine/blender_probe.py": "c87a09873a1fb687ee5415f2cc2d0640557aacfe",
+      "engine/episode_formula.py": "5a3766cf4a6d7e671dd2675fb6f26ef8955b3336",
+      "engine/lorenz_score.py": "d120141ff748b8265e6da29b01c286a3c11c4a36",
+      "engine/qa_portrait.py": "70e7da92d4e1cfd96e438d6112dd5912cde058d8",
+      "episodes/EP011/formulas.tex": "ca217c9342188ca9a696cf854d5dbc38f5f7a115"
+    },
+    "evidence_sha256": {
+      "render_report": "55cb88ad79e330be1e27eae102e8e481a0bdaeff111e1a61273c0388fb2499fa",
+      "decode_report": "93d5cfc5815e9e5cfcce56f8fd0aa1c9a89eeceece41238a6093cbd818a1a5c3",
+      "unit_test_log": "e4831fd9e301cdc93ee532d2982ef8571339dfce47202f03ff62dff79fc7349f"
+    }
   }
 }

@@ -1,3 +1,36 @@
+# EP011 · M2.56 原生 1080p60 全片验收
+
+基于 `main 97c4e48ab932ebde8e7ede1213c66ba123d2830a`。在云端 Linux 无显示环境实际渲染 40 秒 2400 帧；未读取历史媒体输入，不放大或插帧。按总纲走完边界浮雕、参数平面、三条轨道、连续深潜和逃逸判据。
+
+| 门禁 | 实测结果 |
+|---|---|
+| 数学 | 15–33 秒 1080 个缩放帧逐帧计算，每帧原生 672×672 个像素中心，合计 487,710,720 个参数样本，全部 binary64；窗口由 3.25 缩至 0.008（406.25 倍），上限由 256 至 512。每帧 7 个哨点用 80 位十进制独立复算共 7560 个，差异 0；另对跨 10 帧的 420 个抽样像素做 200 位定向舍入区间核验。5 张编码前参考图的非说明区域中，2,042,880 个像素与数值重算逐像素一致；不是全网格区间证明或无损 H.264 声明。 |
+| 范围与边界 | 渲染前的 float32 试验已弃用；画面使用 64 位。严格 `|z_n|>2`，不能写作大于等于。c=−2 有界，c=0.2501 到第 312 步才越界；有限步未逃逸不能证明归属。高度是逃逸时间的艺术编码，不是集合第三维。 |
+| 三维生产 | 项目 Sculta 0.4.7 原件严格导出；Blender 4.3.2 Cycles 实际渲染带透明通道的探针，最终合成用于参数标点和轨道的点。两块开曲面浮雕通过 VTK 9.6.2 布光及运动相机；不称全片 Blender 渲染。 |
+| 公式 | F01–F03 实际 pdfLaTeX 编译，无缺字或致命错误；字形经 Poppler/Inkscape 与 Manim 0.19.0 Cairo 进入全片。四段稳定公式在实际解码的移动尺寸上复核，最短 2.00 秒。 |
+| 移动尺寸与成片 | 1080×1920、H.264/yuv420p BT.709、60fps 精确 PTS、AAC 48kHz 双声道，40.000 秒。最终文件所有 2400 帧以 360×640 解码检查，高亮越界 0 帧；另检查首帧、三组轨道、镜头切换及数学字形。渲染报告耗时 261.69 秒。 |
+| 原创配乐 | 144 BPM、无外部采样；实际第 1980 帧切换对应原 PCM 第 1584000 样本，AAC 相关系数 0.9994，检测偏移 0 样本。单声道限带重击短窗 RMS 提升 18.40 dB；最终 -15.02 LUFS-I、-3.05 dBTP。 |
+| 回归与归档 | 99 项单元测试通过。保留全片、真实公式输出、独立数值复算、缩放逐帧轨迹、原始 PCM 和 Sculta/Blender 证据，不将抽样帧说成完整无损母版。 |
+| 正式母版、真机及平台 | 4K60 完整母版、实体手机、90 分艺术终评未验，未公开发布，不能计入正式标杆。 |
+
+## 复现
+
+```sh
+python -m engine.sculta_smoke --out renders/sculta_smoke
+blender -b -t 5 --python-exit-code 1 -P engine/blender_probe.py -- \
+  renders/sculta_smoke/sphere.glb renders/sculta_smoke/probe.png
+NUMBA_NUM_THREADS=5 LP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 \
+  python -m engine.fractal_native --out renders/EP011_native \
+  --glb renders/sculta_smoke/sphere.glb --probe renders/sculta_smoke/probe.png
+python -m engine.qa_fractal_episode --video renders/EP011_native/preview.mp4 \
+  --receipt renders/EP011_native/report.json --score renders/EP011_native/score.wav \
+  --out renders/EP011_native/decoded
+```
+
+最终 MP4 SHA-256：`95d33fe20580353bfc8ef5052249882b9ffe269075a821cec3c166a142223714`。完整视频另存，普通 Git 仅保存源和记录。
+
+---
+
 # EP011 本地首轮三维预览质检 · 2026-12-15
 
 基线 main 6992bcdfff0710764538e73fcac27c6d0f9a51fb。实测在本会话 Linux 容器，非用户电脑。VTK 9.6.2 / NumPy 2.3.5 / OpenCV 4.13.0 / Pillow 12.3.0，实际 pdfLaTeX 和 FFmpeg。无 Blender、Sculta、Manim 本地运行。
