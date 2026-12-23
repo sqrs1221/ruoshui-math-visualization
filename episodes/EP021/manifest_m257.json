@@ -1,0 +1,651 @@
+{
+  "episode": "EP021",
+  "milestone": "M2.57",
+  "status": "NATIVE_COMPATIBILITY_VALIDATED",
+  "base_commit": "20e620d861c28126e4608210c1e67af3ef61dad0",
+  "source_blobs": {
+    "engine/lorenz_preview.py": "53d5bfc097ae9a2c2cea5a3e69b935ba2f0ccd56",
+    "engine/lorenz_graphics.py": "a551152867911239bc2bc4ecbca4872a878caf5d",
+    "engine/qa_lorenz_episode.py": "7a55939f7d59d8fdd696d5edecfcbb9ea3a8c2b3",
+    "episodes/EP021/formulas.tex": "99d768421ec33c313eb361a0498c2e1877e884d3",
+    "engine/lorenz.py": "45cd8426d9ec4b080e463cb9f599f58a6b9ffd18",
+    "engine/lorenz_score.py": "d120141ff748b8265e6da29b01c286a3c11c4a36"
+  },
+  "media": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration_seconds": 45,
+    "frames": 2700,
+    "bytes": 17732206,
+    "sha256": "46965707b4c6683d2d9f3c8abce167bb738f8fbad1db44da9efb067fc744ffd5",
+    "storage": "Privately delivered via Library; no public media upload",
+    "elapsed_seconds": 264.8
+  },
+  "toolchain": {
+    "blender": "4.3.2",
+    "sculta": "0.4.7",
+    "manim": "0.19.0",
+    "renderer": "VTK 9.6.2",
+    "pillow": "13.0.0",
+    "numpy": "2.2.4",
+    "scipy": "1.15.3",
+    "ffmpeg": "7.1.6",
+    "pdftex": "1.40.26",
+    "inkscape": "1.4"
+  },
+  "render_identity": {
+    "backend": "VTK native trajectory geometry; Sculta GLB round orbit marker; Blender Cycles graph probe",
+    "vtk_version": "9.6.2",
+    "native_pitch_viewport_xyxy": [
+      72,
+      550,
+      880,
+      1204
+    ],
+    "score_sha256": "8f08241c8fea569d709eb0086d9bbe8a8da6ef4d1d7122b764f3d12d3fb6cf1b",
+    "source_inputs": "computed model samples; no archived video or Blender trajectory frames spliced",
+    "sculta_node": {
+      "sha256": "ab27c5dc1c487249b2827723bb8d1b5e35657cdce0afb44f879beb327f42ef99",
+      "vertices": 482,
+      "triangles": 960,
+      "volume_m3": 0.5152427073495923,
+      "bounds_m": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "watertight": true,
+      "radius_scene": 0.12
+    },
+    "blender_graph_probe": {
+      "blender": "4.3.2",
+      "backend": "Cycles CPU",
+      "method": "true rendered transparent sphere",
+      "width": 128,
+      "height": 128,
+      "vertices": 482,
+      "faces": 960,
+      "source_glb_sha256": "ab27c5dc1c487249b2827723bb8d1b5e35657cdce0afb44f879beb327f42ef99",
+      "probe_png_sha256": "3e98ea81f8d0eec977f41bfb59d5b229df7bf1e28fe46153a036620a83e0a035",
+      "samples": 48
+    }
+  },
+  "formulas": [
+    {
+      "tex": "\\begin{aligned}\\dot x&=\\sigma(y-x),\\\\ \\dot y&=x(\\rho-z)-y,\\\\ \\dot z&=xy-\\beta z.\\end{aligned}",
+      "display_tex": "\\begin{aligned}\\dot x&=\\sigma(y-x),\\\\ \\dot y&=x(\\rho-z)-y,\\\\ \\dot z&=xy-\\beta z.\\end{aligned}",
+      "png_sha256": "1a43c3989f6b2080d1d42fae681a4e560a973c550cbce74d000088e5c436f9db",
+      "pdf_sha256": "23dfffde0676f2f89f376030ef84b4c071fd7778a9e24f361d2c34ed4b5d7331",
+      "log_sha256": "8944ce66bb12e8f344fc473ca35e3809ffd164f9169ea6a04472151dd25ab40b",
+      "display_size": [
+        311,
+        166
+      ],
+      "layer_backend": "manim",
+      "manim_version": "0.19.0",
+      "renderer": "cairo",
+      "glyph_iou": 0.8178731009830206,
+      "ink_aspect_drift": 0.0005079948716708582,
+      "glyph_coverage_at_2px": 1.0,
+      "fade_alpha_masses": [
+        0,
+        0,
+        163623,
+        327399,
+        572837,
+        900040,
+        1390942,
+        2127331,
+        3191248,
+        4582104,
+        6218578,
+        8264223,
+        10473482,
+        12600933,
+        14646578,
+        16283052,
+        17673908,
+        18737825,
+        19474214,
+        19965116,
+        20292319,
+        20537757,
+        20701533,
+        20865156,
+        20865156
+      ],
+      "svg_sha256": "6803f7846e44662b1925e96d8e9ad1b9ab0aed14f7a2e4c0912e21439d20d916",
+      "source_svg_sha256": "28df382ad3e2d0e5b0732a56823e49e73b360b8e7682fe033ec27ec26b09e992",
+      "manim_png_sha256": "6e13ae61c7fa63a4304f7c7441fcaef2803b882094eb6c1b89458996803b2bd6"
+    },
+    {
+      "tex": "\\sigma=10,\\quad\\rho=28,\\quad\\beta=\\frac83",
+      "display_tex": "\\sigma=10,\\quad\\rho=28,\\quad\\beta=\\frac83",
+      "png_sha256": "2cbbc030ae6f5c88c9017efc1ab5c2c3ca4ef95d1efd40ecf61c8596005cfb2b",
+      "pdf_sha256": "1731428e5086060870f32c85f7e301b7ac6c2d0b09c9e1666b1a8c39573035f1",
+      "log_sha256": "f31cf0398d6ba5f9a377035134a1d3d95f94864341e8bce78eaa3e8a1bb0b465",
+      "display_size": [
+        736,
+        135
+      ],
+      "layer_backend": "manim",
+      "manim_version": "0.19.0",
+      "renderer": "cairo",
+      "glyph_iou": 0.6954346466541589,
+      "ink_aspect_drift": 0.0028523445205661524,
+      "glyph_coverage_at_2px": 1.0,
+      "fade_alpha_masses": [
+        0,
+        0,
+        46671,
+        93489,
+        163543,
+        256650,
+        396769,
+        606822,
+        910505,
+        1307073,
+        1774261,
+        2357564,
+        2987701,
+        3594885,
+        4178188,
+        4645376,
+        5041944,
+        5345627,
+        5555680,
+        5695799,
+        5788906,
+        5858960,
+        5905778,
+        5952449,
+        5952449
+      ],
+      "svg_sha256": "0a576f257f8e43cfa46f5342922a523830f9c48f892a077a262be7a3620219b0",
+      "source_svg_sha256": "bc90d36b391e560f420b0fb69314a0abbae67e104873507acb1ab59d3d879fa9",
+      "manim_png_sha256": "b6211638bd74abd7d8afc0dbb1141afe7dbff338358e6481fda44a0a3d2de22b"
+    },
+    {
+      "tex": "\\delta(0)=10^{-5},\\qquad\\delta(t)=\\|X_1(t)-X_2(t)\\|_2",
+      "display_tex": "\\begin{gathered}\\delta(0)=10^{-5}\\\\\\delta(t)=\\|X_1(t)-X_2(t)\\|_2\\end{gathered}",
+      "png_sha256": "45e8560bb2e2fcb42abfc3fddcf944f8bc5004cba152d182e07683fe67923880",
+      "pdf_sha256": "60da92d7eb049175b9f93eb941b2eff2d2cf804aa1da3333e5b2f1f23a1b0362",
+      "log_sha256": "fbd5acfa9bcf92982d7bf93b48da2f9e4a083b8b14d1c102aa82ddd2cd9db86c",
+      "display_size": [
+        649,
+        166
+      ],
+      "layer_backend": "manim",
+      "manim_version": "0.19.0",
+      "renderer": "cairo",
+      "glyph_iou": 0.8690476190476191,
+      "ink_aspect_drift": 0.0062678062678063196,
+      "glyph_coverage_at_2px": 1.0,
+      "fade_alpha_masses": [
+        0,
+        0,
+        97070,
+        195039,
+        340700,
+        535673,
+        827741,
+        1266071,
+        1899071,
+        2727023,
+        3700784,
+        4918347,
+        6233209,
+        7499003,
+        8716566,
+        9690327,
+        10518279,
+        11151279,
+        11589609,
+        11881677,
+        12076650,
+        12222311,
+        12320280,
+        12417350,
+        12417350
+      ],
+      "svg_sha256": "296afb7d396548506e08db731f0c30bd71af0a9a0372da80c5325dfb6f987751",
+      "source_svg_sha256": "b75d9e6986017afb91ea80d9a81c0361d182cf00a3574e54bb80d30b210c6fb5",
+      "manim_png_sha256": "24a397fc3e7b6ecc1ed08b31a089f682582b10c2e9b3087e74433b5288ebf365"
+    }
+  ],
+  "formula_holds": [
+    {
+      "id": "F03",
+      "first": 0,
+      "stop": 180,
+      "seconds": 3.0,
+      "min_iou": 0.9927113702623906,
+      "min_pixels": 681
+    },
+    {
+      "id": "F01",
+      "first": 204,
+      "stop": 540,
+      "seconds": 5.6,
+      "min_iou": 0.9695431472081218,
+      "min_pixels": 192
+    },
+    {
+      "id": "F02",
+      "first": 564,
+      "stop": 900,
+      "seconds": 5.6,
+      "min_iou": 0.9909502262443439,
+      "min_pixels": 438
+    },
+    {
+      "id": "F03",
+      "first": 924,
+      "stop": 2700,
+      "seconds": 29.6,
+      "min_iou": 0.9853801169590644,
+      "min_pixels": 678
+    }
+  ],
+  "trajectory_sha256": "ed3ec7e1a6982ff1a0a136c32d133d7a57a43dcffead9f0b071e720bad833437",
+  "math": {
+    "independent_local_advances": 14000,
+    "max_local_component_residual": 7.105427357601002e-15,
+    "initial": [
+      [
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.00001,
+        1.0,
+        1.0
+      ]
+    ],
+    "samples": 7001,
+    "sample_index": 4312,
+    "model_time": 21.56,
+    "rk4_adjacent": [
+      0.9838391236539683,
+      1.0251436401019747
+    ],
+    "dop853_adjacent": [
+      0.9886333266339417,
+      1.0304184930469775
+    ],
+    "max_prior_reference": 0.9886333266339417,
+    "badge_half_open": [
+      1594,
+      1714
+    ],
+    "cue_pcm_sample": 1275200,
+    "scope": "Numerical agreement on a 0.005 grid, not a continuous root or a Lyapunov exponent."
+  },
+  "audio": {
+    "status": "PASS_DECODED_SCORE_CUE",
+    "decoded_loudness": {
+      "lufs_i": -14.72,
+      "dbtp": -2.38
+    },
+    "cue_frame": 1594,
+    "cue_pcm_sample": 1275200,
+    "source_first_frame": 0,
+    "local_cue_sample": 1275200,
+    "program_loudness_gate": "PASS",
+    "stereo": {
+      "pre_rms": 0.024735728539454188,
+      "post_rms": 0.3273451540032213,
+      "increase_db": 22.433624198164686
+    },
+    "small_speaker_proxy": {
+      "pre_rms": 0.018454921346908217,
+      "post_rms": 0.20786240718296528,
+      "increase_db": 21.033275075594446
+    },
+    "proxy_filter": "mono, highpass 180 Hz, lowpass 8 kHz",
+    "physical_phone": "NOT_RUN",
+    "scope": "Level, timing and band-limited proxy, not audience results.",
+    "outro": {
+      "pre_rms": 0.020827739665811498,
+      "post_rms": 0.26141262965620987,
+      "increase_db": 21.97368850497087,
+      "tail_rms": 0.0036547803730361955,
+      "tail_ratio": 0.013980886760684388,
+      "ending_sample": 2160000,
+      "excerpt_first_sample": 0
+    },
+    "outro_proxy": {
+      "pre_rms": 0.016306879677832505,
+      "post_rms": 0.18873563539168264,
+      "increase_db": 21.269660816498096,
+      "tail_rms": 0.0028893075689940986,
+      "tail_ratio": 0.015308754825223784,
+      "ending_sample": 2160000,
+      "excerpt_first_sample": 0
+    }
+  },
+  "audio_waveform": {
+    "lag_samples": 0,
+    "lag_ms": 0.0,
+    "correlation": 0.9982780067117837,
+    "search_radius_samples": 960,
+    "maximum_allowed_abs_lag_samples": 48
+  },
+  "color": {
+    "status": "PASS_SAMPLED_ENCODED_COLOR",
+    "metadata": {
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+    },
+    "reference_frames": [
+      {
+        "frame": 0,
+        "reference": "frame_0000.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.2017554012345679,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.19004243827160494,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.19854552469135803,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 42,
+        "reference": "frame_0042.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.2299242862654321,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.22042052469135803,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.24201003086419753,
+            "p95": 2.0
+          }
+        ]
+      },
+      {
+        "frame": 222,
+        "reference": "frame_0222.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.21657552083333334,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.21283757716049384,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.22807291666666665,
+            "p95": 2.0
+          }
+        ]
+      },
+      {
+        "frame": 564,
+        "reference": "frame_0564.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.17807195216049382,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.15921103395061728,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.16863811728395062,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 582,
+        "reference": "frame_0582.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.17994309413580248,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.16332754629629628,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.17481095679012346,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 942,
+        "reference": "frame_0942.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.2084866898148148,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.19808256172839506,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.20823109567901235,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 1593,
+        "reference": "frame_1593.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.18850597993827162,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.19356481481481483,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.20929783950617284,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 1594,
+        "reference": "frame_1594.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.20120707947530864,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.21289737654320987,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.22301890432098764,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 1595,
+        "reference": "frame_1595.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.2030762924382716,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.21303819444444444,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.2231886574074074,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 2022,
+        "reference": "frame_2022.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.1555492862654321,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.15239390432098765,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.15786458333333334,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 2562,
+        "reference": "frame_2562.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.20464023919753085,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.20394675925925926,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.2175655864197531,
+            "p95": 1.0
+          }
+        ]
+      },
+      {
+        "frame": 2699,
+        "reference": "frame_2699.png",
+        "ycbcr_errors": [
+          {
+            "mae": 0.2551142939814815,
+            "p95": 2.0
+          },
+          {
+            "mae": 0.22548225308641975,
+            "p95": 1.0
+          },
+          {
+            "mae": 0.24953317901234567,
+            "p95": 2.0
+          }
+        ]
+      }
+    ],
+    "patch_test": "PASS_DISPLAY_REFERRED_COLOR_PATCHES",
+    "scope": "sampled decoded YCbCr against actual RGB reference; not calibrated display or linear-light rendering"
+  },
+  "source_geometry": {
+    "checked_source_rows": 2700,
+    "native_viewport": [
+      72,
+      550,
+      880,
+      1204
+    ],
+    "min_geometry_to_viewport_edge_px": 47,
+    "min_geometry_to_type_clearance_px": 61,
+    "graph_probe_outside_axes": 0,
+    "overlap_frames": 0
+  },
+  "formula_fraction": {
+    "numerator": 0.997275204359673,
+    "rule": 1.0,
+    "denominator": 0.9973118279569892
+  },
+  "decoded_badge": {
+    "before_max": 0,
+    "during_min": 3204,
+    "after_max": 0
+  },
+  "unit_tests": 102,
+  "mobile_proxy": {
+    "checked_frames": 2700,
+    "unsafe_frames": 0,
+    "ink_threshold_max_rgb": 145,
+    "target": [
+      360,
+      640
+    ],
+    "formula_roi_xyxy": [
+      28,
+      132,
+      289,
+      189
+    ],
+    "formula_holds": [
+      {
+        "id": "F03",
+        "first": 0,
+        "stop": 180,
+        "seconds": 3.0,
+        "min_iou": 0.9927113702623906,
+        "min_pixels": 681
+      },
+      {
+        "id": "F01",
+        "first": 204,
+        "stop": 540,
+        "seconds": 5.6,
+        "min_iou": 0.9695431472081218,
+        "min_pixels": 192
+      },
+      {
+        "id": "F02",
+        "first": 564,
+        "stop": 900,
+        "seconds": 5.6,
+        "min_iou": 0.9909502262443439,
+        "min_pixels": 438
+      },
+      {
+        "id": "F03",
+        "first": 924,
+        "stop": 2700,
+        "seconds": 29.6,
+        "min_iou": 0.9853801169590644,
+        "min_pixels": 678
+      }
+    ]
+  },
+  "not_run": [
+    "formal_4k_master",
+    "physical_phone",
+    "art_jury",
+    "public_release"
+  ]
+}

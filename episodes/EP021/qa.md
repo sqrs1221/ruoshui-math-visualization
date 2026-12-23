@@ -337,3 +337,25 @@ M2.51 开场的 8 个独立 FFV1 分卷已再次经生产恢复入口重建，18
 片尾 [43,45) 秒对应 [2580,2700)，120 个原生 1080×1920/60 fps 帧，Blender 实渲 259.225 秒。此段刻意将模型时钟定在 35，镜头继续移动；字幕标为「有限时间数值演示」。保持原 144 BPM 母轨且 WAV SHA-256 逐字节相同，不另加片尾淡出。实际 2 秒节选解码为 -14.44 LUFS-I、-3.84 dBTP，限定亮像素范围未越界。移动尺寸抽帧不是实体真机验收。当前核验的 615/2700 帧来自四段互不相邻的片段，未跳段拼接、不计全片上架或正式 4K60 验收；其余区间从已验证的原生规格继续渲染。87 项单测通过。
 
 最后一式 F03 连续稳定显示 2.0 秒，解码字形最小 IoU 为 0.99984。终止重音在第 2640 帧（44.000 秒，片内第 60 帧）；限带单声道短窗约提升 21.3 dB，尾窗立体声 RMS 约为重音窗的 1.40%，保留可听的收束过程。使用 5 个 FFV1 分卷另行归档此段，每帧 BGRA 与原生 PNG 像素核对一致，可通过清单项 `native_ending_m253` 重建。
+
+## M2.57 45 秒原生 1080p60 兼容版
+
+基线 `20e620d861c28126e4608210c1e67af3ef61dad0`。本次独立生成完整 45.000 秒、1080×1920、60 fps、2700 帧有声兼容版，源渲染 264.80 秒。未放大旧视频，也未拼接独立 Blender 分段。实际使用 VTK 本色几何、Sculta 0.4.7 球体 GLB、Blender 4.3.2 Cycles 渲染距离读数珠；Manim 0.19.0 加载真实 TeX 公式矢量并输出透明层。不是全长 Blender 正式管线。首次短预检因几何靠下被拒，调整相机后重跑通过，才启动全片。
+
+| 验收项 | 结论与凭据 |
+|---|---|
+| 数学 | 独立重算 14,000 步 RK4；另用 DOP853 确认两条轨迹的首个大于 1 的距离采样是样本 4312，模型时刻 21.560。不是连续时间精确首越时刻，不用距离图估算李雅普诺夫指数。 |
+| 原生画面 | VTK 相机裁剪子视口但保持最终每像素尺度；把几何按原像素位置贴合到原生竖屏，不放大几何。逐帧核对 2700 连续 PTS、透明几何和文字安全区。解码抽检 12 张 BT.709 参考帧，分量 MAE 最大 0.255 码值。 |
+| 公式与移动尺寸 | 3 条实编、4 次稳定持留（3.0、5.6、5.6、29.6 秒）；检查稳定段的 β 分式及全部 2700 张 360×640 解码画面，亮像素越界 0 帧。这是移动尺寸检查，不是实体手机观看。 |
+| 音频 | 144 BPM 原创母轨 SHA-256 与旧版一致，无外部采样。AAC 解码 -14.72 LUFS-I、-2.38 dBTP；第 1594 帧采样提示与 48 kHz 音频样本 1275200 对齐，重击在小喇叭限带代理窗约提升 21.0 dB。第 2640 帧终止重音通过复核。 |
+| 回归与归档 | 102 项 Python 单测通过。完整视频 SHA-256：`46965707b4c6683d2d9f3c8abce167bb738f8fbad1db44da9efb067fc744ffd5`。实际工具版本、源 blob、公式产物和解码测量见 [清单](manifest_m257.json)。 |
+| 未验 | 原生全长 4K60 正式母版、实体手机看听、艺术评分与平台发布。以前的 Blender 1080p60 仍是 615 帧已验证归档，不用新 VTK 帧补写它的进度。 |
+
+复现命令（安装已锁定的实际工具链后，从仓库根目录运行）：
+
+```sh
+python -m engine.sculta_smoke --out renders/sculta_smoke
+blender -b -t 5 --python-exit-code 1 -P engine/blender_probe.py -- renders/sculta_smoke/sphere.glb renders/sculta_smoke/probe.png
+python -m engine.lorenz_preview --native --width 1080 --fps 60 --glb renders/sculta_smoke/sphere.glb --probe renders/sculta_smoke/probe.png --out renders/EP021_native_vtk
+python -m engine.qa_lorenz_episode --video renders/EP021_native_vtk/preview.mp4 --receipt renders/EP021_native_vtk/report.json --out renders/EP021_native_vtk/decoded
+```

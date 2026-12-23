@@ -52,7 +52,7 @@ def ink_receipt(boxes,width,height):
 
 
 class LorenzGraphics:
-    def __init__(self,width,out,dist,formula_backend='latex',formula_motion='static',fps=60):
+    def __init__(self,width,out,dist,formula_backend='latex',formula_motion='static',fps=60,*,sampled_label=False):
         if formula_backend not in ('latex','manim'):
             raise ValueError('unsupported formula backend')
         if formula_motion not in ('static','fade') or (formula_motion=='fade' and formula_backend!='manim'):
@@ -60,6 +60,7 @@ class LorenzGraphics:
         W,H=width,width*16//9; k=W/540; out=Path(out)
         out.mkdir(parents=True,exist_ok=True)
         def px(x): return round(x*k)
+        @lru_cache(maxsize=32)
         def font(s): return ImageFont.truetype(FONT,px(s),index=2)
         def digest(path):
             with Path(path).open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
@@ -93,6 +94,7 @@ class LorenzGraphics:
         yy,xx=np.ogrid[:H,:W]; glow=np.exp(-(((xx-238*k)/(200*k))**2+((yy-454*k)/(310*k))**2)); bg=Image.fromarray(np.stack([5+glow*11,10+glow*20,21+glow*33],-1).astype(np.uint8)).convert('RGBA'); del yy,xx,glow
         layers=[]
         self.strict=W>=1080
+        self.sampled_label=sampled_label
         self.size=W,H
         self.static_boxes=[]
         self.last_layout=None
@@ -135,7 +137,7 @@ class LorenzGraphics:
             a,b,c,d=bounds
             boxes['formula']=(x+a,y+b,x+c,y+d)
 
-    def compose(self,rgba,j,n,frame=None):
+    def compose(self,rgba,j,n,frame=None,*,geometry_xy=None):
         layers=self.layers; px=self.px
         graph=self.graph; lo,hi=self.log_limits; gx,gy,gw,gh=self.graph_box
         layer=layers[j]
@@ -146,7 +148,14 @@ class LorenzGraphics:
             eq=self.eqs[formula] if step is None else self.motion[formula][step]
             layer=layer.copy()
             self.place_formula(layer,eq,boxes,px)
-        im=Image.alpha_composite(layer,Image.fromarray(rgba)); d=ImageDraw.Draw(im)
+        if geometry_xy is None:
+            im=Image.alpha_composite(layer,Image.fromarray(rgba))
+        else:
+            # A native-pitch viewport, never a resized/upscaled geometry image.
+            geom=rgba if isinstance(rgba,Image.Image) else Image.fromarray(rgba)
+            im=layer.copy()
+            im.alpha_composite(geom,geometry_xy)
+        d=ImageDraw.Draw(im)
         model_time=f'{n*DT:06.3f}' if self.strict else f'{n*DT:05.2f}'
         self.text_at(d,boxes,'graph_title',f'模型时间 {model_time}   ·   距离的常用对数',gx,604,16,(225,238,248))
         d.rectangle((px(gx),px(gy),px(gx+gw),px(gy+gh)),outline=(73,101,126),width=px(1))
@@ -164,6 +173,8 @@ class LorenzGraphics:
             if show:
                 label=(f'首次超过 1：模型时刻 {self.first*DT:.3f}' if self.strict
                        else '两条轨迹的距离首次超过 1')
+                if self.sampled_label:
+                    label=f'采样首次过 1：模型时刻 {self.first*DT:.3f}'
             self.text_at(d,boxes,'note',label,238,self.note_y if self.strict or not show else 716,
                          18 if show else 16,(255,216,150) if show else (214,230,240),'mt')
         if self.strict:

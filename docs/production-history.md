@@ -508,3 +508,7 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.56 EP011 单集全长高清版
 
 依总纲新合成 40 秒原生 1080p60 全片；18 秒连续缩放采用真实逐像素 binary64 计算。Sculta 探针由 Blender Cycles 实渲并进入参数与轨道镜头，浮雕为数学开曲面及 VTK 布光；三条真实 TeX、Manim 公式淡入和第 33 秒原创配乐重击都有最终解码证据。复用并扩展全片配乐长度及移动画幅检查。详见 [EP011 验收](../episodes/EP011/qa.md)。非 4K 母版，不计正式标杆，未公开发布。
+
+## M2.57 EP021 单集全长高清版
+
+45 秒原生 1080×1920/60 fps 有声兼容版，2700 连续帧，3 条真实 TeX/Manim 公式，沿用原创 144 BPM 母轨。原生像素节距的裁剪视口用于 VTK 轨迹；实际 Sculta 球体用于轨迹标记、Blender 实渲珠用于距离图。未混入历史 Blender 分段。移动尺寸解码代理与采样数值质检通过；不替代真机、完整 4K60 正式母版或艺术终审。见 [EP021 本轮 QA](../episodes/EP021/qa.md#m257-45-秒原生-1080p60-兼容版)。
