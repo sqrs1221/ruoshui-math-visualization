@@ -1,3 +1,28 @@
+# M2.62 45 秒原生 1080p60 全程 Blender 兼容版
+
+以 GitHub main 316c5a503fc13ebefd1792291cb9fbbe58857579 开始。该版全程使用 Sculta 网格与 Blender Cycles 几何，不混入以前的 VTK 或 4K 工程帧；实际 1080×1920、60 fps、2700 帧、45.000 秒。
+
+| 门槛 | 实际证据 |
+|---|---|
+| 数学 | 数学轨迹逐帧独立复算，共 43,200 个顶点投影值；坐标最大分量差 3.89e-15，完整 16 个顶点及 32 条标向棱正确。解析投影棱长下界及其边界条件见 math.md。 |
+| 几何 | Sculta 0.4.7 严格导出，Blender 4.3.2 Cycles 实渲 1,933 个不同状态，仅复用 767 个坐标及相机完全相同的几何帧。四亚像素抗锯齿样本及解析法线摄影棚材质，不宣称多反弹灯光。无损 FFV1 用源画幅逐帧核对透明像素。 |
+| 公式与画面 | 四条公式经实际 pdfLaTeX／Manim 0.19 Cairo 合成，稳定停留最短 2.00 秒。F04 分数线在 984 帧移动尺寸解码中的内部列最暗峰值为 219/255（门限 145）。成片 2700 帧的数学节点／棱中点经相机独立投影，核对真实几何及成片。实际解码的 360×640 移动尺寸高亮越界 0；另在本地 Chromium 触屏视口试播并核查 8 个镜头定位。代理不替代真机。 |
+| 音画 | 原创 144 BPM 合成，重拍在第 588 帧（9.800 秒、PCM 样本 470400），7 处成片 AAC 波形检测均为 0 样本滞后。成片实测 -15.03 LUFS-I，-2.75 dBTP。 |
+| 归档与发布 | 本地 146 项回归通过。源与记录留在本仓库；成片及验收证据独立保存，不提交普通 Git。4K 全程 Blender、实体手机、电影级艺术终审和正式母版签收仍未完成，未公开发布。 |
+
+[本轮机器可读清单](manifest_m262.json)。成片 SHA-256：0e03f8266fffd43fced9c56dd843125783d17368d0021af048259fbb1c51023b；无损几何 SHA-256：363b1cdf51f837f30bb059bbfd79571aa242f44edffeb84b8a7c92d243f0482c。
+
+复现（从仓库根目录执行；Sculta、Blender、pdfLaTeX、Manim、FFmpeg 已实际使用）：
+
+    python -m engine.sculta_smoke --out renders/EP001_M262_sculta
+    blender -b -t 2 --python-exit-code 1 -P engine/blender_full_episode.py -- renders/EP001_M262_sculta/sphere.glb renders/EP001_M262_frames 0 2700
+    python -m engine.archive_tesseract_blender renders/EP001_M262_frames renders/EP001_M262_geometry
+    python -m engine.tesseract_assets renders/EP001_M262_assets
+    python -m engine.alpha_composite --geometry renders/EP001_M262_geometry --native-assets renders/EP001_M262_assets --out renders/EP001_M262_film --mobile-layout --rec709
+    python -m engine.qa_tesseract_compat --media renders/EP001_M262_film/preview.mp4 renders/EP001_M262_geometry/geometry.mkv renders/EP001_M262_assets renders/EP001_M262_film/qa
+
+---
+
 # EP001 M1 工程预览真实验收 · 2026-12-15
 
 本记录针对容器实际运行的预览，不是正式母版。运行环境：Python 3.13.5、NumPy 2.3.5、OpenCV 4.13.0、Pillow 12.3.0、pdfTeX 1.40.26 (TeX Live 2025/dev/Debian)、FFmpeg 7.1.5。

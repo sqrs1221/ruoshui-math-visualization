@@ -528,3 +528,8 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.61 EP011 原生 4K60 全长工程版
 
 40 秒、2400 帧，不放大低分辨率素材。完整 1344² 缩放面板改用至少 64 位有效位的扩展精度；独立区间复算查出并验证三处原双精度临界差异。新增带数值签名的原生面板断点缓存，复用 Sculta／Blender 标记、TeX／Manim 字形与原创配乐。五部已有 4K60 工程全片，不计正式样片。见 [EP011 QA](../episodes/EP011/qa.md#m261-40-秒原生-4k60-工程全片)。
+
+
+## M2.62 EP001 全程 Blender 原生 1080p60 兼容版
+
+保留既有 4K 工程版，复用真实四维计算和原生 Sculta 网格，输出统一 Blender Cycles 三维几何的 45 秒兼容版。对真正相同的静止状态只渲染一次，按独立验证的逐帧对应关系构建无损几何串；透明合成与 Rec.709 处理由既有共享入口执行。始末几何与公式、文字、原创音轨分别验证。[本轮清单](../episodes/EP001/manifest_m262.json)。

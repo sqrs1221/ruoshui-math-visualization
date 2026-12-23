@@ -9,3 +9,5 @@
 - 品牌：三千弱水杂谈。数学模型、脚本、配乐均项目原创；最终素材许可与发布授权待核验。
 - 制作依据：[百集总纲](../../docs/master-plan.md)、[制作标准](../../docs/production-standard.md)、[单集模板](../../docs/episode-template.md)。
 - 数学定义、证明及公式帧区间见 [math.md](math.md)；公式真源 [formulas.tex](formulas.tex)；实际分镜 [storyboard.md](storyboard.md)；证据 [qa.md](qa.md)；产物 [manifest.json](manifest.json)；发布 [publish.md](publish.md)。
+
+M2.62 新增 45 秒原生 1080p60 全程 Blender 几何兼容版。Mathematical Wonders 中文字幕、四条真实 LaTeX／Manim 公式与原创 144 BPM 音轨已实际合成；原生 4K60 工程版为另一版本，不冒称同一路 Blender 母版。详见[本轮验收清单](manifest_m262.json)。

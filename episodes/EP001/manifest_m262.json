@@ -1,0 +1,1077 @@
+{
+  "episode": "EP001",
+  "milestone": "M2.62",
+  "base_main": "316c5a503fc13ebefd1792291cb9fbbe58857579",
+  "status": "FULL_NATIVE_BLENDER_COMPATIBILITY_RENDERED",
+  "scope": {
+    "full_length_blender_geometry": true,
+    "native_4k_this_edition": false,
+    "artistic_final": "NOT_RUN",
+    "physical_phone": "NOT_RUN",
+    "platform_release": "NOT_RUN"
+  },
+  "film": {
+    "sha256": "0e03f8266fffd43fced9c56dd843125783d17368d0021af048259fbb1c51023b",
+    "bytes": 12912612,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "frames": 2700,
+    "duration_seconds": 45,
+    "codec": "H.264 yuv420p SDR BT.709",
+    "audio": "AAC-LC stereo 48 kHz"
+  },
+  "geometry": {
+    "status": "PASS_NATIVE_BLENDER_GEOMETRY",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "source_interval": [
+      0,
+      45
+    ],
+    "frames": 2700,
+    "growth": true,
+    "alpha_mode": "straight",
+    "alpha_union": [
+      121,
+      597,
+      829,
+      1275
+    ],
+    "geometry_sha256": "363b1cdf51f837f30bb059bbfd79571aa242f44edffeb84b8a7c92d243f0482c",
+    "geometry_backend": "Sculta GLB and native Blender Cycles; 4 deterministic AA samples, analytical studio surfaces; no VTK or upscaling",
+    "unique_states_rendered": 1933,
+    "reused_identical_geometry_frames": 767,
+    "native_crop": [
+      84,
+      556,
+      780,
+      756
+    ],
+    "sculta_glb_sha256": "ab27c5dc1c487249b2827723bb8d1b5e35657cdce0afb44f879beb327f42ef99",
+    "decoded_full_canvas_rgba_checks": 2700,
+    "decoded_pts_checks": 2700,
+    "blender_build": "Blender 4.3.2",
+    "renderer_source_sha256": "e12617b8e3def8aba89c2cf8fc7cf58b20e78dc19eef4e7b3fbcdae9838c3ebe",
+    "provenance_sha256": "8966d21a680aaf7eacaf6710d43973262b0fc52c392e762910c1905f2496ce56",
+    "bytes": 464881156
+  },
+  "render_source_sha256": "e12617b8e3def8aba89c2cf8fc7cf58b20e78dc19eef4e7b3fbcdae9838c3ebe",
+  "composite": {
+    "status": "NATIVE_1080_COMPATIBILITY_ENCODE_QA_PENDING",
+    "geometry_sha256": "363b1cdf51f837f30bb059bbfd79571aa242f44edffeb84b8a7c92d243f0482c",
+    "manim_zip_sha256": null,
+    "formula_assets": [
+      {
+        "display_size": [
+          730,
+          153
+        ],
+        "display_tex": "\\mathcal{T}_4=[-1,1]^4",
+        "file": "F01.display.png",
+        "file_sha256": "9f855511ea3fb61093ec01811b200f538211cd3cec9b0327f3137ba048a1d773",
+        "glyph_coverage_at_2px": 1.0,
+        "glyph_iou": 0.9002777777777777,
+        "ink_aspect_drift": 0.0029753335252902247,
+        "manim_sha256": "bf8efb1fafbdfd0a9e1c523992e8aa3a816409f5dc40486879deb31c6d310c39",
+        "manim_version": "0.19.0",
+        "pdf_sha256": "0d02f49d4d0f7b6e0e362acd3b5c7e3ce719c889725137a57e6fa0b042607ac9",
+        "png_sha256": "697cc6c0f16a901e6438c756b4857e590cdf5669a59cef6ed0f07cabcb2babf4",
+        "renderer": "cairo",
+        "source_tex_sha256": "9634f28f596e1e535bf1dff8dc3794980150ad6ec976302ac262b60041377c4f",
+        "svg_sha256": "caa6ef33de2b12d2c0b13b0753813ec3606ed2cedb04ce159ff01389e69c8ad8",
+        "tex": "\\mathcal{T}_4=[-1,1]^4"
+      },
+      {
+        "display_size": [
+          428,
+          166
+        ],
+        "display_tex": "\\begin{gathered}V=2^4=16\\\\E=4\\cdot2^3=32\\end{gathered}",
+        "file": "F02.display.png",
+        "file_sha256": "6895e974be67c23a0f3bccc3875bf7954d867d1aa98fae70c8e683a2bc54962f",
+        "glyph_coverage_at_2px": 1.0,
+        "glyph_iou": 0.8920570264765784,
+        "ink_aspect_drift": 0.000948766603415585,
+        "manim_sha256": "9325f6216dbad2c14defa3581487649e84fd352ba01823921c11b3fca5a6181d",
+        "manim_version": "0.19.0",
+        "pdf_sha256": "47965ef8855402cac3cf48ac940ff3729511ce4e565931baae7d79d95eed09d1",
+        "png_sha256": "8f06f81800e13a0f9b965dabc612927307296fb9b28f5f1e89e7090fe3f4730d",
+        "renderer": "cairo",
+        "source_tex_sha256": "a46bef9c09e92e6b6f09390e476a751157aaa679d2ceeaec7e10e9b785e1d74f",
+        "svg_sha256": "0f509a1967fdab117f870a1031675fd2077bd731da3dbbd5dfb9570adc12484b",
+        "tex": "V=2^4=16,\\qquad E=4\\cdot2^3=32"
+      },
+      {
+        "display_size": [
+          730,
+          105
+        ],
+        "display_tex": "R_{xw}(\\theta)\\in SO(4)",
+        "file": "F03.display.png",
+        "file_sha256": "9a1820eef3c7c5efc493d410bfa6a6a50a5c51b66cb66109cda972d7006cd071",
+        "glyph_coverage_at_2px": 1.0,
+        "glyph_iou": 0.8240537775829314,
+        "ink_aspect_drift": 0.007002152412609375,
+        "manim_sha256": "6f64f5849f5fdac4b5094e385b0322b778df73b687d5bced94759942c3651067",
+        "manim_version": "0.19.0",
+        "pdf_sha256": "4291135907c61a80b6b02d414e4952f9de8d5574effe7c42b01d6be7bfe933d5",
+        "png_sha256": "79f894390def2a403121baecceec67065fb688fc33afef0109b705c244eb4387",
+        "renderer": "cairo",
+        "source_tex_sha256": "c270f3c597af6b54a0a1dd44476e62cd51c312cc710f0e3aef642598a5dbaf4f",
+        "svg_sha256": "a79ca0d5ed805048cbde6e6e7083a6ee47c1f5f4267f4a18683ae2942f6b4faf",
+        "tex": "R_{xw}(\\theta)\\in SO(4)"
+      },
+      {
+        "display_size": [
+          730,
+          149
+        ],
+        "display_tex": "\\pi_d(x,y,z,w)=\\genfrac{}{}{0.68pt}{}{d(x,y,z)}{d-w}",
+        "file": "F04.display.png",
+        "file_sha256": "e180a16083a6c73da8495d1c50e05f1fb1c3f358cfecc72115867747ec26e4b4",
+        "glyph_coverage_at_2px": 1.0,
+        "glyph_iou": 0.788211164615659,
+        "ink_aspect_drift": 0.004115226337448652,
+        "manim_sha256": "1e0b711e59ca0e8d611636c0d89f16874d0979938f0e59643cfc5e5f2efb384a",
+        "manim_version": "0.19.0",
+        "pdf_sha256": "a80d5afeb3ada12d78888d625671ab16a741041635eab40ca720c6df80433da6",
+        "png_sha256": "dd8ae41ebf5a4048974c11a73db022c7bd8c2896d48a0b0f0426478151ea284f",
+        "renderer": "cairo",
+        "source_tex_sha256": "c34826f7c65b69f02076b56f5411177476071fe971dabb4103eaed4bcc5a7a40",
+        "svg_sha256": "dd3aae8951e822c90e50abee6108b22fc22c59f73d369b7249c2ce93e27b3593",
+        "tex": "\\pi_d(x,y,z,w)=\\frac{d(x,y,z)}{d-w}"
+      }
+    ],
+    "output_sha256": "0e03f8266fffd43fced9c56dd843125783d17368d0021af048259fbb1c51023b",
+    "frames": 2700,
+    "source_interval": [
+      0,
+      45
+    ],
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "geometry": "Sculta GLB and native Blender Cycles; 4 deterministic AA samples, analytical studio surfaces; no VTK or upscaling",
+    "alpha_mode": "straight",
+    "formula": "4 genuine PDF-LaTeX → SVG → Manim Cairo alpha masks; timeline opacity composed locally",
+    "score": "original 144 BPM oscillator synthesis; impact at completion of fourth extrusion",
+    "mobile_layout": true,
+    "coordinate_growth": true,
+    "growth_seconds": 0.8,
+    "cached_identical_frames": 713,
+    "text_boxes": [
+      {
+        "shot": 0,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 0,
+        "text": "你能看见第四维吗？",
+        "font_px": 60,
+        "bounds": [
+          206,
+          308,
+          746,
+          366
+        ]
+      },
+      {
+        "shot": 0,
+        "text": "这不是两个独立的立方体",
+        "font_px": 46,
+        "bounds": [
+          223,
+          1348,
+          729,
+          1392
+        ]
+      },
+      {
+        "shot": 0,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 3,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 3,
+        "text": "从一个点开始",
+        "font_px": 60,
+        "bounds": [
+          296,
+          308,
+          656,
+          366
+        ]
+      },
+      {
+        "shot": 3,
+        "text": "零维 · 1个顶点",
+        "font_px": 46,
+        "bounds": [
+          325,
+          1348,
+          627,
+          1392
+        ]
+      },
+      {
+        "shot": 3,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 4.5,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 4.5,
+        "text": "向一个方向延伸",
+        "font_px": 60,
+        "bounds": [
+          266,
+          308,
+          686,
+          366
+        ]
+      },
+      {
+        "shot": 4.5,
+        "text": "展开至一维 · 2个顶点",
+        "font_px": 46,
+        "bounds": [
+          256,
+          1348,
+          696,
+          1392
+        ]
+      },
+      {
+        "shot": 4.5,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 6,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 6,
+        "text": "再增加一个方向",
+        "font_px": 60,
+        "bounds": [
+          266,
+          308,
+          686,
+          366
+        ]
+      },
+      {
+        "shot": 6,
+        "text": "展开至二维 · 4个顶点",
+        "font_px": 46,
+        "bounds": [
+          256,
+          1348,
+          696,
+          1392
+        ]
+      },
+      {
+        "shot": 6,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 7.5,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 7.5,
+        "text": "第三个方向",
+        "font_px": 60,
+        "bounds": [
+          326,
+          308,
+          626,
+          366
+        ]
+      },
+      {
+        "shot": 7.5,
+        "text": "展开至三维 · 8个顶点",
+        "font_px": 46,
+        "bounds": [
+          256,
+          1348,
+          696,
+          1392
+        ]
+      },
+      {
+        "shot": 7.5,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 9,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 9,
+        "text": "再增加第四个方向",
+        "font_px": 60,
+        "bounds": [
+          236,
+          308,
+          716,
+          366
+        ]
+      },
+      {
+        "shot": 9,
+        "text": "展开至四维 · 16个顶点",
+        "font_px": 46,
+        "bounds": [
+          243,
+          1348,
+          708,
+          1392
+        ]
+      },
+      {
+        "shot": 9,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 12,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 12,
+        "text": "十六个顶点 · 三十二条棱",
+        "font_px": 60,
+        "bounds": [
+          146,
+          308,
+          807,
+          366
+        ]
+      },
+      {
+        "shot": 12,
+        "text": "金色代表第四个坐标方向",
+        "font_px": 46,
+        "bounds": [
+          223,
+          1348,
+          729,
+          1393
+        ]
+      },
+      {
+        "shot": 12,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 16,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 16,
+        "text": "在第四维旋转",
+        "font_px": 60,
+        "bounds": [
+          296,
+          308,
+          656,
+          366
+        ]
+      },
+      {
+        "shot": 16,
+        "text": "同时旋转两个坐标平面",
+        "font_px": 46,
+        "bounds": [
+          246,
+          1348,
+          706,
+          1392
+        ]
+      },
+      {
+        "shot": 16,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 25,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 25,
+        "text": "把四维投影到三维",
+        "font_px": 60,
+        "bounds": [
+          236,
+          308,
+          716,
+          366
+        ]
+      },
+      {
+        "shot": 25,
+        "text": "投影中的长度会改变",
+        "font_px": 46,
+        "bounds": [
+          269,
+          1348,
+          683,
+          1393
+        ]
+      },
+      {
+        "shot": 25,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 32,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 32,
+        "text": "我们看到的是投影",
+        "font_px": 60,
+        "bounds": [
+          236,
+          308,
+          716,
+          366
+        ]
+      },
+      {
+        "shot": 32,
+        "text": "不是直接看见四维空间",
+        "font_px": 46,
+        "bounds": [
+          246,
+          1348,
+          706,
+          1392
+        ]
+      },
+      {
+        "shot": 32,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      },
+      {
+        "shot": 42,
+        "text": "MATHEMATICAL WONDERS / 001",
+        "font_px": 26,
+        "bounds": [
+          283,
+          244,
+          670,
+          270
+        ]
+      },
+      {
+        "shot": 42,
+        "text": "数学，比想象更奇妙",
+        "font_px": 60,
+        "bounds": [
+          206,
+          308,
+          746,
+          367
+        ]
+      },
+      {
+        "shot": 42,
+        "text": "三千弱水杂谈 · 数学视觉奇观",
+        "font_px": 46,
+        "bounds": [
+          177,
+          1348,
+          775,
+          1392
+        ]
+      },
+      {
+        "shot": 42,
+        "text": "三千弱水杂谈",
+        "font_px": 36,
+        "bounds": [
+          368,
+          1448,
+          584,
+          1484
+        ]
+      }
+    ],
+    "formula_display_sizes": [
+      [
+        730,
+        153
+      ],
+      [
+        428,
+        166
+      ],
+      [
+        730,
+        105
+      ],
+      [
+        730,
+        149
+      ]
+    ],
+    "transport_crop": [
+      0,
+      556,
+      1080,
+      1312
+    ],
+    "staged_source": false,
+    "source_width": 1080,
+    "source_height": 1920,
+    "downsample_premultiplied": false,
+    "color_pipeline": "display-referred sRGB to BT709 limited via explicit transfer LUT and matrix",
+    "compatibility_encode_only": true,
+    "audio_kbps_requested": 320,
+    "decoded_audio": {
+      "lufs_i": -15.03,
+      "dbtp": -2.75
+    },
+    "formula_intervals": [
+      {
+        "id": "F01",
+        "display_start_frame": 588,
+        "display_end_exclusive": 720,
+        "stable_start_frame": 594,
+        "stable_end_exclusive": 715
+      },
+      {
+        "id": "F02",
+        "display_start_frame": 720,
+        "display_end_exclusive": 960,
+        "stable_start_frame": 741,
+        "stable_end_exclusive": 946
+      },
+      {
+        "id": "F03",
+        "display_start_frame": 960,
+        "display_end_exclusive": 1500,
+        "stable_start_frame": 981,
+        "stable_end_exclusive": 1486
+      },
+      {
+        "id": "F04",
+        "display_start_frame": 1500,
+        "display_end_exclusive": 2520,
+        "stable_start_frame": 1521,
+        "stable_end_exclusive": 2506
+      }
+    ],
+    "impact_frame": 588,
+    "score_sha256": "876f44de6daccfcfd7a29375ada658e279d0267af4b6a3cda2c379bf4f5db549"
+  },
+  "math_bound_continuous_projection": 0.3719134446017136,
+  "qa": {
+    "math": {
+      "frames": 2700,
+      "projected_vertices_compared": 43200,
+      "max_abs_component_error": 3.885780586188048e-15,
+      "min_camera_denominator": 2.585786437626905,
+      "vertices": 16,
+      "edges": 32,
+      "orthogonal_planes": [
+        "xw",
+        "yz"
+      ],
+      "scope": "Independent coordinate oracle versus production construction; pixel evidence separately."
+    },
+    "exact_video_pts_verified": 2700,
+    "audio_track": {
+      "start_pts": 0,
+      "duration_ts": 2160000,
+      "time_base": "1/48000",
+      "expected_pcm_samples": 2160000,
+      "scope": "muxed track timestamps; decoded AAC may contain tail padding"
+    },
+    "audio_correlation": [
+      {
+        "frame": 45,
+        "lag_samples": 0,
+        "lag_ms": 0.0,
+        "correlation": 0.9999886094490236,
+        "search_radius_samples": 960,
+        "maximum_allowed_abs_lag_samples": 48
+      },
+      {
+        "frame": 588,
+        "lag_samples": 0,
+        "lag_ms": 0.0,
+        "correlation": 0.9964042542223743,
+        "search_radius_samples": 960,
+        "maximum_allowed_abs_lag_samples": 48
+      },
+      {
+        "frame": 960,
+        "lag_samples": 0,
+        "lag_ms": 0.0,
+        "correlation": 0.9998979197350684,
+        "search_radius_samples": 960,
+        "maximum_allowed_abs_lag_samples": 48
+      },
+      {
+        "frame": 1500,
+        "lag_samples": 0,
+        "lag_ms": 0.0,
+        "correlation": 0.9999631908916785,
+        "search_radius_samples": 960,
+        "maximum_allowed_abs_lag_samples": 48
+      },
+      {
+        "frame": 1920,
+        "lag_samples": 0,
+        "lag_ms": 0.0,
+        "correlation": 0.9999796705427613,
+        "search_radius_samples": 960,
+        "maximum_allowed_abs_lag_samples": 48
+      },
+      {
+        "frame": 2520,
+        "lag_samples": 0,
+        "lag_ms": 0.0,
+        "correlation": 0.9999843673087329,
+        "search_radius_samples": 960,
+        "maximum_allowed_abs_lag_samples": 48
+      },
+      {
+        "frame": 2640,
+        "lag_samples": 0,
+        "lag_ms": 0.0,
+        "correlation": 0.9999985112742034,
+        "search_radius_samples": 960,
+        "maximum_allowed_abs_lag_samples": 48
+      }
+    ],
+    "per_second_channel_windows": 90,
+    "minimum_zero_lag_second_correlation": 0.9967810449673237,
+    "per_second_gain_db_range": [
+      -0.03939294053309776,
+      -0.002658828868683238
+    ],
+    "cue_dynamics": {
+      "stereo": {
+        "pre_rms": 0.00785711129305509,
+        "post_rms": 0.27380210889121664,
+        "increase_db": 30.843477680915456
+      },
+      "mono_180_8000Hz": {
+        "pre_rms": 0.006844502510466146,
+        "post_rms": 0.19308335269082283,
+        "increase_db": 29.008058883219057
+      }
+    },
+    "outro_dynamics": {
+      "stereo": {
+        "pre_rms": 0.019551047143542968,
+        "post_rms": 0.24508009163588276,
+        "increase_db": 21.96276022220661,
+        "tail_rms": 0.0034247341035246997,
+        "tail_ratio": 0.013973938399749138,
+        "ending_sample": 2160000,
+        "excerpt_first_sample": 0
+      },
+      "mono_180_8000Hz": {
+        "pre_rms": 0.015266160001901055,
+        "post_rms": 0.17698316506575712,
+        "increase_db": 21.284042953551143,
+        "tail_rms": 0.00269732534008491,
+        "tail_ratio": 0.015240575786305628,
+        "ending_sample": 2160000,
+        "excerpt_first_sample": 0
+      }
+    },
+    "loudness": {
+      "lufs_i": -15.03,
+      "dbtp": -2.75
+    },
+    "source_score_sha256": "876f44de6daccfcfd7a29375ada658e279d0267af4b6a3cda2c379bf4f5db549",
+    "geometry_proxy": {
+      "analytic_vertex_and_mid_edge_probes": 115153,
+      "frame_count": 2700,
+      "source_alpha_interior_pixels": 23894383,
+      "minimum_bright_recall": 1.0,
+      "isolated_edge_color_hits_and_probes_by_frame": {
+        "0": {
+          "fourth_axis": [
+            14,
+            14
+          ],
+          "other_axes": [
+            34,
+            34
+          ]
+        },
+        "870": {
+          "fourth_axis": [
+            0,
+            0
+          ],
+          "other_axes": [
+            42,
+            42
+          ]
+        },
+        "1260": {
+          "fourth_axis": [
+            13,
+            13
+          ],
+          "other_axes": [
+            34,
+            34
+          ]
+        },
+        "1615": {
+          "fourth_axis": [
+            7,
+            7
+          ],
+          "other_axes": [
+            42,
+            42
+          ]
+        },
+        "2400": {
+          "fourth_axis": [
+            6,
+            6
+          ],
+          "other_axes": [
+            29,
+            29
+          ]
+        },
+        "2699": {
+          "fourth_axis": [
+            14,
+            14
+          ],
+          "other_axes": [
+            34,
+            34
+          ]
+        }
+      },
+      "maximum_bright_outside_source_fraction": 0.0,
+      "recall_max_rgb_threshold": 92,
+      "core_max_rgb_threshold": 145,
+      "tolerance_proxy_px": 2
+    },
+    "formula_support_checked_frames": 2700,
+    "frames_with_formula_ink": 1872,
+    "f04_rule": {
+      "stable_frames": 984,
+      "interior_columns": 81,
+      "min_decoded_column_brightness": 219,
+      "required_minimum": 145
+    },
+    "minimum_glyph_reference_iou": 0.9634703196347032,
+    "portrait": {
+      "checked_frames": 2700,
+      "unsafe_frames": 0,
+      "ink_threshold_max_rgb": 145,
+      "target": [
+        360,
+        640
+      ],
+      "formula_roi_xyxy": [
+        28,
+        126,
+        289,
+        185
+      ],
+      "formula_holds": [
+        {
+          "id": "F01",
+          "first": 594,
+          "stop": 714,
+          "seconds": 2.0,
+          "min_iou": 0.994343891402715,
+          "min_pixels": 879
+        },
+        {
+          "id": "F02",
+          "first": 741,
+          "stop": 945,
+          "seconds": 3.4,
+          "min_iou": 0.9633867276887872,
+          "min_pixels": 421
+        },
+        {
+          "id": "F03",
+          "first": 981,
+          "stop": 1485,
+          "seconds": 8.4,
+          "min_iou": 0.9900695134061569,
+          "min_pixels": 1001
+        },
+        {
+          "id": "F04",
+          "first": 1521,
+          "stop": 2505,
+          "seconds": 16.4,
+          "min_iou": 0.950354609929078,
+          "min_pixels": 544
+        }
+      ],
+      "snapshots": {
+        "0": "decoded_mobile_0000.png",
+        "180": "decoded_mobile_0180.png",
+        "303": "decoded_mobile_0303.png",
+        "414": "decoded_mobile_0414.png",
+        "541": "decoded_mobile_0541.png",
+        "630": "decoded_mobile_0630.png",
+        "870": "decoded_mobile_0870.png",
+        "1260": "decoded_mobile_1260.png",
+        "1615": "decoded_mobile_1615.png",
+        "2400": "decoded_mobile_2400.png",
+        "2699": "decoded_mobile_2699.png"
+      }
+    },
+    "video_sha256": "0e03f8266fffd43fced9c56dd843125783d17368d0021af048259fbb1c51023b",
+    "geometry_sha256": "363b1cdf51f837f30bb059bbfd79571aa242f44edffeb84b8a7c92d243f0482c",
+    "scope": "Engineering compatibility. Proxy, not physical handset, native 4K or artistic certification."
+  },
+  "mobile_browser": {
+    "status": "PASS_LOCAL_CHROMIUM_MOBILE_VIEWPORT",
+    "video_sha256": "0e03f8266fffd43fced9c56dd843125783d17368d0021af048259fbb1c51023b",
+    "browser_version": "156.0.8078.79",
+    "header": {
+      "native": [
+        1080,
+        1920
+      ],
+      "duration": 45,
+      "viewport": [
+        360,
+        640
+      ],
+      "video_box": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "touch_points": 1,
+      "dpr": 1,
+      "muted": true
+    },
+    "frames": [
+      {
+        "frame": 0,
+        "presented_media_time": 0,
+        "screenshot": "chromium_mobile_0000.png",
+        "screenshot_sha256": "dabaddcffdd8d8450380eaa5b087a1f85b16b211ac9a76232bfd29e0b3ccf0f7"
+      },
+      {
+        "frame": 225,
+        "presented_media_time": 3.75,
+        "screenshot": "chromium_mobile_0225.png",
+        "screenshot_sha256": "7469a0e2ea873f0e06d91bddcbd054b903cc6799bf825e2986870fc84abee602"
+      },
+      {
+        "frame": 482,
+        "presented_media_time": 8.033333,
+        "screenshot": "chromium_mobile_0482.png",
+        "screenshot_sha256": "6e0d3202212ed73e5a94f232f356104d81920de6ddc2f3478b49cbd707db1ca1"
+      },
+      {
+        "frame": 620,
+        "presented_media_time": 10.333333,
+        "screenshot": "chromium_mobile_0620.png",
+        "screenshot_sha256": "35f2bea55b44d69d2786a62f73c3f3064ce3c2c734d787b7238b525564410447"
+      },
+      {
+        "frame": 780,
+        "presented_media_time": 13,
+        "screenshot": "chromium_mobile_0780.png",
+        "screenshot_sha256": "391b8d6c4fd46bc2293e350cafbe4ee4ffb0b9c427e21a6ffa90b9ed57c4eecb"
+      },
+      {
+        "frame": 1100,
+        "presented_media_time": 18.333333,
+        "screenshot": "chromium_mobile_1100.png",
+        "screenshot_sha256": "82f8056971ebf45cab4c58d77d29f780f395ba815f0d262679a1e7adf204c46d"
+      },
+      {
+        "frame": 1600,
+        "presented_media_time": 26.666667,
+        "screenshot": "chromium_mobile_1600.png",
+        "screenshot_sha256": "43e9eb91a8405860f0a03731ed5a55fab287566839af842cdde7c602ae927067"
+      },
+      {
+        "frame": 2580,
+        "presented_media_time": 43,
+        "screenshot": "chromium_mobile_2580.png",
+        "screenshot_sha256": "24dc94271c34887bd8c974d8db0783392393c40a814b2abc985cd2acea266cdb"
+      }
+    ],
+    "short_playback": {
+      "from": 0.004166,
+      "to": 1.075208,
+      "elapsed_wall_seconds": 1.129,
+      "presented_callbacks": 59,
+      "first_media_time": 0.016667,
+      "last_media_time": 1.05,
+      "total_video_frames_delta": 68,
+      "dropped_frames_delta": 0
+    },
+    "external_resource_requests": 0,
+    "scope": "Isolated desktop Chromium touch/mobile layout, muted; not physical-phone, real-time 60fps/audio, art or platform acceptance."
+  },
+  "unit_tests_passed": 146
+}

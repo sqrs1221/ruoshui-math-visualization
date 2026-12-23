@@ -9,14 +9,41 @@ from engine.timeline import SHOTS, DURATION, shot_at
 from engine.score import make_score
 from engine.latex import compile_formula
 from engine.construction import STARTS, GROW_SECONDS
-from engine.color_pipeline import MATRIX_FILTER, COLOR_ARGS, encode_rgb709, assert_metadata
+from engine.color_pipeline import MATRIX_FILTER, COLOR_ARGS, LUT, assert_metadata
 
 
 def digest(path):
     with open(path,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 
 
-def _render(folder, archive, out, mobile_layout=False, stage_source=False, delivery_width=None, rec709=False):
+def formula_opacity(frame, fps, shot, growth, native=False):
+    """Evaluate fades on integer frames; F01 retains two full stable seconds."""
+    idx=shot[3]
+    if idx < 0:
+        return 0.
+    start=round((25 if idx==3 else shot[0])*fps)
+    end=round((42 if idx==3 else shot[1])*fps)
+    if growth and idx==0:
+        start+=round(GROW_SECONDS*fps)
+    rise,fall=(.1,.1) if native and idx==0 else (.35,.25)
+    return min(1.,max(0.,(frame-start)/(rise*fps)),max(0.,(end-frame)/(fall*fps)))
+
+
+def formula_program(fps, growth):
+    rows=[]
+    for i in range(4):
+        slots=[s for s in SHOTS if s[3]==i]
+        first=round((slots[0][0]+(GROW_SECONDS if growth and i==0 else 0))*fps)
+        end=round(slots[-1][1]*fps)
+        stable=[f for f in range(first,end) if formula_opacity(f,fps,shot_at(f/fps),growth,True)==1.]
+        if not stable or stable!=list(range(stable[0],stable[-1]+1)):
+            raise ValueError(f'discontinuous stable hold F{i+1:02}')
+        rows.append(dict(id=f'F{i+1:02}',display_start_frame=first,display_end_exclusive=end,
+                         stable_start_frame=stable[0],stable_end_exclusive=stable[-1]+1))
+    return rows
+
+
+def _render(folder, archive, out, mobile_layout=False, stage_source=False, delivery_width=None, rec709=False, native_assets=None):
     cv2.setNumThreads(1)
     folder=Path(folder); out=Path(out); out.mkdir(parents=True,exist_ok=True)
     (out/'composite.json').unlink(missing_ok=True)
@@ -45,8 +72,16 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
     if alpha_mode not in ('binary','straight'): raise ValueError('unsupported alpha mode')
     assert report['frames']==total
     formulas=[s.strip() for s in Path('episodes/EP001/formulas.tex').read_text().splitlines() if s.strip() and not s.lstrip().startswith('%')]
-    eqs,records=formulas_from_manim(archive,formulas,k)
-    if mobile_layout:
+    if native_assets:
+        from engine.tesseract_assets import load
+        if not mobile_layout or w!=1080 or fps!=60 or not rec709:
+            raise ValueError('native assets require mobile 1080p60 Rec.709 composition')
+        images,receipt=load(native_assets,formulas)
+        eqs=[np.asarray(im,dtype=np.float32)/255 for im in images]
+        records=receipt['formulas']
+    else:
+        eqs,records=formulas_from_manim(archive,formulas,k)
+    if mobile_layout and not native_assets:
         # Preserve the formula source: split the two independent equalities into rows.
         parts=formulas[1].split(r',\qquad ')
         if len(parts)!=2: raise ValueError('unexpected count formula')
@@ -78,7 +113,7 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
             text_boxes.append({'shot':shot[0],'text':text,'font_px':round(size*k),'bounds':list(box)})
         box=layer.getbbox(); assert box and box[0]>=43*k and box[2]<=432*k and box[1]>=115*k and box[3]<=748*k
         layers[shot]=np.asarray(Image.alpha_composite(Image.fromarray(bg).convert('RGBA'),layer).convert('RGB')).copy()
-    score=make_score(out/'score.wav'); target=out/'preview.pending.mp4'
+    score=Path(native_assets)/'score.wav' if native_assets else make_score(out/'score.wav'); target=out/'preview.pending.mp4'
     target.unlink(missing_ok=True)
     threads='1' if sw==2160 else '2'
     crop=f'format=rgba,crop={sw}:{sb-st}:0:{st}:exact=1'
@@ -88,7 +123,7 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
     color_filter=['-filter_threads','1','-vf',MATRIX_FILTER] if rec709 else []
     color_args=COLOR_ARGS if rec709 else ['-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709']
     dec=subprocess.Popen(['ffmpeg','-v','error','-xerror','-threads',threads,'-i',str(source),'-filter_threads','1','-vf',crop,'-f','rawvideo','-pix_fmt','rgba','-threads',threads,'-'],stdout=subprocess.PIPE)
-    enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','-','-ss',str(first),'-t',str(last-first),'-i',str(score),*color_filter,'-c:v','libx264','-threads',threads,'-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-af','volume=10.4dB',*color_args,'-c:a','aac','-b:a','192k','-movflags','+faststart',str(target)],stdin=subprocess.PIPE)
+    enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','-','-ss',str(first),'-t',str(last-first),'-i',str(score),*color_filter,'-c:v','libx264','-threads',threads,'-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-af','anull' if native_assets else 'volume=10.4dB',*color_args,'-c:a','aac','-b:a','320k' if native_assets else '192k','-movflags','+faststart',str(target)],stdin=subprocess.PIPE)
     previous=None; previous_rgb=None; previous_canvas=None; cached=0
     capture={round((s[0]+.7)*fps) for s in SHOTS}
     if growth: capture.update(round((t+d)*fps) for t in STARTS for d in (.0,.4,.8))
@@ -100,9 +135,7 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
             if len(data)!=size: raise ValueError(f'truncated geometry at frame {f}: {len(data)}/{size} bytes')
             band=np.frombuffer(data,np.uint8).reshape(bottom-top,w,4)
             t=f/fps; shot=shot_at(t); idx=shot[3]
-            start=25 if idx==3 else shot[0]; end=42 if idx==3 else shot[1]
-            if growth and idx==0: start+=GROW_SECONDS
-            opacity=min(1,max(0,(t-start)/.35),max(0,(end-t)/.25)) if idx>=0 else 0
+            opacity=formula_opacity(f,fps,shot,growth,bool(native_assets))
             grow_progress=min(1.,max(0.,(t-shot[0])/GROW_SECONDS)) if growth and shot[0] in STARTS else None
             key=(shot,opacity,grow_progress)
             if previous is not None and key==previous[0] and data==previous[1]:
@@ -139,7 +172,7 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
                 cv2.line(canvas,(x1,y),(x2,y),(45,64,83),max(1,round(2*k)),cv2.LINE_AA)
                 cv2.line(canvas,(x1,y),(round(x1+(x2-x1)*grow_progress),y),(242,183,92),max(1,round(2*k)),cv2.LINE_AA)
             if f in capture: Image.fromarray(canvas).save(out/f'frame_{f:04}.png')
-            previous=(key,data); previous_canvas=canvas; previous_rgb=(encode_rgb709(canvas) if rec709 else canvas).tobytes(); enc.stdin.write(previous_rgb)
+            previous=(key,data); previous_canvas=canvas; previous_rgb=(cv2.LUT(canvas,LUT) if rec709 else canvas).tobytes(); enc.stdin.write(previous_rgb)
             if local%120==0: print(f'{local}/{total}',flush=True)
         assert not dec.stdout.read(1)
     finally:
@@ -152,26 +185,35 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
     assert a['sample_rate']=='48000' and a['channels']==2 and abs(float(a['duration'])-(last-first))<.05
     assert abs(float(info['format']['duration'])-(last-first))<.05
     assert digest(source)==report['geometry_sha256'], 'source changed during decode'
-    result={'status':'PREVIEW_ONLY','geometry_sha256':digest(source),'manim_zip_sha256':digest(archive),'formula_assets':records,'output_sha256':digest(target),'frames':total,'source_interval':interval,'width':w,'height':h,'fps':fps,'geometry':report.get('geometry_backend','native RGBA VTK + real Sculta GLB'),'alpha_mode':alpha_mode,'formula':'Manim SVG rasterized and faded locally; not Manim video','score':'original synthesized PCM','mobile_layout':mobile_layout,'coordinate_growth':growth,'growth_seconds':GROW_SECONDS if growth else None,'cached_identical_frames':cached,'text_boxes':text_boxes,'formula_display_sizes':[list(m.shape[::-1]) for m in masks],'transport_crop':[0,st,sw,sb],'staged_source':stage_source,'source_width':sw,'source_height':sh,'downsample_premultiplied':downsample,'color_pipeline':'display-referred sRGB to BT709 limited via explicit transfer LUT and matrix' if rec709 else 'legacy' }
+    result={'status':'PREVIEW_ONLY','geometry_sha256':digest(source),'manim_zip_sha256':None if native_assets else digest(archive),'formula_assets':records,'output_sha256':digest(target),'frames':total,'source_interval':interval,'width':w,'height':h,'fps':fps,'geometry':report.get('geometry_backend','native RGBA VTK + real Sculta GLB'),'alpha_mode':alpha_mode,'formula':'Manim SVG rasterized and faded locally; not Manim video','score':'original synthesized PCM','mobile_layout':mobile_layout,'coordinate_growth':growth,'growth_seconds':GROW_SECONDS if growth else None,'cached_identical_frames':cached,'text_boxes':text_boxes,'formula_display_sizes':[list(m.shape[::-1]) for m in masks],'transport_crop':[0,st,sw,sb],'staged_source':stage_source,'source_width':sw,'source_height':sh,'downsample_premultiplied':downsample,'color_pipeline':'display-referred sRGB to BT709 limited via explicit transfer LUT and matrix' if rec709 else 'legacy' }
+    if native_assets:
+        from engine.lorenz_score import loudness
+        audio_qc=loudness(target) if first==0 and last==45 else None
+        if audio_qc and not (-16 <= audio_qc['lufs_i'] <= -14 and audio_qc['dbtp'] <= -1):
+            raise ValueError(f'decoded full-length audio failed: {audio_qc}')
+        result.update(status="NATIVE_1080_COMPATIBILITY_ENCODE_QA_PENDING" if audio_qc else "SEGMENT_ENCODE_ONLY", compatibility_encode_only=True, audio_kbps_requested=320, decoded_audio=audio_qc, formula_intervals=formula_program(fps,growth),
+                      formula='4 genuine PDF-LaTeX → SVG → Manim Cairo alpha masks; timeline opacity composed locally',
+                      score='original 144 BPM oscillator synthesis; impact at completion of fourth extrusion',
+                      impact_frame=receipt['cue_frame'],score_sha256=receipt['score_sha256'])
     pending=out/'composite.pending.json'; pending.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
     target.replace(out/'preview.mp4'); pending.replace(out/'composite.json'); print(result,flush=True)
 
 
-def render(folder, archive, out, mobile_layout=False, stage_source=False, delivery_width=None, rec709=False):
+def render(folder, archive, out, mobile_layout=False, stage_source=False, delivery_width=None, rec709=False, native_assets=None):
     folder=Path(folder); out=Path(out); out.mkdir(parents=True,exist_ok=True)
     try:
         if stage_source:
             with tempfile.TemporaryDirectory(prefix='ep001-geometry-') as d:
                 local=Path(d); shutil.copyfile(folder/'report.json',local/'report.json'); shutil.copyfile(folder/'geometry.mkv',local/'geometry.mkv')
-                _render(local,archive,out,mobile_layout,True,delivery_width,rec709)
-        else: _render(folder,archive,out,mobile_layout,False,delivery_width,rec709)
+                _render(local,archive,out,mobile_layout,True,delivery_width,rec709,native_assets)
+        else: _render(folder,archive,out,mobile_layout,False,delivery_width,rec709,native_assets)
     finally:
         (out/'preview.pending.mp4').unlink(missing_ok=True)
         (out/'composite.pending.json').unlink(missing_ok=True)
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('--geometry',required=True); p.add_argument('--manim-zip',required=True); p.add_argument('--out',required=True)
+    p=argparse.ArgumentParser(); p.add_argument('--geometry',required=True); g=p.add_mutually_exclusive_group(required=True); g.add_argument('--manim-zip'); g.add_argument('--native-assets'); p.add_argument('--out',required=True)
     p.add_argument('--mobile-layout',action='store_true'); p.add_argument('--stage-source',action='store_true')
     p.add_argument('--delivery-width',type=int,choices=[1080]); p.add_argument('--rec709',action='store_true')
-    a=p.parse_args(); render(a.geometry,a.manim_zip,a.out,a.mobile_layout,a.stage_source,a.delivery_width,a.rec709)
+    a=p.parse_args(); render(a.geometry,a.manim_zip,a.out,a.mobile_layout,a.stage_source,a.delivery_width,a.rec709,a.native_assets)
