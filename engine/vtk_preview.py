@@ -44,6 +44,19 @@ def set_lines(poly,curves):
     poly.SetPoints(p); poly.SetLines(lines); poly.Modified()
 
 
+def native_window(w,h,box,cx,cy):
+    """Parallel camera on a subrectangle, at the *same* final pixel pitch.
+
+    VTK's window centre is in normalised camera units, positive up/right;
+    a positive value shifts the object origin negatively on that axis.
+    Coordinates of box are edge-based, from the top of the portrait.
+    """
+    x,y,r,b=box
+    if not 0<=x<r<=w or not 0<=y<b<=h: raise ValueError('invalid native viewport')
+    return (1-2*((1-cx)*w/2-x)/(r-x),
+            2*((1+cy)*h/2-y)/(b-y)-1,(b-y)/h)
+
+
 def transparent_scene(width,height,automatic_lights=False):
     """Create the common transparent offscreen VTK scene for episode previews."""
     renderer=vtk.vtkRenderer(); renderer.SetBackground(0,0,0); renderer.SetBackgroundAlpha(0)

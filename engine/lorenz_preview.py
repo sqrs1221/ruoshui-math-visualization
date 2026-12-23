@@ -13,26 +13,13 @@ from engine.lorenz import verify,DT,T
 from engine.lorenz_timeline import SHOTS,frame_state
 from engine.lorenz_graphics import LorenzGraphics
 from engine.score import make_score
-from engine.vtk_preview import actor,set_path,tube,transparent_scene
+from engine.vtk_preview import actor,set_path,tube,transparent_scene,native_window
 from engine.color_pipeline import LUT,MATRIX_FILTER,COLOR_ARGS,assert_metadata
 from engine.join_preview import check_video,check_audio
 
 
 def digest(path):
     with Path(path).open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
-
-
-def native_window(w,h,box,cx,cy):
-    """Parallel camera on a subrectangle, at the *same* final pixel pitch.
-
-    VTK's window centre is in normalised camera units, positive up/right;
-    a positive value shifts the object origin negatively on that axis.
-    Coordinates of box are edge-based, from the top of the portrait.
-    """
-    x,y,r,b=box
-    if not 0<=x<r<=w or not 0<=y<b<=h: raise ValueError('invalid native viewport')
-    return (1-2*((1-cx)*w/2-x)/(r-x),
-            2*((1+cy)*h/2-y)/(b-y)-1,(b-y)/h)
 
 
 def annotation(glb,probe,w):

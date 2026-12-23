@@ -7,7 +7,7 @@ from vtk.util.numpy_support import vtk_to_numpy
 from PIL import Image,ImageDraw,ImageFont
 from engine.fourier import verify,reconstruct
 from engine.vtk_preview import actor,set_lines,transparent_scene
-from engine.color_pipeline import encode_rgb709,MATRIX_FILTER,COLOR_ARGS
+from engine.color_pipeline import LUT,MATRIX_FILTER,COLOR_ARGS
 from engine.episode_formula import compile_layer
 from engine.fourier_story import SHOTS,DURATION,REVEAL,GAIN,state,chain_at,growing_trace,residual_vectors
 from engine.frame_checkpoint import digest
@@ -59,25 +59,38 @@ def layout(out,w,h,fps,backend,math):
     return layers,fades,formulas,boxes
 
 
-def render(width=540,fps=30,out='renders/EP050_fourier',glb=None,formula_backend='latex',score_preset='legacy',first=0,last=45):
+def render(width=540,fps=30,out='renders/EP050_fourier',glb=None,formula_backend='latex',score_preset='legacy',first=0,last=45,*,probe=None):
     if width not in (540,720,1080,2160) or fps not in (30,60) or not 0<=first<last<=DURATION or any(t*fps!=round(t*fps) for t in [first,last]):
         raise ValueError('invalid render specification or nonintegral interval')
+    if probe is not None and (width<1080 or fps!=60 or not glb or formula_backend!='manim' or score_preset!='kinetic'):
+        raise ValueError('native production uses verified GLB/probe, true TeX/Manim and original kinetic score')
     start=time.monotonic(); w,h=width,width*16//9; resolution=w/540; total=round((last-first)*fps)
     z,center,k,c,math=verify(); out=Path(out); out.mkdir(parents=True,exist_ok=True)
     target=out/'preview.mp4'; pending=out/'preview.pending.mp4'; pending.unlink(missing_ok=True); (out/'report.json').unlink(missing_ok=True)
     np.savez_compressed(out/'coefficients.npz',outline=z,center=center,frequencies=k,coefficients=c)
     layers,fades,formulas,text_boxes=layout(out,w,h,fps,formula_backend,math)
-    r,win=transparent_scene(w,h,automatic_lights=True)
+    # The VTK subfrustum samples linework at its final pixel pitch. No 1080p
+    # image is used as input, nor is any crop enlarged. Static type plates are
+    # cached, but each frame still advances the camera, phase and pen.
+    crop=(round(.072*w),round(.296*h),round(.808*w),round(.68*h)) if probe else (0,0,w,h)
+    l,t0,r0,b=crop; rw,rh=r0-l,b-t0
+    from engine.vtk_preview import native_window
+    cx,cy,pitch=native_window(w,h,crop,.12,0.)
+    r,win=transparent_scene(rw,rh,automatic_lights=True)
     polys=[vtk.vtkPolyData() for _ in range(5)]
     for p,col,thickness in zip(polys,[(.41,.60,.73),(.18,.47,.62),(1.,.69,.26),(.40,.98,.77),(1.,.72,.36)],[1.2,1.22,1.9,3.25,2.3]):
         r.AddActor(line_actor(p,col,thickness*resolution))
-    asset=None
+    asset=None; marker_meta=None; bead=None
     if glb: sph,asset=load_node(glb,radius=.047)
     else:
         sph=vtk.vtkSphereSource(); sph.SetRadius(.047); sph.SetThetaResolution(24); sph.SetPhiResolution(16)
+    if probe:
+        from engine.lorenz_preview import annotation
+        # Share the same hash-verified straight-alpha Cycles rendering as EP021.
+        bead,marker_meta=annotation(Path(glb),Path(probe),w)
     tip=actor(sph,(1.,.83,.40),.08); tip.GetProperty().SetAmbient(.38); r.AddActor(tip)
-    cam=r.GetActiveCamera(); cam.ParallelProjectionOn(); cam.SetWindowCenter(.12,0)
-    grab=vtk.vtkWindowToImageFilter(); grab.SetInput(win); grab.SetInputBufferTypeToRGBA(); grab.ReadFrontBufferOff()
+    cam=r.GetActiveCamera(); cam.ParallelProjectionOn(); cam.SetWindowCenter(cx,cy)
+    grab=vtk.vtkWindowToImageFilter(); grab.SetInput(win); grab.SetInputBufferTypeToRGBA(); grab.ReadFrontBufferOff(); grab.ShouldRerenderOff()
     circle=np.exp(2j*np.pi*np.linspace(0,1,97)); tt=np.linspace(0,1,len(z)+1)
     recon={m:reconstruct(tt,center,k,c,m) for m in math['terms']}; errors=residual_vectors(z,recon[64][:-1])
     original_xyz=xyz(np.r_[z,z[0]]); error_xyz=[xyz(pair) for pair in errors]
@@ -103,7 +116,11 @@ def render(width=540,fps=30,out='renders/EP050_fourier',glb=None,formula_backend
     af=f'atrim=start_sample={round(first*48000)}:end_sample={round(last*48000)},asetpts=PTS-STARTPTS'
     if score_preset=='legacy': af+=',volume=10.4dB'
     audio_bitrate='320k' if score_preset=='kinetic' else '192k'
-    enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','-','-i',str(score),'-filter_threads','1','-vf',MATRIX_FILTER,'-c:v','libx264','-threads','2','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',*COLOR_ARGS,'-af',af,'-c:a','aac','-b:a',audio_bitrate,'-movflags','+faststart',str(pending)],stdin=subprocess.PIPE)
+    enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(fps),'-i','-','-i',str(score),'-filter_threads','2' if probe else '1','-vf',MATRIX_FILTER,'-c:v','libx264','-threads','5' if probe else '2','-preset','ultrafast' if probe else 'veryfast','-crf','13' if probe else '15','-pix_fmt','yuv420p',*COLOR_ARGS,'-af',af,'-c:a','aac','-b:a',audio_bitrate,'-movflags','+faststart',str(pending)],stdin=subprocess.PIPE)
+    lut=LUT.tolist()*3
+    # Reuse translated static RGB plates only. Fill the native geometric patch
+    # anew each frame, including the backdrop, so no stale moving pixels remain.
+    coded=None; rows=[]; tip_pixels=[]; tips=[]; tilts=[]; shots=[]
     bounds=[]; tip_error=0.; max_trail_error=0.; previous=-1
     capture=sorted(set([round((a+.7)*fps) for a,*_ in SHOTS]+[0,round(36.98*fps),37*fps,round(last*fps)-1]))
     capture=[f for f in capture if round(first*fps)<=f<round(last*fps)]
@@ -123,19 +140,46 @@ def render(width=540,fps=30,out='renders/EP050_fourier',glb=None,formula_backend
                 if j in (1,2,3,4):
                     trail=growing_trace(recon[m],u,chain[-1]); max_trail_error=max(max_trail_error,abs(trail[-1]-independent)); set_lines(polys[3],[xyz(trail)])
                 tip.SetPosition(chain[-1].real,chain[-1].imag,.02)
-                tilt=.14+.085*np.sin(2*np.pi*t/45); focal=np.array([xmid,ymid,0.]); cam.SetFocalPoint(*focal); cam.SetPosition(*(focal+np.array([0.,-12*np.sin(tilt),12*np.cos(tilt)]))); cam.SetViewUp(0,1,0); cam.SetParallelScale(zoom)
+                tilt=.14+.085*np.sin(2*np.pi*t/45); focal=np.array([xmid,ymid,0.]); cam.SetFocalPoint(*focal); cam.SetPosition(*(focal+np.array([0.,-12*np.sin(tilt),12*np.cos(tilt)]))); cam.SetViewUp(0,1,0); cam.SetParallelScale(zoom*pitch)
                 r.ResetCameraClippingRange(); win.Render(); grab.Modified(); grab.Update()
-                rgba=vtk_to_numpy(grab.GetOutput().GetPointData().GetScalars()).reshape(h,w,4)[::-1]
-                box=Image.fromarray(rgba[:,:,3]).getbbox()
-                if not box or not (box[0]>=.08*w and box[2]<=.8*w and box[1]>=.305*h and box[3]<=.67*h):
-                    raise ValueError((f,box))
-                bounds.append(box); step=f-s[0]*fps; layer=layers[j]
-                if j in fades and step<len(fades[j][2]):
+                rgba=vtk_to_numpy(grab.GetOutput().GetPointData().GetScalars()).reshape(rh,rw,4)[::-1]
+                geom=Image.fromarray(rgba)
+                box=geom.getchannel('A').getbbox()
+                if not box or (probe and min(box[0],box[1],rw-box[2],rh-box[3])<=0):
+                    raise ValueError(f'clipped geometry at {f}: {box}')
+                if bead is not None:
+                    r.SetWorldPoint(float(chain[-1].real),float(chain[-1].imag),.02,1.)
+                    r.WorldToDisplay(); px,py,_=r.GetDisplayPoint()
+                    bx,by=round(px),round(rh-py)
+                    bx0,by0=bx-bead.width//2,by-bead.height//2
+                    if not 0<=bx0<=rw-bead.width or not 0<=by0<=rh-bead.height:
+                        raise ValueError(f'clipped marker at {f}')
+                    geom.alpha_composite(bead,(bx0,by0))
+                    box=geom.getchannel('A').getbbox()
+                    rows.append(f); tips.append(chain[-1]); tilts.append(tilt); shots.append(j)
+                    tip_pixels.append((px+l,rh-py+t0,bx+l,by+t0))
+                full_box=(box[0]+l,box[1]+t0,box[2]+l,box[3]+t0)
+                if not (.08*w<=full_box[0]<full_box[2]<=.8*w and .305*h<=full_box[1]<full_box[3]<=.67*h):
+                    raise ValueError((f,full_box))
+                bounds.append(full_box); step=f-s[0]*fps; layer=layers[j]
+                fading=j in fades and step<len(fades[j][2])
+                if fading:
                     base,pos,masks=fades[j]; layer=base.copy(); layer.alpha_composite(masks[step],pos)
-                im=layer.copy(); x0,y0,x1,y1=box; im.alpha_composite(Image.fromarray(np.ascontiguousarray(rgba[y0:y1,x0:x1])),(x0,y0))
-                im=im.convert('RGB')
-                if f in capture: im.save(out/f'frame_{f:04}.png')
-                enc.stdin.write(encode_rgb709(np.asarray(im)).tobytes()); previous=j
+                if probe:
+                    if j!=previous or fading or coded is None or (j in fades and step==len(fades[j][2])):
+                        coded=np.array(layer.convert('RGB').point(lut))
+                    tile=layer.crop(crop)
+                    tile.alpha_composite(geom)
+                    coded[t0:b,l:r0]=np.asarray(tile.convert('RGB').point(lut))
+                    if f in capture:
+                        ref=layer.copy(); ref.paste(tile,(l,t0)); ref.convert('RGB').save(out/f'frame_{f:04}.png')
+                    enc.stdin.write(memoryview(coded))
+                else:
+                    im=layer.copy(); im.alpha_composite(geom.crop(box),(full_box[0],full_box[1]))
+                    im=im.convert('RGB')
+                    if f in capture: im.save(out/f'frame_{f:04}.png')
+                    enc.stdin.write(im.point(lut).tobytes())
+                previous=j
                 if f%300==0: print(f'{f}/{DURATION*fps}',flush=True)
         finally:
             enc.stdin.close(); code=enc.wait(); win.Finalize()
@@ -144,6 +188,15 @@ def render(width=540,fps=30,out='renders/EP050_fourier',glb=None,formula_backend
         check_video(pending,w,fps,total); audio=check_audio(pending,round((last-first)*48000)); pending.replace(target)
     finally: pending.unlink(missing_ok=True)
     report={'status':'PREVIEW_ONLY','formula_backend':formula_backend,'score_preset':score_preset,'audio_bitrate':audio_bitrate,'score':score_meta,'audio':audio,'frames':len(bounds),'width':w,'height':h,'fps':fps,'duration':last-first,'source_interval':[first,last],'math':math,'tip_error':float(tip_error),'growing_trail_error':float(max_trail_error),'residual_gain':GAIN,'residual_indices':list(range(0,len(z),16)),'node_asset':asset,'formulas':formulas,'text_boxes':text_boxes,'reference_frames':capture,'alpha_extrema_xyxy':[np.min(bounds,axis=0).tolist(),np.max(bounds,axis=0).tolist()],'sha256':digest(target),'coefficients_sha256':digest(out/'coefficients.npz'),'elapsed_seconds':round(time.monotonic()-start,2)}
+    if probe:
+        positions=np.asarray(tip_pixels)
+        np.savez_compressed(out/'frame_geometry.npz',frame=rows,tip_complex=tips,tip_xy=positions[:,:2],
+                            bead_center_xy=positions[:,2:].astype(np.int32),alpha_bbox=bounds,tilt=tilts,shot=shots)
+        report.update(native_viewport_xyxy=list(crop),camera_xy=[xmid,ymid],camera_scale=zoom,
+                      frame_geometry_sha256=digest(out/'frame_geometry.npz'),blender_marker=marker_meta,
+                      marker_screen_pixels=bead.width,score_sha256=digest(score),
+                      geometry_backend='VTK native-pitch subfrustum, matched Sculta mesh plus Blender Cycles pen sprite',
+                      physical_phone='NOT_RUN',formal_art_review='NOT_RUN')
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n'); print(report,flush=True)
 
 
@@ -152,4 +205,5 @@ if __name__=='__main__':
     p.add_argument('--width',type=int,choices=[540,720,1080,2160],default=540); p.add_argument('--fps',type=int,choices=[30,60],default=30)
     p.add_argument('--out',default='renders/EP050_fourier'); p.add_argument('--glb',type=Path); p.add_argument('--start',type=float,default=0); p.add_argument('--end',type=float,default=45)
     p.add_argument('--formula-backend',choices=['latex','manim'],default='latex'); p.add_argument('--score-preset',choices=['legacy','kinetic'],default='legacy')
-    a=p.parse_args(); render(a.width,a.fps,a.out,a.glb,a.formula_backend,a.score_preset,a.start,a.end)
+    p.add_argument('--probe',type=Path,help='verified Blender rendering of the Sculta pen; use native production subfrustum')
+    a=p.parse_args(); render(a.width,a.fps,a.out,a.glb,a.formula_backend,a.score_preset,a.start,a.end,probe=a.probe)

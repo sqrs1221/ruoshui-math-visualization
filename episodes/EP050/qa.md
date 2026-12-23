@@ -1,3 +1,28 @@
+## M2.58 45 秒原生 4K60 工程版
+
+基于 `b38b09efe5afc67eff8d98b87a277472a52168cb`。原生 2160×3840、60 fps，45.000 秒、2700 帧完整渲染，用时 474.35 秒。复用已核实的数学轨迹、四条公式及原创母轨，不读取旧 1080p 视频作为图像输入。沿用原有 1080p 兼容版本，不覆盖。首轮终检在读取残差点时因系数路径与 PCM 局部变量重名中止；修正检查脚本后，从第一帧重验同一 SHA-256 的视频，未重渲或调低门槛。
+
+| 门禁 | 此轮实测 |
+|---|---|
+| 数学 | 独立将 1024 个采样点逐频直接求和，全部系数最大差约 $1.61×10^{-16}$，重算 2700 个画面笔尖；1/5/20/64 项的采样 RMS 递减，但不是逐点单调，也不是对连续轮廓的误差界。37 秒仅在抽取的采样点将残差矢量放大 32 倍。 |
+| 几何与合成 | VTK 原生像素节距子视口渲染，合成未缩放三维几何。共用相机算法另用真实全幅/子视口渲染比较 2231840 像素，透明度零差异。Sculta 球形网格运行于轨迹，Blender Cycles 实渲资产用于运动笔尖，不宣称全长画面由 Blender 渲染。 |
+| 公式和移动尺寸 | 4 条源公式实际 pdfLaTeX 编译，Manim 0.19.0 负责透明合成层；5 段稳定显示 3、4.6、5.6、22.6、7.6 秒。实际解码 2700 张 360×640 图，亮像素安全区越界 0 帧。不是实体手机试听观看。 |
+| 媒体与颜色 | H.264/yuv420p、BT.709、AAC-LC 48 kHz 双声道；2700 帧 PTS 在精确 1/60 秒网格上。11 张 BT.709 原生参考帧抽测，相对源图最大分量 MAE 0.035 码值。 |
+| 原创配乐 | 保留 144 BPM 项目原创音轨，无外采；对照画面第 2220 帧对应 PCM 第 1776000 样本，解码波形估计零采样偏移，小扬声器频带代理约 +22.39 dB。AAC 整片 -15.03 LUFS-I、-2.96 dBTP。 |
+| 回归、归档 | 106 项 Python 回归通过。MP4 为 60649489 字节，SHA-256 `f3aee8ee4969a81c7c13bfb58bbe6de4fc93ebaac5fba922ff6cba10c168d1be`，源及验证记录见 [M2.58 清单](manifest_m258.json)。 |
+| 未签收 | 该工程版达到原生全长 4K60 画幅，但无全长 Blender 接管、无损正式母版未归档，实体手机与正式 90 分艺术评审未执行，未发布抖音。 |
+
+复现（同一工具链及仓库根目录）：
+
+```sh
+python -m engine.sculta_smoke --out renders/sculta_smoke
+blender -b -t 5 --python-exit-code 1 -P engine/blender_probe.py -- renders/sculta_smoke/sphere.glb renders/sculta_smoke/probe.png
+python -m engine.fourier_preview --width 2160 --fps 60 --out renders/EP050_4k --glb renders/sculta_smoke/sphere.glb --probe renders/sculta_smoke/probe.png --formula-backend manim --score-preset kinetic
+python -m engine.qa_fourier_episode --video renders/EP050_4k/preview.mp4 --receipt renders/EP050_4k/report.json --score renders/EP050_4k/score.wav --out renders/EP050_4k/decoded
+```
+
+---
+
 # EP050 · M2.55 原生 1080p60 全片验收
 
 基于 `main 1915ad91cf1356d26a07037faef4334ddab2cbfe`。在本地可复现实验环境连续合成 0–45 秒新渲染，不从历史 540p 视频放大、插帧或剪接。几何是平面复向量链，由三维相机观看；Sculta 仅建模金色笔尖。没有把开放曲线当作封闭实体或把 VTK 全片称为 Blender 渲染。

@@ -512,3 +512,7 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.57 EP021 单集全长高清版
 
 45 秒原生 1080×1920/60 fps 有声兼容版，2700 连续帧，3 条真实 TeX/Manim 公式，沿用原创 144 BPM 母轨。原生像素节距的裁剪视口用于 VTK 轨迹；实际 Sculta 球体用于轨迹标记、Blender 实渲珠用于距离图。未混入历史 Blender 分段。移动尺寸解码代理与采样数值质检通过；不替代真机、完整 4K60 正式母版或艺术终审。见 [EP021 本轮 QA](../episodes/EP021/qa.md#m257-45-秒原生-1080p60-兼容版)。
+
+## M2.58 EP050 全长原生 4K60 工程版
+
+共享 M2.57 的原生像素节距子视口投影，保留既有 Fourier 计算与原创配乐。从几何和真实 TeX/Manim 图层重新渲染 45 秒、2700 帧；Sculta 球网格与 Blender 实渲笔尖用于同一运动。实测 4K 解码、移动尺寸、独立傅里叶和音画同步；不替代真机、正式母版留档和艺术终审。见 [本集 QA](../episodes/EP050/qa.md)。

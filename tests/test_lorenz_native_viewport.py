@@ -1,7 +1,7 @@
 """Projection invariants for cropping a parallel VTK camera at native pitch."""
 import unittest
 
-from engine.lorenz_preview import native_window
+from engine.vtk_preview import native_window
 
 
 class NativeViewportTests(unittest.TestCase):
