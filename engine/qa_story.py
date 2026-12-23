@@ -7,9 +7,19 @@ import numpy as np
 def digest(path):
     with Path(path).open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 
+def bright_mask(frame, threshold):
+    """Same as any(frame > threshold, axis=2), without three-plane reduction."""
+    if frame.ndim != 3 or frame.shape[2] != 3:
+        return np.any(frame > threshold, axis=2)
+    mask = frame[..., 0] > threshold
+    np.logical_or(mask, frame[..., 1] > threshold, out=mask)
+    np.logical_or(mask, frame[..., 2] > threshold, out=mask)
+    return mask
+
+
 def bright_bbox(frame):
     """Inclusive bounding box of RGB pixels with any channel above 75."""
-    mask=np.any(frame>75,axis=2)
+    mask=bright_mask(frame,75)
     ys=np.flatnonzero(mask.any(axis=1)); xs=np.flatnonzero(mask.any(axis=0))
     if not len(xs): raise ValueError('empty bright geometry band')
     return int(xs[0]),int(xs[-1]),int(ys[0]),int(ys[-1])

@@ -2,9 +2,10 @@
 import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from engine.qa_story import bright_mask
 
-def portrait_frames(video, out, *, frame_count, fps, holds, samples, chosen, formula_roi):
-    """Decode every native frame at 360px wide for the portrait layout proxy."""
+def portrait_frames(video, out, *, frame_count, fps, holds, samples, chosen, formula_roi, inspect_frame=None):
+    """Decode at actual 360px proxy; optionally inspect each zero-indexed RGB frame."""
     w, h = 360, 640
     command = ['ffmpeg', '-v', 'error', '-xerror', '-threads', '2', '-i', str(video),
                '-map','0:v:0','-an','-filter_threads','1','-vf','scale=360:640:flags=lanczos',
@@ -21,7 +22,9 @@ def portrait_frames(video, out, *, frame_count, fps, holds, samples, chosen, for
             if len(b) != w*h*3:
                 raise ValueError('truncated mobile-size image')
             rgb = np.frombuffer(b, np.uint8).reshape(h,w,3)
-            bright = rgb.max(2)>145
+            if inspect_frame is not None:
+                inspect_frame(count, rgb)
+            bright = bright_mask(rgb,145)
             unsafe += int(bright[:, :28].any() or bright[:, 289:].any()
                           or bright[:76].any() or bright[500:].any())
             roi = bright[y0:y1, x0:x1]

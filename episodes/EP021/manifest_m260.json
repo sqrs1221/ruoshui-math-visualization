@@ -1,0 +1,1044 @@
+{
+  "episode": "EP021",
+  "milestone": "M2.60",
+  "status": "NATIVE_4K_ENGINEERING_VERIFIED",
+  "base_commit": "0a8722ea7f8a03c1d0bb5aff6a06da1b6672d3f1",
+  "source_blobs": {
+    "engine/restore_lorenz_film.py": "e343cff95af44a60b6576104dc5e882ad233d319",
+    "engine/qa_lorenz_archive.py": "4779ca4307585b91fbef0492e40afa236a5032ce",
+    "engine/qa_story.py": "b0fb90ba54a53daadce46ff06762ce4c56004f3f",
+    "engine/qa_portrait.py": "8bad0f955f56d36e801bab5a5a6bf8c4f59cc3e4",
+    "episodes/EP021/formulas.tex": "99d768421ec33c313eb361a0498c2e1877e884d3"
+  },
+  "render": {
+    "episode": "EP021",
+    "edition": "historical VTK native engineering film",
+    "width": 2160,
+    "height": 3840,
+    "fps": 60,
+    "frames": 2700,
+    "duration": 45,
+    "source_interval": [
+      0,
+      45
+    ],
+    "sha256": "db522d299dedef77d11bcc2a53d72b308d545b05b22da53aba185fa4f02cce0e",
+    "trajectory_sha256": "ed3ec7e1a6982ff1a0a136c32d133d7a57a43dcffead9f0b071e720bad833437",
+    "score_sha256": "8f08241c8fea569d709eb0086d9bbe8a8da6ef4d1d7122b764f3d12d3fb6cf1b",
+    "archive_sha256": "4b99a7eb8a5003bd6a7bb3bd5d34bd02819b4b134826ccbd3932d87bfc527c30",
+    "restored_frames": 1260,
+    "new_frames": 1440,
+    "segments": [
+      {
+        "interval": [
+          0,
+          21
+        ],
+        "sha256": "5bf04aec7bdc628fd0229c2a35f6e88337d8144759bc53050c6bcf99a4ea1fbd"
+      },
+      {
+        "interval": [
+          21,
+          29
+        ],
+        "sha256": "b53188197b6748d9870048417b99fc0d64ffc0cb6088cdcb58929c48fa1fb782"
+      },
+      {
+        "interval": [
+          29,
+          37
+        ],
+        "sha256": "64ba58c7c793389fa87c1c1b526dcff45b62602420a073c0d8f0d0e7a9378e02"
+      },
+      {
+        "interval": [
+          37,
+          45
+        ],
+        "sha256": "12def0268b6397ce332d598e79f5877f853cf51e05b55b10226fcbe8f869a712"
+      }
+    ],
+    "lut_proof": {
+      "rgb_bytes_tested": 768,
+      "values_per_plane": 256,
+      "sha256": "b4eac8bbe92bf8ee98f5ab244d8a619a30aca9b0f2e176ce869b336b81586375",
+      "rendering_source_sha256": "5633aabb02a05b9f5e91caec92cb21498e7abf1bb72095e814ce8628d3f63946",
+      "rendering_source_git_blob": "b2236037b31bcec8dafebc4342c84d8c2b0162ff",
+      "archival_color_helper_sha256": "469e53ad45b286ea0ba3fcb4b8cb5b20da8d98fff26cd08d2238505c0489d45b",
+      "local_color_helper_sha256": "a09e00652fbe50f0fc71c1284fffd3d72332d8859c872addd17e73dae5910b9b"
+    },
+    "video_reencoded": false,
+    "continuous_audio_encoded_once": true,
+    "aac_target_kbps": 320,
+    "coded_video": {
+      "segments": [
+        {
+          "first": 0,
+          "stop": 1260,
+          "sha256": "5bf04aec7bdc628fd0229c2a35f6e88337d8144759bc53050c6bcf99a4ea1fbd"
+        },
+        {
+          "first": 1260,
+          "stop": 1740,
+          "sha256": "b53188197b6748d9870048417b99fc0d64ffc0cb6088cdcb58929c48fa1fb782"
+        },
+        {
+          "first": 1740,
+          "stop": 2220,
+          "sha256": "64ba58c7c793389fa87c1c1b526dcff45b62602420a073c0d8f0d0e7a9378e02"
+        },
+        {
+          "first": 2220,
+          "stop": 2700,
+          "sha256": "12def0268b6397ce332d598e79f5877f853cf51e05b55b10226fcbe8f869a712"
+        }
+      ],
+      "coded_pictures": 2700,
+      "vcl_digest": "1b88609bfd9f44320f8c6787ce8e52893f2a0d2daff51e9f14dad73a1b298340"
+    },
+    "avc_signature": {
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 2160,
+      "height": 3840,
+      "pix_fmt": "yuv420p",
+      "level": 52,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "extradata_hash": "SHA256:fd191c6d26e3c62509c372de6f6e4b7f0a9946bf42098b57d42f5569252e0df4"
+    },
+    "audio_timing": {
+      "start_pts": 0,
+      "duration_ts": 2160000,
+      "time_base": "1/48000",
+      "expected_pcm_samples": 2160000,
+      "scope": "muxed track timestamps; decoded AAC may contain tail padding"
+    },
+    "physical_mobile_playback": "NOT_RUN",
+    "formal_master": "NOT_RUN"
+  },
+  "media_bytes": 23335804,
+  "mobile": {
+    "checked_frames": 2700,
+    "unsafe_frames": 0,
+    "ink_threshold_max_rgb": 145,
+    "target": [
+      360,
+      640
+    ],
+    "formula_roi_xyxy": [
+      28,
+      132,
+      289,
+      190
+    ],
+    "formula_holds": [
+      {
+        "id": "F03",
+        "first": 0,
+        "stop": 180,
+        "seconds": 3.0,
+        "min_iou": 1.0,
+        "min_pixels": 697
+      },
+      {
+        "id": "F01",
+        "first": 180,
+        "stop": 540,
+        "seconds": 6.0,
+        "min_iou": 0.9947916666666666,
+        "min_pixels": 191
+      },
+      {
+        "id": "F02",
+        "first": 540,
+        "stop": 900,
+        "seconds": 6.0,
+        "min_iou": 0.9952718676122931,
+        "min_pixels": 422
+      },
+      {
+        "id": "F03",
+        "first": 900,
+        "stop": 2700,
+        "seconds": 30.0,
+        "min_iou": 0.9914163090128756,
+        "min_pixels": 695
+      }
+    ],
+    "formula_identity": [
+      {
+        "frame": 42,
+        "expected": "F03",
+        "template_ious": {
+          "F01": 0.02346368715083799,
+          "F02": 0.0044014084507042256,
+          "F03": 0.9159001314060446
+        }
+      },
+      {
+        "frame": 222,
+        "expected": "F01",
+        "template_ious": {
+          "F01": 0.8636363636363636,
+          "F02": 0.0015772870662460567,
+          "F03": 0.02145922746781116
+        }
+      },
+      {
+        "frame": 582,
+        "expected": "F02",
+        "template_ious": {
+          "F01": 0.0015625,
+          "F02": 0.9504504504504504,
+          "F03": 0.004244482173174873
+        }
+      },
+      {
+        "frame": 942,
+        "expected": "F03",
+        "template_ious": {
+          "F01": 0.02346368715083799,
+          "F02": 0.0044014084507042256,
+          "F03": 0.9159001314060446
+        }
+      }
+    ],
+    "boundaries": [
+      {
+        "frame": 180,
+        "authored": true,
+        "local_geometry_rgb_maes": [
+          0.2769375546145056,
+          1.6721296449064145,
+          0.168857357605089
+        ]
+      },
+      {
+        "frame": 300,
+        "authored": false,
+        "local_geometry_rgb_maes": [
+          0.30424633509932963,
+          0.5662004191949745,
+          0.36252421370388704
+        ]
+      },
+      {
+        "frame": 540,
+        "authored": true,
+        "local_geometry_rgb_maes": [
+          0.09412943714214132,
+          0.42698613479012754,
+          0.14316791630766224
+        ]
+      },
+      {
+        "frame": 900,
+        "authored": true,
+        "local_geometry_rgb_maes": [
+          0.178585614157302,
+          0.5289372857430934,
+          0.2692075015124017
+        ]
+      },
+      {
+        "frame": 1080,
+        "authored": false,
+        "local_geometry_rgb_maes": [
+          0.37924923768843916,
+          0.6258532084303409,
+          0.4270227990736158
+        ]
+      },
+      {
+        "frame": 1260,
+        "authored": false,
+        "local_geometry_rgb_maes": [
+          0.2388189212145655,
+          0.5233765360807103,
+          0.31258745959290424
+        ]
+      },
+      {
+        "frame": 1740,
+        "authored": false,
+        "local_geometry_rgb_maes": [
+          0.10474985792590148,
+          0.33343110475596865,
+          0.15800472969256998
+        ]
+      },
+      {
+        "frame": 1980,
+        "authored": true,
+        "local_geometry_rgb_maes": [
+          0.14743930533404218,
+          0.15014635159825723,
+          0.14924196593888064
+        ]
+      },
+      {
+        "frame": 2220,
+        "authored": false,
+        "local_geometry_rgb_maes": [
+          0.11760680000244429,
+          0.317946555696102,
+          0.16503816140839733
+        ]
+      },
+      {
+        "frame": 2520,
+        "authored": true,
+        "local_geometry_rgb_maes": [
+          0.22510036847604906,
+          0.22400655068531655,
+          0.11763735357201782
+        ]
+      }
+    ],
+    "all_frame_cursor": {
+      "frames": 2700,
+      "max_error_proxy_px": 0.7657227334439085,
+      "min_gold_pixel_rows": 31
+    },
+    "shot_text": [
+      {
+        "headline": {
+          "text": "微小差异，巨大分离",
+          "proxy_mask_iou": 0.9606299212598425
+        },
+        "subtitle": {
+          "text": "两条轨迹 · 初值相差十万分之一",
+          "proxy_mask_iou": 0.9043062200956937
+        },
+        "brand": {
+          "text": "三千弱水杂谈",
+          "proxy_mask_iou": 0.7083333333333334
+        }
+      },
+      {
+        "headline": {
+          "text": "确定的三条方程",
+          "proxy_mask_iou": 0.9671150971599403
+        },
+        "subtitle": {
+          "text": "同一规则 · 两组初值",
+          "proxy_mask_iou": 0.8976897689768977
+        },
+        "brand": {
+          "text": "三千弱水杂谈",
+          "proxy_mask_iou": 0.7083333333333334
+        }
+      },
+      {
+        "headline": {
+          "text": "吸引子的双翼",
+          "proxy_mask_iou": 0.9505962521294719
+        },
+        "subtitle": {
+          "text": "经典参数 · RK4 数值轨迹",
+          "proxy_mask_iou": 0.907103825136612
+        },
+        "brand": {
+          "text": "三千弱水杂谈",
+          "proxy_mask_iou": 0.7083333333333334
+        }
+      },
+      {
+        "headline": {
+          "text": "微扰如何被放大",
+          "proxy_mask_iou": 0.9844413012729845
+        },
+        "subtitle": {
+          "text": "模型时间与画面时间不同",
+          "proxy_mask_iou": 0.9373493975903614
+        },
+        "brand": {
+          "text": "三千弱水杂谈",
+          "proxy_mask_iou": 0.7083333333333334
+        }
+      },
+      {
+        "headline": {
+          "text": "确定性不等于可预测",
+          "proxy_mask_iou": 0.9791425260718424
+        },
+        "subtitle": {
+          "text": "距离曲线 · 非李雅普诺夫指数",
+          "proxy_mask_iou": 0.9094827586206896
+        },
+        "brand": {
+          "text": "三千弱水杂谈",
+          "proxy_mask_iou": 0.7152777777777778
+        }
+      },
+      {
+        "headline": {
+          "text": "混沌中的秩序",
+          "proxy_mask_iou": 0.9771615008156607
+        },
+        "subtitle": {
+          "text": "有限时间数值示意",
+          "proxy_mask_iou": 0.9344827586206896
+        },
+        "brand": {
+          "text": "三千弱水杂谈",
+          "proxy_mask_iou": 0.7152777777777778
+        }
+      }
+    ],
+    "cursor_checks": [
+      {
+        "frame": 42,
+        "trajectory_sample": 3987,
+        "expected_proxy_x": 179.58399999999997,
+        "observed_column": 179.32476809894445,
+        "rows": 32
+      },
+      {
+        "frame": 178,
+        "trajectory_sample": 4591,
+        "expected_proxy_x": 198.912,
+        "observed_column": 198.49939056242383,
+        "rows": 32
+      },
+      {
+        "frame": 179,
+        "trajectory_sample": 4596,
+        "expected_proxy_x": 199.072,
+        "observed_column": 198.59191274275074,
+        "rows": 32
+      },
+      {
+        "frame": 180,
+        "trajectory_sample": 0,
+        "expected_proxy_x": 52.0,
+        "observed_column": 51.68389283066822,
+        "rows": 32
+      },
+      {
+        "frame": 181,
+        "trajectory_sample": 2,
+        "expected_proxy_x": 52.064,
+        "observed_column": 51.67395855139209,
+        "rows": 32
+      },
+      {
+        "frame": 222,
+        "trajectory_sample": 93,
+        "expected_proxy_x": 54.976,
+        "observed_column": 54.5958030812821,
+        "rows": 32
+      },
+      {
+        "frame": 298,
+        "trajectory_sample": 262,
+        "expected_proxy_x": 60.38399999999999,
+        "observed_column": 60.01845308205732,
+        "rows": 32
+      },
+      {
+        "frame": 299,
+        "trajectory_sample": 264,
+        "expected_proxy_x": 60.448,
+        "observed_column": 60.021069475930126,
+        "rows": 32
+      },
+      {
+        "frame": 300,
+        "trajectory_sample": 267,
+        "expected_proxy_x": 60.544000000000004,
+        "observed_column": 60.021313672922254,
+        "rows": 32
+      },
+      {
+        "frame": 301,
+        "trajectory_sample": 269,
+        "expected_proxy_x": 60.608000000000004,
+        "observed_column": 60.4049955396967,
+        "rows": 32
+      },
+      {
+        "frame": 538,
+        "trajectory_sample": 796,
+        "expected_proxy_x": 77.472,
+        "observed_column": 77.0,
+        "rows": 32
+      },
+      {
+        "frame": 539,
+        "trajectory_sample": 798,
+        "expected_proxy_x": 77.536,
+        "observed_column": 77.0,
+        "rows": 32
+      },
+      {
+        "frame": 540,
+        "trajectory_sample": 800,
+        "expected_proxy_x": 77.60000000000001,
+        "observed_column": 77.03966721140989,
+        "rows": 32
+      },
+      {
+        "frame": 541,
+        "trajectory_sample": 803,
+        "expected_proxy_x": 77.696,
+        "observed_column": 77.03960544014348,
+        "rows": 32
+      },
+      {
+        "frame": 582,
+        "trajectory_sample": 940,
+        "expected_proxy_x": 82.08,
+        "observed_column": 81.86079354404842,
+        "rows": 32
+      },
+      {
+        "frame": 898,
+        "trajectory_sample": 1993,
+        "expected_proxy_x": 115.776,
+        "observed_column": 115.48869166905239,
+        "rows": 32
+      },
+      {
+        "frame": 899,
+        "trajectory_sample": 1997,
+        "expected_proxy_x": 115.904,
+        "observed_column": 115.48869166905239,
+        "rows": 32
+      },
+      {
+        "frame": 900,
+        "trajectory_sample": 2000,
+        "expected_proxy_x": 116.0,
+        "observed_column": 116.0,
+        "rows": 32
+      },
+      {
+        "frame": 901,
+        "trajectory_sample": 2003,
+        "expected_proxy_x": 116.096,
+        "observed_column": 116.0173865047606,
+        "rows": 32
+      },
+      {
+        "frame": 942,
+        "trajectory_sample": 2140,
+        "expected_proxy_x": 120.48,
+        "observed_column": 120.04129405576013,
+        "rows": 32
+      },
+      {
+        "frame": 1078,
+        "trajectory_sample": 2593,
+        "expected_proxy_x": 134.976,
+        "observed_column": 134.58870538092702,
+        "rows": 32
+      },
+      {
+        "frame": 1079,
+        "trajectory_sample": 2597,
+        "expected_proxy_x": 135.104,
+        "observed_column": 134.95450928381962,
+        "rows": 32
+      },
+      {
+        "frame": 1080,
+        "trajectory_sample": 2600,
+        "expected_proxy_x": 135.20000000000002,
+        "observed_column": 134.95485237653912,
+        "rows": 32
+      },
+      {
+        "frame": 1081,
+        "trajectory_sample": 2603,
+        "expected_proxy_x": 135.29600000000002,
+        "observed_column": 134.96336375488917,
+        "rows": 32
+      },
+      {
+        "frame": 1258,
+        "trajectory_sample": 3193,
+        "expected_proxy_x": 154.17600000000002,
+        "observed_column": 154.0,
+        "rows": 32
+      },
+      {
+        "frame": 1259,
+        "trajectory_sample": 3197,
+        "expected_proxy_x": 154.304,
+        "observed_column": 154.01876996805112,
+        "rows": 32
+      },
+      {
+        "frame": 1260,
+        "trajectory_sample": 3200,
+        "expected_proxy_x": 154.4,
+        "observed_column": 154.01953488372092,
+        "rows": 32
+      },
+      {
+        "frame": 1261,
+        "trajectory_sample": 3203,
+        "expected_proxy_x": 154.496,
+        "observed_column": 154.02252799136653,
+        "rows": 32
+      },
+      {
+        "frame": 1593,
+        "trajectory_sample": 4310,
+        "expected_proxy_x": 189.92,
+        "observed_column": 189.89835444881317,
+        "rows": 31
+      },
+      {
+        "frame": 1594,
+        "trajectory_sample": 4313,
+        "expected_proxy_x": 190.016,
+        "observed_column": 189.8821678821679,
+        "rows": 31
+      },
+      {
+        "frame": 1595,
+        "trajectory_sample": 4317,
+        "expected_proxy_x": 190.144,
+        "observed_column": 190.01837016574586,
+        "rows": 32
+      },
+      {
+        "frame": 1738,
+        "trajectory_sample": 4793,
+        "expected_proxy_x": 205.37599999999998,
+        "observed_column": 204.9802535023349,
+        "rows": 32
+      },
+      {
+        "frame": 1739,
+        "trajectory_sample": 4797,
+        "expected_proxy_x": 205.504,
+        "observed_column": 204.98140043763675,
+        "rows": 32
+      },
+      {
+        "frame": 1740,
+        "trajectory_sample": 4800,
+        "expected_proxy_x": 205.6,
+        "observed_column": 205.05649216208224,
+        "rows": 32
+      },
+      {
+        "frame": 1741,
+        "trajectory_sample": 4803,
+        "expected_proxy_x": 205.696,
+        "observed_column": 205.05627578078963,
+        "rows": 32
+      },
+      {
+        "frame": 1978,
+        "trajectory_sample": 5593,
+        "expected_proxy_x": 230.976,
+        "observed_column": 230.59423265779841,
+        "rows": 32
+      },
+      {
+        "frame": 1979,
+        "trajectory_sample": 5597,
+        "expected_proxy_x": 231.104,
+        "observed_column": 230.97977768849606,
+        "rows": 32
+      },
+      {
+        "frame": 1980,
+        "trajectory_sample": 5600,
+        "expected_proxy_x": 231.20000000000002,
+        "observed_column": 230.97977768849606,
+        "rows": 32
+      },
+      {
+        "frame": 1981,
+        "trajectory_sample": 5603,
+        "expected_proxy_x": 231.29600000000002,
+        "observed_column": 230.98335081279495,
+        "rows": 32
+      },
+      {
+        "frame": 2082,
+        "trajectory_sample": 5864,
+        "expected_proxy_x": 239.648,
+        "observed_column": 239.01960784313727,
+        "rows": 32
+      },
+      {
+        "frame": 2218,
+        "trajectory_sample": 6217,
+        "expected_proxy_x": 250.944,
+        "observed_column": 250.5892303604641,
+        "rows": 32
+      },
+      {
+        "frame": 2219,
+        "trajectory_sample": 6220,
+        "expected_proxy_x": 251.04,
+        "observed_column": 250.5892303604641,
+        "rows": 32
+      },
+      {
+        "frame": 2220,
+        "trajectory_sample": 6222,
+        "expected_proxy_x": 251.104,
+        "observed_column": 250.95507094062006,
+        "rows": 32
+      },
+      {
+        "frame": 2221,
+        "trajectory_sample": 6225,
+        "expected_proxy_x": 251.20000000000002,
+        "observed_column": 250.95502229215842,
+        "rows": 32
+      },
+      {
+        "frame": 2518,
+        "trajectory_sample": 6995,
+        "expected_proxy_x": 275.84,
+        "observed_column": 275.5070840513115,
+        "rows": 32
+      },
+      {
+        "frame": 2519,
+        "trajectory_sample": 6997,
+        "expected_proxy_x": 275.904,
+        "observed_column": 275.4986350371835,
+        "rows": 32
+      },
+      {
+        "frame": 2520,
+        "trajectory_sample": 7000,
+        "expected_proxy_x": 276.0,
+        "observed_column": 275.8207038273825,
+        "rows": 32
+      },
+      {
+        "frame": 2521,
+        "trajectory_sample": 7000,
+        "expected_proxy_x": 276.0,
+        "observed_column": 275.834312573443,
+        "rows": 32
+      },
+      {
+        "frame": 2699,
+        "trajectory_sample": 7000,
+        "expected_proxy_x": 276.0,
+        "observed_column": 275.8211444701052,
+        "rows": 32
+      }
+    ]
+  },
+  "math": {
+    "independent_local_advances": 14000,
+    "max_local_component_residual": 7.105427357601002e-15,
+    "initial": [
+      [
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.00001,
+        1.0,
+        1.0
+      ]
+    ],
+    "samples": 7001,
+    "sample_index": 4312,
+    "model_time": 21.56,
+    "rk4_adjacent": [
+      0.9838391236539683,
+      1.0251436401019747
+    ],
+    "dop853_adjacent": [
+      0.9886333266339417,
+      1.0304184930469775
+    ],
+    "max_prior_reference": 0.9886333266339417,
+    "cue_pcm_sample": 1275200,
+    "scope": "Numerical agreement on a 0.005 grid, not a continuous root or a Lyapunov exponent.",
+    "trajectory_sha256": "ed3ec7e1a6982ff1a0a136c32d133d7a57a43dcffead9f0b071e720bad833437"
+  },
+  "audio": {
+    "status": "PASS_DECODED_SCORE_CUE",
+    "decoded_loudness": {
+      "lufs_i": -14.72,
+      "dbtp": -2.38
+    },
+    "cue_frame": 1594,
+    "cue_pcm_sample": 1275200,
+    "source_first_frame": 0,
+    "local_cue_sample": 1275200,
+    "program_loudness_gate": "PASS",
+    "stereo": {
+      "pre_rms": 0.024735728539454188,
+      "post_rms": 0.3273451540032213,
+      "increase_db": 22.433624198164686
+    },
+    "small_speaker_proxy": {
+      "pre_rms": 0.018454921346908217,
+      "post_rms": 0.20786240718296528,
+      "increase_db": 21.033275075594446
+    },
+    "proxy_filter": "mono, highpass 180 Hz, lowpass 8 kHz",
+    "physical_phone": "NOT_RUN",
+    "scope": "Level, timing and band-limited proxy, not audience results.",
+    "outro": {
+      "pre_rms": 0.020827739665811498,
+      "post_rms": 0.26141262965620987,
+      "increase_db": 21.97368850497087,
+      "tail_rms": 0.0036547803730361955,
+      "tail_ratio": 0.013980886760684388,
+      "ending_sample": 2160000,
+      "excerpt_first_sample": 0
+    },
+    "outro_proxy": {
+      "pre_rms": 0.016306879677832505,
+      "post_rms": 0.18873563539168264,
+      "increase_db": 21.269660816498096,
+      "tail_rms": 0.0028893075689940986,
+      "tail_ratio": 0.015308754825223784,
+      "ending_sample": 2160000,
+      "excerpt_first_sample": 0
+    },
+    "track": {
+      "start_pts": 0,
+      "duration_ts": 2160000,
+      "time_base": "1/48000",
+      "expected_pcm_samples": 2160000,
+      "scope": "muxed track timestamps; decoded AAC may contain tail padding"
+    },
+    "source_sha256": "8f08241c8fea569d709eb0086d9bbe8a8da6ef4d1d7122b764f3d12d3fb6cf1b",
+    "min_per_second_channel_correlation": 0.9962860833841859,
+    "cue_waveform": {
+      "lag_samples": 0,
+      "lag_ms": 0.0,
+      "correlation": 0.9982780067117837,
+      "search_radius_samples": 960,
+      "maximum_allowed_abs_lag_samples": 48
+    },
+    "visual_cue": "distance plot cursor; no threshold caption"
+  },
+  "native_color_new_shots": {
+    "color-tail29-37": {
+      "status": "PASS_SAMPLED_ENCODED_COLOR",
+      "metadata": {
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709"
+      },
+      "reference_frames": [
+        {
+          "frame": 0,
+          "reference": "frame_1740.png",
+          "ycbcr_errors": [
+            {
+              "mae": 0.12890492380401233,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.11916184413580247,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.11905140817901234,
+              "p95": 1.0
+            }
+          ]
+        },
+        {
+          "frame": 282,
+          "reference": "frame_2022.png",
+          "ycbcr_errors": [
+            {
+              "mae": 0.10516131365740741,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.09837625385802469,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.09877507716049383,
+              "p95": 1.0
+            }
+          ]
+        },
+        {
+          "frame": 479,
+          "reference": "frame_2219.png",
+          "ycbcr_errors": [
+            {
+              "mae": 0.1367286361882716,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.12364969135802469,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.12632860725308642,
+              "p95": 1.0
+            }
+          ]
+        }
+      ],
+      "patch_test": "PASS_DISPLAY_REFERRED_COLOR_PATCHES",
+      "scope": "sampled decoded YCbCr against actual RGB reference; not calibrated display or linear-light rendering"
+    },
+    "color-tail37-45": {
+      "status": "PASS_SAMPLED_ENCODED_COLOR",
+      "metadata": {
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709"
+      },
+      "reference_frames": [
+        {
+          "frame": 0,
+          "reference": "frame_2220.png",
+          "ycbcr_errors": [
+            {
+              "mae": 0.13137864101080246,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.12224922839506173,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.1221262538580247,
+              "p95": 1.0
+            }
+          ]
+        },
+        {
+          "frame": 342,
+          "reference": "frame_2562.png",
+          "ycbcr_errors": [
+            {
+              "mae": 0.13989884741512346,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.13789592978395063,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.14400077160493827,
+              "p95": 1.0
+            }
+          ]
+        },
+        {
+          "frame": 479,
+          "reference": "frame_2699.png",
+          "ycbcr_errors": [
+            {
+              "mae": 0.16745587384259258,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.1537524112654321,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.16365210262345678,
+              "p95": 1.0
+            }
+          ]
+        }
+      ],
+      "patch_test": "PASS_DISPLAY_REFERRED_COLOR_PATCHES",
+      "scope": "sampled decoded YCbCr against actual RGB reference; not calibrated display or linear-light rendering"
+    },
+    "color-tail21-29": {
+      "status": "PASS_SAMPLED_ENCODED_COLOR",
+      "metadata": {
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709"
+      },
+      "reference_frames": [
+        {
+          "frame": 0,
+          "reference": "frame_1260.png",
+          "ycbcr_errors": [
+            {
+              "mae": 0.15093882619598764,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.13934124228395062,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.14261332947530864,
+              "p95": 1.0
+            }
+          ]
+        },
+        {
+          "frame": 479,
+          "reference": "frame_1739.png",
+          "ycbcr_errors": [
+            {
+              "mae": 0.1384400318287037,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.12493778935185185,
+              "p95": 1.0
+            },
+            {
+              "mae": 0.13028790509259258,
+              "p95": 1.0
+            }
+          ]
+        }
+      ],
+      "patch_test": "PASS_DISPLAY_REFERRED_COLOR_PATCHES",
+      "scope": "sampled decoded YCbCr against actual RGB reference; not calibrated display or linear-light rendering"
+    }
+  },
+  "bright_mask_benchmark": {
+    "native_refs": [
+      "frame_1080.png",
+      "frame_1259.png"
+    ],
+    "runs": 5,
+    "len": 10,
+    "timings": {
+      "previous": 0.7470991299999241,
+      "optimized": 0.26731899500009604
+    },
+    "speedup": 2.7947850469797544,
+    "matching_masks": true
+  },
+  "regressions": 125,
+  "full_decoded_comparison": {
+    "frames": 2700,
+    "pixel_format": "yuv420p",
+    "method": "MD5 per decoded frame, SHA-256 of ordered list",
+    "decoded_sequence_sha256": "69db6e2f767b5d367398d9ceaa5613c40e182dc5e238162f98579b47e23dc699",
+    "video_sha256": "db522d299dedef77d11bcc2a53d72b308d545b05b22da53aba185fa4f02cce0e"
+  },
+  "not_run": [
+    "lossless_formal_master",
+    "physical_phone",
+    "full_blender_animation",
+    "full_manim_composition",
+    "formal_art_jury",
+    "publication"
+  ]
+}
