@@ -11,3 +11,5 @@
 - 数学定义、证明及公式帧区间见 [math.md](math.md)；公式真源 [formulas.tex](formulas.tex)；实际分镜 [storyboard.md](storyboard.md)；证据 [qa.md](qa.md)；产物 [manifest.json](manifest.json)；发布 [publish.md](publish.md)。
 
 M2.62 新增 45 秒原生 1080p60 全程 Blender 几何兼容版。Mathematical Wonders 中文字幕、四条真实 LaTeX／Manim 公式与原创 144 BPM 音轨已实际合成；原生 4K60 工程版为另一版本，不冒称同一路 Blender 母版。详见[本轮验收清单](manifest_m262.json)。
+
+M2.64 完成 45 秒原生 2160×3840／60 fps 全程 Blender 工程版。继续保留旧 4K VTK 和独立 1080p Blender 版本；未签收为正式标杆。见 [本轮清单](manifest_m264.json)。

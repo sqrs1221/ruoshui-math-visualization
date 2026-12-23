@@ -537,3 +537,7 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.63 EP021 全程 Blender 原生 1080p60 兼容版
 
 固定历史 FFV1 和 BGRA 散列恢复 615 帧，沿用同一相机、采样、数值轨迹和 Blender 构建原生补渲余下 2085 帧；全片新增可核验 Sculta 图表探针，三条公式真实 Manim 淡入。新旧源层、PTS、字幕与原创 PCM 均单独核验。见 [成片验收](../episodes/EP021/qa.md#m263-全程-blender-原生-1080p60-兼容版)。
+
+## M2.64 EP001 全程 Blender 原生 4K60 工程全片
+
+保留既有 1080p Blender 与 4K VTK 版本。复用 Sculta、Blender、Manim 和 pdfLaTeX 管线，给原生 4K 几何、FFV1、公式及独立 QA 添加显式规格。新 4K 渲染按配置和原始 PNG 字节绑定；任何错误或替换帧均无法沿用原收据。全片见 [实际验收](../episodes/EP001/qa.md#m264-原生-4k60-全程-blender-工程版)。

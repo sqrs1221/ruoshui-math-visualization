@@ -51,6 +51,9 @@ def check(video, out, chromium, *, fps, frames, markers, native_width):
             if markers[0]==0:page.evaluate(seek,dict(f=1,fps=fps))
             for f in markers:
                 at=page.evaluate(seek,dict(f=f,fps=fps));name=f'chromium_mobile_{f:04}.png'
+                # requestVideoFrameCallback reports handoff, not completion of compositor paint.
+                # A large seek can otherwise capture the previous image despite correct mediaTime.
+                page.evaluate('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
                 png=page.screenshot(path=str(out/name),animations='disabled')
                 with Image.open(out/name) as im:
                     if im.size!=(360,640) or np.std(np.asarray(im.convert('RGB')))<5:raise ValueError('empty or wrong mobile screenshot')

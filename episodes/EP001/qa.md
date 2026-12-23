@@ -1,3 +1,28 @@
+# M2.64 原生 4K60 全程 Blender 工程版
+
+基线 `434c4a632d7213a80d08769f037566865ad228bc`。45.000 秒，原生 2160×3840、60 fps，2700 帧；没有 1080p 放大、补帧或 VTK 拼接。以旧 1080p 和 4K VTK 工程版为独立历史产物。
+
+| 门禁 | 已测 |
+|---|---|
+| 数学 | 整片 43,200 个四维顶点投影独算，最大分量差 3.89e-15；另在解码画面检验 115,153 个顶点与棱中点。 |
+| 原生几何 | Sculta 0.4.7 严格导出，Blender 4.3.2 Cycles 原生渲染 1,933 个不同几何状态；其余 767 帧只复用完全相同的几何与相机状态。FFV1 每帧与源 RGBA 对照，2,700 帧逐个 PTS 检核。渲染配置及每张源 PNG 受散列绑定。 |
+| 公式与移动画面 | 四条公式由 pdfLaTeX 实编，并从 SVG 由 Manim Cairo 按 4K 规格生成透明层。F04 分式横线在 984 帧移动解码的最暗列峰值为 214/255（门限 145）；2,700 帧移动尺寸高亮越界 0。Chromium 触屏竖屏试播并核对四条公式对应画面。 |
+| 原创音轨 | 144 BPM，沿用已核验 PCM 母轨；四维棱揭示重拍在第 588 帧（9.800 秒；48 kHz PCM 第 470,400 个样本）。成片响度 -15.03 LUFS-I，真峰 -2.75 dBTP。 |
+| 回归与限制 | 163 项本地回归通过。实体设备、人审艺术评分及正式发布签收均未执行，不计入正式标杆；成片及无损原件独立保存。 |
+
+[机器清单](manifest_m264.json) · MP4 SHA-256：`19d32ac22618db364e84ab377442340486ce17bf07e18318952cc54bdbc0cb79`。
+
+复现：
+
+    python -m engine.sculta_smoke --out renders/EP001_sculta
+    blender -b -t 8 --python-exit-code 1 -P engine/blender_full_episode.py -- renders/EP001_sculta/sphere.glb renders/EP001_4K_frames 0 2700 --native-width 2160
+    python -m engine.archive_tesseract_blender renders/EP001_4K_frames renders/EP001_4K_geometry --native-width 2160
+    python -m engine.tesseract_assets renders/EP001_4K_assets --width 2160
+    python -m engine.alpha_composite --geometry renders/EP001_4K_geometry --native-assets renders/EP001_4K_assets --out renders/EP001_4K_film --mobile-layout --rec709
+    python -m engine.qa_tesseract_compat --native-width 2160 --media renders/EP001_4K_film/preview.mp4 renders/EP001_4K_geometry/geometry.mkv renders/EP001_4K_assets renders/EP001_4K_qa
+
+---
+
 # M2.62 45 秒原生 1080p60 全程 Blender 兼容版
 
 以 GitHub main 316c5a503fc13ebefd1792291cb9fbbe58857579 开始。该版全程使用 Sculta 网格与 Blender Cycles 几何，不混入以前的 VTK 或 4K 工程帧；实际 1080×1920、60 fps、2700 帧、45.000 秒。

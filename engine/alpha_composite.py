@@ -43,6 +43,24 @@ def formula_program(fps, growth):
     return rows
 
 
+def verify_4k_transport(folder,report):
+    """Distinguish native Cycles input from the historical VTK release and 1080 assets."""
+    if (report.get('native_crop')!=[168,1112,1560,1512] or
+            'Blender Cycles' not in report.get('geometry_backend','') or
+            (report['width'],report['height'],report['fps'],report.get('alpha_mode'))!=(2160,3840,60,'straight')):
+        raise ValueError('4K composition requires the calibrated native Cycles geometry profile')
+    job=report.get('render_job_sha256','')
+    if len(job)!=64 or any(c not in '0123456789abcdef' for c in job):
+        raise ValueError('missing bound Cycles render job')
+    if digest(folder/'geometry-provenance.json')!=report.get('provenance_sha256'):
+        raise ValueError('4K frame provenance differs from the verified transport receipt')
+    stream=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+        '-show_entries','stream=codec_name,width,height,r_frame_rate,pix_fmt','-of','json',
+        str(folder/'geometry.mkv')]))['streams'][0]
+    if (stream['codec_name'],stream['width'],stream['height'],stream['r_frame_rate'],stream['pix_fmt'])!=('ffv1',2160,3840,'60/1','bgra'):
+        raise ValueError('4K geometry transport does not match the native FFV1 portrait profile')
+
+
 def _render(folder, archive, out, mobile_layout=False, stage_source=False, delivery_width=None, rec709=False, native_assets=None):
     cv2.setNumThreads(1)
     folder=Path(folder); out=Path(out); out.mkdir(parents=True,exist_ok=True)
@@ -74,9 +92,11 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
     formulas=[s.strip() for s in Path('episodes/EP001/formulas.tex').read_text().splitlines() if s.strip() and not s.lstrip().startswith('%')]
     if native_assets:
         from engine.tesseract_assets import load
-        if not mobile_layout or w!=1080 or fps!=60 or not rec709:
-            raise ValueError('native assets require mobile 1080p60 Rec.709 composition')
-        images,receipt=load(native_assets,formulas)
+        if not mobile_layout or w not in (1080,2160) or fps!=60 or not rec709:
+            raise ValueError('native assets require mobile-layout 1080p60/4K60 Rec.709 composition')
+        if w==2160:
+            verify_4k_transport(folder,report)
+        images,receipt=load(native_assets,formulas,w)
         eqs=[np.asarray(im,dtype=np.float32)/255 for im in images]
         records=receipt['formulas']
     else:
@@ -91,6 +111,9 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
         records[1].update(display_tex=layout,display_png_sha256=digest(png),display_backend='pdfLaTeX')
     masks=[]
     for eq in eqs:
+        if native_assets and w==2160:
+            masks.append(eq)  # Exactly the verified native mask, not a second interpolation.
+            continue
         eh,ew=eq.shape; scale=min(365*k/ew,(83 if mobile_layout else 57)*k/eh)
         masks.append(cv2.resize(eq,(round(ew*scale),round(eh*scale)),interpolation=cv2.INTER_AREA))
     yy,xx=np.ogrid[:h,:w]; cx=round(238*k)
@@ -191,10 +214,15 @@ def _render(folder, archive, out, mobile_layout=False, stage_source=False, deliv
         audio_qc=loudness(target) if first==0 and last==45 else None
         if audio_qc and not (-16 <= audio_qc['lufs_i'] <= -14 and audio_qc['dbtp'] <= -1):
             raise ValueError(f'decoded full-length audio failed: {audio_qc}')
-        result.update(status="NATIVE_1080_COMPATIBILITY_ENCODE_QA_PENDING" if audio_qc else "SEGMENT_ENCODE_ONLY", compatibility_encode_only=True, audio_kbps_requested=320, decoded_audio=audio_qc, formula_intervals=formula_program(fps,growth),
+        full_status=("NATIVE_4K_ENGINEERING_ENCODE_QA_PENDING" if w==2160 else "NATIVE_1080_COMPATIBILITY_ENCODE_QA_PENDING")
+        result.update(status=full_status if audio_qc else "SEGMENT_ENCODE_ONLY", compatibility_encode_only=(w==1080), audio_kbps_requested=320, decoded_audio=audio_qc, formula_intervals=formula_program(fps,growth),
                       formula='4 genuine PDF-LaTeX → SVG → Manim Cairo alpha masks; timeline opacity composed locally',
                       score='original 144 BPM oscillator synthesis; impact at completion of fourth extrusion',
                       impact_frame=receipt['cue_frame'],score_sha256=receipt['score_sha256'])
+        if w==2160:
+            result.update(native_formula_box=receipt['formula_box'],native_crop=report['native_crop'],
+                          render_job_sha256=report['render_job_sha256'],geometry_provenance_sha256=report['provenance_sha256'],
+                          formal_signoff='NOT_RUN')
     pending=out/'composite.pending.json'; pending.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
     target.replace(out/'preview.mp4'); pending.replace(out/'composite.json'); print(result,flush=True)
 
@@ -205,6 +233,8 @@ def render(folder, archive, out, mobile_layout=False, stage_source=False, delive
         if stage_source:
             with tempfile.TemporaryDirectory(prefix='ep001-geometry-') as d:
                 local=Path(d); shutil.copyfile(folder/'report.json',local/'report.json'); shutil.copyfile(folder/'geometry.mkv',local/'geometry.mkv')
+                if native_assets and (folder/'geometry-provenance.json').is_file():
+                    shutil.copyfile(folder/'geometry-provenance.json',local/'geometry-provenance.json')
                 _render(local,archive,out,mobile_layout,True,delivery_width,rec709,native_assets)
         else: _render(folder,archive,out,mobile_layout,False,delivery_width,rec709,native_assets)
     finally:

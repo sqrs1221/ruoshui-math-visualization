@@ -1,7 +1,8 @@
-"""Independent EP001 checks, on the 1080p Blender compatibility edition only."""
+"""Independent EP001 checks, on native 1080p and 2160p Blender engineering editions."""
 import argparse
 import json
 import math
+import re
 import subprocess
 from pathlib import Path
 
@@ -103,14 +104,116 @@ def projected_edge_colors(frame, rgb):
     return result
 
 
-def _source_proxy(geometry):
+def native_scale(width):
+    if width not in (1080, 2160):
+        raise ValueError('expected a native EP001 1080 or 2160 canvas')
+    return width//1080
+
+
+def independent_holds():
+    """Same camera phase and bit-identical projected visible geometry, not merely same bounding box."""
+    seen={}; sequence=[]
+    for f in range(2700):
+        coords,vis,_,_=analytic_frame(f)
+        t=f/60; u=(t-16)/26
+        phase=.1+.06*t if t<3 else 0. if t<16 else 1.1*u*u*(3-2*u) if t<42 else 1.1
+        key=(tuple(vis),coords[vis].astype('<f8').tobytes(),phase)
+        sequence.append(seen.setdefault(key,f))
+    return sequence
+
+
+def verify_profile(width,composition,render,provenance):
+    """Reject resized inputs, mixed source jobs and re-labelled exact holds."""
+    s=native_scale(width); h=1920*s
+    for report in (render,composition):
+        if (report.get('width'),report.get('height'),report.get('fps'),report.get('frames'),
+                report.get('source_interval'))!=(width,h,60,2700,[0,45]):
+            raise ValueError('incompatible geometry or composite profile')
+    crop=[84*s,556*s,780*s,756*s]
+    if (render.get('native_crop')!=crop or provenance.get('crop_native_xywh')!=crop
+            or not render.get('growth') or render.get('alpha_mode')!='straight'
+            or render.get('decoded_full_canvas_rgba_checks')!=2700 or render.get('decoded_pts_checks')!=2700
+            or composition.get('source_width')!=width or composition.get('source_height')!=h
+            or composition.get('downsample_premultiplied') is not False
+            or composition.get('transport_crop')!=[0,556*s,width,1312*s]):
+        raise ValueError('geometry is resized, clipped, or not independently archived')
+    if width==2160:
+        job=render.get('render_job_sha256')
+        if (not isinstance(job,str) or not re.fullmatch('[a-f0-9]{64}',job)
+                or provenance.get('render_job_sha256')!=job
+                or composition.get('render_job_sha256')!=job or composition.get('native_crop')!=crop
+                or composition.get('geometry_provenance_sha256')!=render.get('provenance_sha256')
+                or composition.get('native_formula_box')!=[1460,332]
+                or composition.get('status')!='NATIVE_4K_ENGINEERING_ENCODE_QA_PENDING'):
+            raise ValueError('4K job signature, archive evidence or native formula profile mismatch')
+    raw=provenance.get('frame_sources',[])
+    png=provenance.get('unique_png_sha256',{})
+    expected=independent_holds(); unique=set(expected)
+    if (len(raw)!=2700 or len(unique)!=1933 or set(png)!={str(i) for i in unique}
+            or any(not isinstance(v,str) or not re.fullmatch('[a-f0-9]{64}',v) for v in png.values())
+            or render.get('unique_states_rendered')!=1933 or render.get('reused_identical_geometry_frames')!=767):
+        raise ValueError('incomplete or unexpected cube source states')
+    for f,(row,src) in enumerate(zip(raw,expected)):
+        if (len(row)!=4 or row[:2]!=[f,src] or row[2:]!=raw[src][2:]
+                or any(not isinstance(d,str) or not re.fullmatch('[a-f0-9]{32}',d) for d in row[2:])):
+            raise ValueError(f'geometry hold or ordinal mismatch at {f}')
+    return dict(canvas=[width,h],crop_native_xywh=crop,verified_source_rows=len(raw),
+                unique_states=len(unique),exact_holds=2700-len(unique),
+                render_job_sha256=render.get('render_job_sha256'))
+
+
+def native_sample_audit(folder, frames):
+    """Check actual RGBA geometry before archive/encoding. Never a full media pass."""
+    from engine.frame_checkpoint import digest
+    jobpath=folder/'job.json'; job=json.loads(jobpath.read_text())
+    width=2160; height=3840; crop=[168,1112,1560,1512]; x0,y0,cw,ch=crop
+    if (job.get('native_canvas')!=[width,height] or job.get('crop_xywh')!=crop
+            or job.get('global_frames')!=[0,2700] or job.get('fps')!=60
+            or job.get('samples')!=4 or not job.get('transparent')):
+        raise ValueError('not the specified native 4K source job')
+    if not frames or len(set(frames))!=len(frames) or any(not 0<=f<2700 for f in frames):
+        raise ValueError('distinct global frames in [0,2700) required')
+    signature=digest(jobpath); holds=independent_holds(); measurements=[]
+    for f in frames:
+        src=holds[f]; path=folder/f'f{src:04}.png'
+        row=json.loads((folder/'receipts'/f'f{src:04}.json').read_text())
+        if row.get('frame')!=src or row.get('job_sha256')!=signature or row.get('png_sha256')!=digest(path):
+            raise ValueError(f'frame/job/file binding failed at {f}')
+        with Image.open(path) as im:
+            if im.size!=(cw,ch) or im.mode!='RGBA':raise ValueError(f'not a native frame at {f}')
+            alpha=im.getchannel('A'); box=alpha.getbbox()
+            if not box or not (0<box[0]<box[2]<cw and 0<box[1]<box[3]<ch):
+                raise ValueError(f'clipped native geometry at {f}')
+            if [box[0]+x0,box[1]+y0,box[2]+x0,box[3]+y0]!=row.get('alpha_bbox_xyxy'):
+                raise ValueError(f'alpha receipt differs at {f}')
+            probes=np.rint(projected_probes(f)*2-[x0,y0]).astype(int)
+            pixels=np.asarray(alpha)
+            strengths=[]
+            for x,y in probes:
+                if not 3<=x<cw-3 or not 3<=y<ch-3:raise ValueError(f'projected node/edge outside crop at {f}')
+                strengths.append(int(pixels[y-3:y+4,x-3:x+4].max()))
+            if min(strengths)<200:raise ValueError(f'native alpha does not cover analytic probes at {f}')
+            bg=Image.new('RGB',(width,height),(8,14,24));bg.paste(im,(x0,y0),alpha)
+            color=projected_edge_colors(f,np.asarray(bg.resize((360,640),Image.Resampling.LANCZOS)))
+        measurements.append(dict(frame=f,first_rendered_frame=src,checked_probes=len(probes),
+                                 minimum_peak_alpha=min(strengths),isolated_edge_color_hits_and_probes=color,
+                                 png_sha256=row['png_sha256']))
+    for label in ('fourth_axis','other_axes'):
+        hits,total=np.sum([a['isolated_edge_color_hits_and_probes'][label] for a in measurements],axis=0)
+        if total and hits<.95*total:raise ValueError(f'wrong projected edge colors: {label}, {hits}/{total}')
+    return dict(status='PASS_SELECTED_NATIVE_GEOMETRY_ONLY',render_job_sha256=signature,samples=measurements,
+                scope='Selected frames, not acceptance of other frames, composited typography, music or mobile playback.')
+
+
+def _source_proxy(geometry, width=1080):
+    s=native_scale(width)
     return subprocess.Popen(['ffmpeg','-v','error','-xerror','-threads','2','-i',str(geometry),
         '-map','0:v:0','-an','-filter_threads','1','-vf',
-        'alphaextract,crop=1080:756:0:556,scale=360:252:flags=area,format=gray',
+        f'alphaextract,crop={width}:{756*s}:0:{556*s},scale=360:252:flags=area,format=gray',
         '-fps_mode','passthrough','-pix_fmt','gray','-threads','1','-f','rawvideo','-'],stdout=subprocess.PIPE)
 
 
-def media_audit(video, geometry, assets, out):
+def media_audit(video, geometry, assets, out, width=1080):
     from engine.frame_checkpoint import digest
     from engine.join_preview import check_audio,check_video
     from engine.lorenz_score import loudness
@@ -122,11 +225,16 @@ def media_audit(video, geometry, assets, out):
     from engine.tesseract_assets import load,source_formulas
     import cv2
     out.mkdir(exist_ok=True,parents=True)
-    check_video(video,1080,60,2700)
+    scale_factor=native_scale(width); height=1920*scale_factor
+    check_video(video,width,60,2700)
     atrack=check_audio(video,2160000)
-    masks,receipt=load(assets,source_formulas())
+    masks,receipt=load(assets,source_formulas(),width=width)
     composition=json.loads((video.parent/'composite.json').read_text())
     render=json.loads((geometry.parent/'report.json').read_text())
+    provenance_path=geometry.parent/'geometry-provenance.json'
+    if digest(provenance_path)!=render.get('provenance_sha256'):
+        raise ValueError('geometry provenance file changed')
+    profile=verify_profile(width,composition,render,json.loads(provenance_path.read_text()))
     video_hash=digest(video); geom_hash=digest(geometry); score_hash=digest(assets/'score.wav')
     if (composition['output_sha256']!=video_hash or composition['geometry_sha256']!=geom_hash
             or render['geometry_sha256']!=geom_hash or composition['score_sha256']!=score_hash
@@ -134,7 +242,11 @@ def media_audit(video, geometry, assets, out):
         raise ValueError('compositor, geometry, formulas or music provenance mismatch')
     ref=pcm(assets/'score.wav',2); decoded=pcm(video,2)
     if len(ref)!=2160000 or receipt['cue_frame']!=588:raise ValueError('EP001 cue or duration changed')
+    if width==2160 and score_hash!='876f44de6daccfcfd7a29375ada658e279d0267af4b6a3cda2c379bf4f5db549':
+        raise ValueError('4K edition must retain the verified EP001 original score')
     audio=[dict(frame=f,**match_cue_waveform(ref,decoded,f*800,f*800)) for f in [45,588,960,1500,1920,2520,2640]]
+    if width==2160 and any(w['lag_samples'] for w in audio):
+        raise ValueError('EP001 4K score not sample-aligned at verification windows')
     # Cover the intervals between the independently searched cue windows, and
     # detect a swapped stereo pair, substituted second, unexpected gain or mute.
     second_correlations=[]; second_gain_db=[]
@@ -157,21 +269,21 @@ def media_audit(video, geometry, assets, out):
     holds=[(594,714,'F01'),(741,945,'F02'),(981,1485,'F03'),(1521,2505,'F04')]
     masks_native=[]; predicted_ink=[]
     for m in masks:
-        src=np.array(m); h,w=src.shape; scale=min(730/w,166/h)
+        src=np.array(m); h,w=src.shape; scale=min(730*scale_factor/w,166*scale_factor/h)
         mask=cv2.resize(src,(round(w*scale),round(h*scale)),interpolation=cv2.INTER_AREA)
-        h,w=mask.shape; x,y=476-w//2,384+(166-h)//2
-        patch=np.zeros((1920,1080),np.uint8); patch[y:y+h,x:x+w]=mask
+        h,w=mask.shape; x,y=476*scale_factor-w//2,384*scale_factor+(166*scale_factor-h)//2
+        patch=np.zeros((height,width),np.uint8); patch[y:y+h,x:x+w]=mask
         masks_native.append(cv2.resize(patch,(360,640),interpolation=cv2.INTER_AREA)[126:185,28:289])
         # Estimate cream glyph over dark field; apply sRGB → BT.709 before the
         # same 3:1 Lanczos pixel integration as the decoded proxy. Averaging
         # raw alpha and thresholding it is inaccurate for thin fraction bars.
-        srgb=(18+(246-18)*patch.astype(float)/255)/255
+        srgb=(18+(246-18)*np.arange(256,dtype=float)/255)/255
         linear=np.where(srgb<=.04045,srgb/12.92,((srgb+.055)/1.055)**2.4)
         code=np.where(linear<.018,4.5*linear,1.099*linear**.45-.099)
         raw=subprocess.check_output(['ffmpeg','-v','error','-filter_threads','1',
-            '-f','rawvideo','-pix_fmt','gray','-s','1080x1920','-i','-','-vf',
+            '-f','rawvideo','-pix_fmt','gray','-s',f'{width}x{height}','-i','-','-vf',
             'scale=360:640:flags=lanczos','-pix_fmt','gray','-frames:v','1',
-            '-threads','1','-f','rawvideo','-'],input=np.rint(255*code).astype(np.uint8).tobytes())
+            '-threads','1','-f','rawvideo','-'],input=np.rint(255*code).astype(np.uint8)[patch].tobytes())
         predicted_ink.append(np.frombuffer(raw,np.uint8).reshape(640,360)[126:185,28:289]>145)
     # Pixel-safe support, not merely a comparison against another delivery frame.
     # The true compositing box may hold fractional coverage; tolerate two proxy pixels.
@@ -192,7 +304,7 @@ def media_audit(video, geometry, assets, out):
     samples=[0,180,303,414,541,630,870,1260,1615,2400,2699]
     min_recall, max_void_rate, min_glyph, probes, alpha_count = 1.,0.,1.,0,0
     chosen=[0,180,303,414,630,870,1260,1615,2699]
-    with _source_proxy(geometry) as proc:
+    with _source_proxy(geometry,width) as proc:
         def inspect(f,rgb):
             nonlocal min_recall,max_void_rate,min_glyph,probes,alpha_count,formula_active_count,fraction_darkest
             raw=proc.stdout.read(360*252)
@@ -250,7 +362,7 @@ def media_audit(video, geometry, assets, out):
         if total<20 or good<.95*total:raise ValueError(f'wrong edge coordinate colors: {key}, {good}/{total}')
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(video),'-map','0:v:0',
         '-frames:v','1','-threads','1',str(out/'cover-native-frame0000.png')],check=True)
-    return dict(math=math_audit(),exact_video_pts_verified=2700,audio_track=atrack,
+    return dict(math=math_audit(),native_profile=profile,physical_handset='NOT_RUN',artistic_signoff='NOT_RUN',official_master_acceptance='NOT_RUN',exact_video_pts_verified=2700,audio_track=atrack,
         audio_correlation=audio,per_second_channel_windows=90,
         minimum_zero_lag_second_correlation=min(second_correlations),
         per_second_gain_db_range=[min(second_gain_db),max(second_gain_db)],cue_dynamics=cue,outro_dynamics=outro,loudness=levels,source_score_sha256=score_hash,
@@ -262,13 +374,24 @@ def media_audit(video, geometry, assets, out):
         f04_rule=dict(stable_frames=holds[3][1]-holds[3][0],interior_columns=int(length)-6,
                       min_decoded_column_brightness=fraction_darkest,required_minimum=145),
         minimum_glyph_reference_iou=min_glyph,portrait=portrait,video_sha256=video_hash,
-        geometry_sha256=geom_hash,scope='Engineering compatibility. Proxy, not physical handset, native 4K or artistic certification.')
+        geometry_sha256=geom_hash,scope='Native engineering encode; decoded at mobile size. No physical handset or artistic certification.')
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--media',nargs=4,type=Path,metavar=('MP4','RGBA','ASSETS','OUT'))
+    p.add_argument('--native-width',type=int,choices=(1080,2160),default=1080)
+    p.add_argument('--sample-input',type=Path)
+    p.add_argument('--sample-frames',type=int,nargs='+')
+    p.add_argument('--sample-report',type=Path)
     opt=p.parse_args()
+    if opt.sample_input is not None:
+        if opt.media or not opt.sample_frames or not opt.sample_report:
+            p.error('specify --sample-frames and --sample-report without --media')
+        result=native_sample_audit(opt.sample_input,opt.sample_frames)
+        opt.sample_report.write_text(json.dumps(result,indent=2)+'\n')
+        print(json.dumps(result,indent=2));p.exit()
+    if opt.sample_frames or opt.sample_report:p.error('--sample-input is required')
     if opt.media:
-        result=media_audit(*opt.media); (opt.media[-1]/'independent.json').write_text(json.dumps(result,indent=2))
+        result=media_audit(*opt.media,width=opt.native_width); (opt.media[-1]/'independent.json').write_text(json.dumps(result,indent=2))
     else:print(json.dumps(math_audit(),indent=2))
