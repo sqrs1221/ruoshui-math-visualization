@@ -3,6 +3,8 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from engine.frame_checkpoint import digest
 
@@ -81,10 +83,74 @@ def archive(root,out,part_frames=24,max_bytes=20*1024**2):
     return result
 
 
+
+def seal_recovery(root, archived, evidence):
+    """Package a verified archive's original job, receipt and BGRA witnesses.
+
+    Run after archive() has decoded/compared each volume. Recheck its recorded
+    byte hashes without rendering or re-encoding; the resulting entry can be
+    added to the episode manifest consumed by recover_lorenz_geometry.
+    """
+    from engine.recover_lorenz_geometry import read_evidence
+
+    root, archived, evidence = map(Path, (root, archived, evidence))
+    r = json.loads((root/'report.json').read_bytes())
+    a = json.loads((archived/'parts.json').read_bytes())
+    if (r['status'] != 'GEOMETRY_ONLY' or a['kind'] != 'FFV1_BGRA_PIXEL_EXACT'
+            or r['job_sha256'] != digest(root/'job.json')
+            or any(a[k] != r[k] for k in ('width', 'height', 'fps'))):
+        raise ValueError('archive is not bound to this sealed native job')
+    first, last = a['global_frames']
+    fps = a['fps']
+    if (not 0 <= first < last or a['frames'] != last-first
+            or [x['frame'] for x in r['frames']] != list(range(first,last))):
+        raise ValueError('archive coverage differs from the sealed native job')
+    cursor = first
+    for i, part in enumerate(a['parts'], 1):
+        name = f'geometry-{i:02}.mkv'
+        start, stop = part['global_frames']
+        src = archived / name
+        if (part['file'] != name or start != cursor or not start < stop <= last
+                or part['frames'] != stop-start or part['bytes'] != src.stat().st_size
+                or part['sha256'] != digest(src)):
+            raise ValueError('archived FFV1 volume hash, order or span differs')
+        cursor = stop
+    if cursor != last:
+        raise ValueError('archived FFV1 coverage has a gap')
+    evidence.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=evidence.parent, prefix='.seal-') as folder:
+        tmp = Path(folder)
+        pending = tmp/'evidence.zip'
+        with ZipFile(pending,'w') as z:
+            files = {'geometry/job.json':root/'job.json','geometry/report.json':root/'report.json',
+                     'source-alpha.md5':archived/'source-alpha.md5'}
+            for name,path in files.items():
+                info = ZipInfo(name)
+                info.compress_type = ZIP_DEFLATED
+                z.writestr(info,path.read_bytes())
+        entry = dict(status='PIXEL_EXACT_NATIVE_GEOMETRY_ARCHIVED',
+                     width=a['width'], height=a['height'], fps=fps, frames=a['frames'],
+                     source_interval=[first/fps,last/fps],
+                     evidence=dict(filename=evidence.name, bytes=pending.stat().st_size, sha256=digest(pending)),
+                     lossless_geometry=dict(parts=a['parts'], canonical_pixel_format='BGRA',
+                                            original_png_bytes_restored=False))
+        manifest = tmp/'manifest.json'
+        manifest.write_text(json.dumps({'check':entry}))
+        read_evidence(pending,'check',manifest)
+        if evidence.exists():
+            if digest(evidence) != entry['evidence']['sha256']:
+                raise ValueError('refusing to overwrite different recovery evidence')
+        else:
+            pending.replace(evidence)
+    return entry
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--geometry',required=True)
     p.add_argument('--out',required=True)
     p.add_argument('--part-frames',type=int,default=24)
+    p.add_argument('--seal-evidence',type=Path,help='seal an existing --out archive; no re-encoding')
     a=p.parse_args()
-    print(json.dumps(archive(a.geometry,a.out,a.part_frames),indent=2))
+    result=seal_recovery(a.geometry,a.out,a.seal_evidence) if a.seal_evidence else archive(a.geometry,a.out,a.part_frames)
+    print(json.dumps(result,indent=2))

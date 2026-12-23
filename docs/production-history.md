@@ -533,3 +533,7 @@ python -m engine.recover_archive episodes/EP008/manifest.json --groups native_4k
 ## M2.62 EP001 全程 Blender 原生 1080p60 兼容版
 
 保留既有 4K 工程版，复用真实四维计算和原生 Sculta 网格，输出统一 Blender Cycles 三维几何的 45 秒兼容版。对真正相同的静止状态只渲染一次，按独立验证的逐帧对应关系构建无损几何串；透明合成与 Rec.709 处理由既有共享入口执行。始末几何与公式、文字、原创音轨分别验证。[本轮清单](../episodes/EP001/manifest_m262.json)。
+
+## M2.63 EP021 全程 Blender 原生 1080p60 兼容版
+
+固定历史 FFV1 和 BGRA 散列恢复 615 帧，沿用同一相机、采样、数值轨迹和 Blender 构建原生补渲余下 2085 帧；全片新增可核验 Sculta 图表探针，三条公式真实 Manim 淡入。新旧源层、PTS、字幕与原创 PCM 均单独核验。见 [成片验收](../episodes/EP021/qa.md#m263-全程-blender-原生-1080p60-兼容版)。

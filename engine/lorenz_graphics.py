@@ -1,5 +1,6 @@
 """Shared EP021 display-referred formula, subtitle and distance graph composition."""
 import hashlib
+import json
 import math
 from functools import lru_cache
 from pathlib import Path
@@ -180,3 +181,26 @@ class LorenzGraphics:
         if self.strict:
             self.last_layout=ink_receipt(boxes,*self.size)
         return im
+
+
+def annotation(glb,probe,w):
+    def digest(path):
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    receipt=json.loads(probe.with_suffix('.json').read_text())
+    if (receipt['source_glb_sha256']!=digest(glb) or receipt['probe_png_sha256']!=digest(probe)
+            or receipt['backend']!='Cycles CPU'):
+        raise ValueError('Blender marker does not match the Sculta GLB')
+    with Image.open(probe) as im:
+        if im.mode!='RGBA' or not (box:=im.getchannel('A').getbbox()):
+            raise ValueError('empty or opaque-only probe source')
+        size=round(w/1080*16)
+        mark=im.crop(box).resize((size,size),Image.Resampling.LANCZOS)
+    return mark,receipt
+
+
+def place_graph_probe(image,bead,graphics,k,n,distance):
+    """Place the Sculta–Cycles node on the actual log-distance sample (not the plotted decimation)."""
+    gx,gy,gw,gh=graphics.graph_box; lo,hi=graphics.log_limits
+    mx,my=round(k*(gx+gw*n*DT/T)),round(k*(gy+gh*(hi-np.log10(distance[n]))/(hi-lo)))
+    image.alpha_composite(bead,(mx-bead.width//2,my-bead.height//2))
+    return [mx,my]

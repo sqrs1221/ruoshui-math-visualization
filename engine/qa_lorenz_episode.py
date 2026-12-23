@@ -67,8 +67,8 @@ def numeric_grid(path):
                   cue_pcm_sample=1594*800,scope='Numerical agreement on a 0.005 grid, not a continuous root or a Lyapunov exponent.')
 
 
-def geometry_grid(rows,d,viewport):
-    if list(viewport)!=[72,550,880,1204]:
+def geometry_grid(rows,d,viewport,*,cycles=False):
+    if list(viewport)!=([0,0,1080,1920] if cycles else [72,550,880,1204]):
         raise ValueError('unexpected native-pitch geometry viewport')
     safe=(87,231,864,1497); vx,vy,vr,vb=viewport
     min_viewport_margin=1920; min_type_separation=1920
@@ -110,7 +110,7 @@ def geometry_grid(rows,d,viewport):
                 graph_probe_outside_axes=0,overlap_frames=0)
 
 
-def audit(video,receipt,out):
+def audit(video,receipt,out,cycles_sources=None):
     r=json.loads(receipt.read_text()); base=receipt.parent
     if [r[k] for k in ('width','height','fps','frames')]!=[1080,1920,FPS,COUNT] or digest(video)!=r['sha256']:
         raise ValueError('video identity differs from 45s native render receipt')
@@ -121,7 +121,15 @@ def audit(video,receipt,out):
     if [row['frame'] for row in rows]!=list(range(COUNT)):
         raise ValueError('frame records not in global order')
     d,math=numeric_grid(traj)
-    geometry=geometry_grid(rows,d,r['render_identity']['native_pitch_viewport_xyxy'])
+    inspect=None
+    if cycles_sources:
+        from engine.qa_lorenz_blender_release import inspector, captions, formula_ids
+        if r['render_identity'].get('backend')!='Blender Cycles' or not r['render_identity'].get('sampled_threshold_caption'):
+            raise ValueError('not the full native Cycles sampled-cue edition')
+        geometry=geometry_grid(rows,d,[0,0,1080,1920],cycles=True)
+        inspect,geometry['decoded_source_binding']=inspector(cycles_sources,r,rows)
+    else:
+        geometry=geometry_grid(rows,d,r['render_identity']['native_pitch_viewport_xyxy'])
     check_video(video,1080,FPS,COUNT); audio=check_audio(video,RATE*45)
     expected=Path('episodes/EP021/formulas.tex').read_text().splitlines()
     if len(expected)!=3 or [s['tex'] for s in r['formulas']]!=expected:
@@ -134,7 +142,10 @@ def audit(video,receipt,out):
     out.mkdir(parents=True,exist_ok=True)
     portrait=portrait_frames(video,out,frame_count=COUNT,fps=FPS,holds=HOLDS,
                              chosen=CHOSEN,samples=sorted(set(CHOSEN+[179,180,539,540,899,900,1713,1714,2520])),
-                             formula_roi=(28,132,289,189))
+                             formula_roi=(28,132,289,189),inspect_frame=inspect)
+    if cycles_sources:
+        portrait['decoded_chinese']=captions(out)
+        portrait['decoded_formula_ids']=formula_ids(base,out,r['formulas'])
     f=r['formulas'][1]; w,h=f['display_size']; x,y=476-w//2,400
     with Image.open(base/'F02-manim.png') as im:
         parts=fraction_reference(np.asarray(im.resize((w,h),Image.Resampling.LANCZOS).getchannel('A'))>=155)
@@ -165,4 +176,5 @@ def audit(video,receipt,out):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('video','receipt','out'): p.add_argument('--'+key,type=Path,required=True)
-    a=p.parse_args(); print(json.dumps(audit(a.video,a.receipt,a.out),indent=2,ensure_ascii=False))
+    p.add_argument('--cycles-source',action='append',type=Path,help='repeat each authenticated geometry directory in global frame order for native Blender/Manim edition')
+    a=p.parse_args(); print(json.dumps(audit(a.video,a.receipt,a.out,a.cycles_source),indent=2,ensure_ascii=False))

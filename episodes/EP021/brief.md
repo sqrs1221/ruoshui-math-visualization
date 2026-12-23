@@ -9,3 +9,5 @@ Lorenz Attractor / 数学视觉奇观 · 三千弱水杂谈
 - 实际后端：4K 工程版使用 VTK、pdfLaTeX 与 FFmpeg，保持归档的原生静态公式风格；原有 1080p60 的 Manim 公式及 Sculta/Blender 读数珠、独立 Blender 分段不与该档案混剪。
 - 参考：[百集总纲](../../docs/master-plan.md)、[制作标准](../../docs/production-standard.md)。方程与数值方法见 math.md；本轮无额外外部媒体。
 - 关联 math.md、formulas.tex、storyboard.md、qa.md、manifest.json、publish.md。
+
+M2.63：新增 45 秒原生 1080p60 全程 Blender 几何版；从历史无损证据恢复 615 帧，补渲 2085 帧。现有 4K 工程版仍是独立版本。见 [清单](manifest_m263.json)。

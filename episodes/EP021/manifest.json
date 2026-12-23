@@ -4561,5 +4561,984 @@
     "physical_phone": "NOT_RUN",
     "formal_art_review": "NOT_RUN",
     "full1080_episode": "NOT_YET_VALIDATED"
+  },
+  "native_bodyA_m263": {
+    "status": "PIXEL_EXACT_NATIVE_GEOMETRY_ARCHIVED",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "frames": 345,
+    "source_interval": [
+      3.0,
+      8.75
+    ],
+    "evidence": {
+      "filename": "EP021-M263-bodyA-1080p60-evidence.zip",
+      "bytes": 31390,
+      "sha256": "d477a1a4c98a491f0ac7ac76693dedf46f799bb7265404d1748352b3fac6831d"
+    },
+    "lossless_geometry": {
+      "parts": [
+        {
+          "file": "geometry-01.mkv",
+          "bytes": 12525331,
+          "sha256": "d98f6c0e5bba3ccc5c20da01ab4061c6e2f9f9efbea2461cd57ca1054565ef9d",
+          "frames": 24,
+          "global_frames": [
+            180,
+            204
+          ]
+        },
+        {
+          "file": "geometry-02.mkv",
+          "bytes": 12817143,
+          "sha256": "388141f0ecda2e369e5aae44e77f9f770dd5035b9e8d7ba6b4fc3cad1a16559e",
+          "frames": 24,
+          "global_frames": [
+            204,
+            228
+          ]
+        },
+        {
+          "file": "geometry-03.mkv",
+          "bytes": 13017957,
+          "sha256": "a58e29e8ac14d58c20c779227bc7608288186c33b8731820b7317e6d62e1d016",
+          "frames": 24,
+          "global_frames": [
+            228,
+            252
+          ]
+        },
+        {
+          "file": "geometry-04.mkv",
+          "bytes": 13082861,
+          "sha256": "9e3d95427aca47e80ec28b943b9076a05be6c4a4ebb5a824a70afb9eae19e14c",
+          "frames": 24,
+          "global_frames": [
+            252,
+            276
+          ]
+        },
+        {
+          "file": "geometry-05.mkv",
+          "bytes": 13144524,
+          "sha256": "1a7f35e53ac9a55d0b7ca14427e2c9ed9603987d4309674b891f6c11980b8549",
+          "frames": 24,
+          "global_frames": [
+            276,
+            300
+          ]
+        },
+        {
+          "file": "geometry-06.mkv",
+          "bytes": 13194355,
+          "sha256": "88646c6208e13f00a5ef979959267190ac1f651b5936864d516e772ef35d9ae4",
+          "frames": 24,
+          "global_frames": [
+            300,
+            324
+          ]
+        },
+        {
+          "file": "geometry-07.mkv",
+          "bytes": 13233100,
+          "sha256": "2345d6f6b1c2ac8738162c893d8977769da45d75c5a5d80299e9f39d3f84379f",
+          "frames": 24,
+          "global_frames": [
+            324,
+            348
+          ]
+        },
+        {
+          "file": "geometry-08.mkv",
+          "bytes": 13258612,
+          "sha256": "7ed5476069c062c3954251288202590029264926be8a3b2d621aad3c32fd8a22",
+          "frames": 24,
+          "global_frames": [
+            348,
+            372
+          ]
+        },
+        {
+          "file": "geometry-09.mkv",
+          "bytes": 13181867,
+          "sha256": "c1f2e54fd36b598f03b3792ebe1221ac38053fe658c15f577a13d95f9b439a61",
+          "frames": 24,
+          "global_frames": [
+            372,
+            396
+          ]
+        },
+        {
+          "file": "geometry-10.mkv",
+          "bytes": 12951080,
+          "sha256": "67e1e413886d8a4261916598e90316feb8e02a122432719ef3b5c82bd30a6699",
+          "frames": 24,
+          "global_frames": [
+            396,
+            420
+          ]
+        },
+        {
+          "file": "geometry-11.mkv",
+          "bytes": 12913401,
+          "sha256": "bbafb72d238e041bd71a9885be5f0208028a7446de714b501d3bf1a9c363f037",
+          "frames": 24,
+          "global_frames": [
+            420,
+            444
+          ]
+        },
+        {
+          "file": "geometry-12.mkv",
+          "bytes": 12936936,
+          "sha256": "d14754867a373eaabe4baf486dba957606c28f7ce8ae1be4b2f2775d203a6d84",
+          "frames": 24,
+          "global_frames": [
+            444,
+            468
+          ]
+        },
+        {
+          "file": "geometry-13.mkv",
+          "bytes": 12953058,
+          "sha256": "923d9794c0db934ac171cd9268df9fe0b35a4f1dddd707288ac0b939169f794b",
+          "frames": 24,
+          "global_frames": [
+            468,
+            492
+          ]
+        },
+        {
+          "file": "geometry-14.mkv",
+          "bytes": 12975530,
+          "sha256": "b402a591e3adddf9ba1a4dea32dd5b945c8f127732a3c5261b486439f8c0f669",
+          "frames": 24,
+          "global_frames": [
+            492,
+            516
+          ]
+        },
+        {
+          "file": "geometry-15.mkv",
+          "bytes": 4869707,
+          "sha256": "1514b51466d1db61d015b7431d2041fbff82aeb6c258c545eb60ea8da92e8f85",
+          "frames": 9,
+          "global_frames": [
+            516,
+            525
+          ]
+        }
+      ],
+      "canonical_pixel_format": "BGRA",
+      "original_png_bytes_restored": false
+    },
+    "delivery_bundles": [
+      {
+        "filename": "EP021-M263-bodyA-1080p60-FFV1.zip",
+        "bytes": 187167594,
+        "sha256": "715091a9b3dbe77319fa61308cb20db1f5281eb837684db9f39f7db0624f9e28",
+        "global_frames": [
+          180,
+          525
+        ]
+      }
+    ]
+  },
+  "native_bodyB_m263": {
+    "status": "PIXEL_EXACT_NATIVE_GEOMETRY_ARCHIVED",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "frames": 840,
+    "source_interval": [
+      11.5,
+      25.5
+    ],
+    "evidence": {
+      "filename": "EP021-M263-bodyB-1080p60-evidence.zip",
+      "bytes": 73074,
+      "sha256": "70c148d21b64fd4a9fd6c79202a987f1e4d8887311f9cac30dd954a179312b8b"
+    },
+    "lossless_geometry": {
+      "parts": [
+        {
+          "file": "geometry-01.mkv",
+          "bytes": 13072303,
+          "sha256": "66d7efc8ed62ab4da3488171000436c4949d591dc59caea6e02fd788f5a0b81f",
+          "frames": 24,
+          "global_frames": [
+            690,
+            714
+          ]
+        },
+        {
+          "file": "geometry-02.mkv",
+          "bytes": 13074911,
+          "sha256": "be7717506183035e3962eafe098eebedaafa67345a4af12e1e0795109054df26",
+          "frames": 24,
+          "global_frames": [
+            714,
+            738
+          ]
+        },
+        {
+          "file": "geometry-03.mkv",
+          "bytes": 13083250,
+          "sha256": "0f1888e6960d1b9a7bd21221e04590ea7957ae51ab00af9e64e23b4d0cf0b6d1",
+          "frames": 24,
+          "global_frames": [
+            738,
+            762
+          ]
+        },
+        {
+          "file": "geometry-04.mkv",
+          "bytes": 13074746,
+          "sha256": "989fcfcb2ff01eae6a89f7c2156f29e0b46fa8409bd23699869d21ddc6949ac7",
+          "frames": 24,
+          "global_frames": [
+            762,
+            786
+          ]
+        },
+        {
+          "file": "geometry-05.mkv",
+          "bytes": 13063322,
+          "sha256": "7bb1e5de0a172d7e58195c2d90766e5f0f8e6020bdd1ff6ffebe681b0f3c356a",
+          "frames": 24,
+          "global_frames": [
+            786,
+            810
+          ]
+        },
+        {
+          "file": "geometry-06.mkv",
+          "bytes": 13051040,
+          "sha256": "46b0e4d6b2c5a14cc2c5a765e3443f1241266b354bb18d1e96f4cb36fef3a41c",
+          "frames": 24,
+          "global_frames": [
+            810,
+            834
+          ]
+        },
+        {
+          "file": "geometry-07.mkv",
+          "bytes": 13038388,
+          "sha256": "e6323c2d89310975ed8fc311fc9028a71bfd04be6db922e5247ca4b0e9a9837a",
+          "frames": 24,
+          "global_frames": [
+            834,
+            858
+          ]
+        },
+        {
+          "file": "geometry-08.mkv",
+          "bytes": 13026875,
+          "sha256": "516b78cb39977ea762595ecc374f0fc2360948e20746fa2c53264c11b390f8e0",
+          "frames": 24,
+          "global_frames": [
+            858,
+            882
+          ]
+        },
+        {
+          "file": "geometry-09.mkv",
+          "bytes": 13020612,
+          "sha256": "fc06c4fa3ed6cdc5d88c6e90a3aa4ee6d80a6a553db0b9ca4b687413303b9fdd",
+          "frames": 24,
+          "global_frames": [
+            882,
+            906
+          ]
+        },
+        {
+          "file": "geometry-10.mkv",
+          "bytes": 13005057,
+          "sha256": "f3fa3998546901ecd4b0d0de7cfa055c51b55da673782078384f1e62a7116c3c",
+          "frames": 24,
+          "global_frames": [
+            906,
+            930
+          ]
+        },
+        {
+          "file": "geometry-11.mkv",
+          "bytes": 12980920,
+          "sha256": "3dcb318d9464f6e654ceec430d701bb128142a3f0bace7d0687f89baab6512b9",
+          "frames": 24,
+          "global_frames": [
+            930,
+            954
+          ]
+        },
+        {
+          "file": "geometry-12.mkv",
+          "bytes": 12961678,
+          "sha256": "e52d420b8d9e612348c8a49ede673171b97ad43c75973c2a381c19ee1dd00c70",
+          "frames": 24,
+          "global_frames": [
+            954,
+            978
+          ]
+        },
+        {
+          "file": "geometry-13.mkv",
+          "bytes": 12947082,
+          "sha256": "9178d3683b84a3a3938312914c999b5d9b4ee354e8e12de298c9d7725c9a8970",
+          "frames": 24,
+          "global_frames": [
+            978,
+            1002
+          ]
+        },
+        {
+          "file": "geometry-14.mkv",
+          "bytes": 12952875,
+          "sha256": "e2b606dedff8dd2d91dca28bc5c8b0e27a2c81a02aeeb75b2a9f7f49933465ad",
+          "frames": 24,
+          "global_frames": [
+            1002,
+            1026
+          ]
+        },
+        {
+          "file": "geometry-15.mkv",
+          "bytes": 12951103,
+          "sha256": "d6321890134b33e10fd48668f1b22c8fe0182f77a4c2ce62b76893f7ac88ad78",
+          "frames": 24,
+          "global_frames": [
+            1026,
+            1050
+          ]
+        },
+        {
+          "file": "geometry-16.mkv",
+          "bytes": 12951243,
+          "sha256": "7ef237a8442b169db5148925523a1097de0f9f93562cfd5452848017397f9d71",
+          "frames": 24,
+          "global_frames": [
+            1050,
+            1074
+          ]
+        },
+        {
+          "file": "geometry-17.mkv",
+          "bytes": 12949030,
+          "sha256": "e60d8c46c1eaa61b68fabff175c7b53cc6b65f9289a94dfd4e3fbb75406a2c72",
+          "frames": 24,
+          "global_frames": [
+            1074,
+            1098
+          ]
+        },
+        {
+          "file": "geometry-18.mkv",
+          "bytes": 12990005,
+          "sha256": "7d90b78d2af032ec48b0a08495dceb514ab8b674a89b99754d11ce5509b76de9",
+          "frames": 24,
+          "global_frames": [
+            1098,
+            1122
+          ]
+        },
+        {
+          "file": "geometry-19.mkv",
+          "bytes": 12949147,
+          "sha256": "6fd970cf876ac5edd8ceebb2f8c1b7c28793d25658d3e1a685ada16345cf5f53",
+          "frames": 24,
+          "global_frames": [
+            1122,
+            1146
+          ]
+        },
+        {
+          "file": "geometry-20.mkv",
+          "bytes": 12991007,
+          "sha256": "4d2e1491164f4f6a921ecf3fb450e6140a9482f1c1b95a55fd205ae6b81b9189",
+          "frames": 24,
+          "global_frames": [
+            1146,
+            1170
+          ]
+        },
+        {
+          "file": "geometry-21.mkv",
+          "bytes": 12922457,
+          "sha256": "37de2d42fcc1d3c291ac9913cd8dab8329e1fc8e8bcab2903741030eda4e886b",
+          "frames": 24,
+          "global_frames": [
+            1170,
+            1194
+          ]
+        },
+        {
+          "file": "geometry-22.mkv",
+          "bytes": 12843197,
+          "sha256": "2b6630ba16d48c231d147da0f68bb3e6c988b3bf29582cf1e73f29691164894e",
+          "frames": 24,
+          "global_frames": [
+            1194,
+            1218
+          ]
+        },
+        {
+          "file": "geometry-23.mkv",
+          "bytes": 12672573,
+          "sha256": "fad154ef7315ea6c0f9f9aef060d2e7fc7f62e8c018095374749974ef701f717",
+          "frames": 24,
+          "global_frames": [
+            1218,
+            1242
+          ]
+        },
+        {
+          "file": "geometry-24.mkv",
+          "bytes": 12605231,
+          "sha256": "176154486884cdc35146723665320b3bece433667155574092d5b704656809e9",
+          "frames": 24,
+          "global_frames": [
+            1242,
+            1266
+          ]
+        },
+        {
+          "file": "geometry-25.mkv",
+          "bytes": 12428882,
+          "sha256": "19b54c3d82c840451a746aedb007351762c3cd59e949bfdf7c2ae7b4a36af226",
+          "frames": 24,
+          "global_frames": [
+            1266,
+            1290
+          ]
+        },
+        {
+          "file": "geometry-26.mkv",
+          "bytes": 12371058,
+          "sha256": "e52ced22b4c87a45abf6564ac6deb99b3024eb833cad609c4bd3be376c97db73",
+          "frames": 24,
+          "global_frames": [
+            1290,
+            1314
+          ]
+        },
+        {
+          "file": "geometry-27.mkv",
+          "bytes": 12366965,
+          "sha256": "4b920f7f5fc43bf1477a59a9394875772d546143b3863ea0e6792eb426659c20",
+          "frames": 24,
+          "global_frames": [
+            1314,
+            1338
+          ]
+        },
+        {
+          "file": "geometry-28.mkv",
+          "bytes": 12348023,
+          "sha256": "fa188051970673357602ed5a14be3307072584183a607d44458c39b5bda2a85b",
+          "frames": 24,
+          "global_frames": [
+            1338,
+            1362
+          ]
+        },
+        {
+          "file": "geometry-29.mkv",
+          "bytes": 12394786,
+          "sha256": "3d4a14637f1f82481a737a1169e6546c4f3b38f10e1bc332c14689c7afc7a363",
+          "frames": 24,
+          "global_frames": [
+            1362,
+            1386
+          ]
+        },
+        {
+          "file": "geometry-30.mkv",
+          "bytes": 12324156,
+          "sha256": "9d376b92c7991f4f36970f75a765702dc790e9ebd2ca18229b7bd9f375dc0af5",
+          "frames": 24,
+          "global_frames": [
+            1386,
+            1410
+          ]
+        },
+        {
+          "file": "geometry-31.mkv",
+          "bytes": 12283758,
+          "sha256": "fecc8f6165a980042fc6f05f3dc30115609a6add46ef685cd3e0e2106c7f4665",
+          "frames": 24,
+          "global_frames": [
+            1410,
+            1434
+          ]
+        },
+        {
+          "file": "geometry-32.mkv",
+          "bytes": 12170344,
+          "sha256": "7fd2710001f196b7c305eb27643d714a0f83f01c10baa0b122133f3e732c6cdc",
+          "frames": 24,
+          "global_frames": [
+            1434,
+            1458
+          ]
+        },
+        {
+          "file": "geometry-33.mkv",
+          "bytes": 12118636,
+          "sha256": "d5e4b63055a8cce9b384bf699a30454d6a5f1cd76b5077f5575378852d6aaf12",
+          "frames": 24,
+          "global_frames": [
+            1458,
+            1482
+          ]
+        },
+        {
+          "file": "geometry-34.mkv",
+          "bytes": 11969264,
+          "sha256": "7ca9e93edf24ba1e1cdf6b9c67b0560f7c6e87078f298d29ed33ad062a48f621",
+          "frames": 24,
+          "global_frames": [
+            1482,
+            1506
+          ]
+        },
+        {
+          "file": "geometry-35.mkv",
+          "bytes": 11893754,
+          "sha256": "f05dc55885d78a56988d7727216e1de69eacb0bd03d8178da780aecbb6a4a0af",
+          "frames": 24,
+          "global_frames": [
+            1506,
+            1530
+          ]
+        }
+      ],
+      "canonical_pixel_format": "BGRA",
+      "original_png_bytes_restored": false
+    },
+    "delivery_bundles": [
+      {
+        "filename": "EP021-M263-bodyB-1080p60-FFV1.zip",
+        "bytes": 445934124,
+        "sha256": "9e68a700b8f92dcd9fb7cdb79ab70505fe407226e3133eb35884e2048baf3586",
+        "global_frames": [
+          690,
+          1530
+        ]
+      }
+    ]
+  },
+  "native_bodyC_m263": {
+    "status": "PIXEL_EXACT_NATIVE_GEOMETRY_ARCHIVED",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "frames": 900,
+    "source_interval": [
+      28.0,
+      43.0
+    ],
+    "evidence": {
+      "filename": "EP021-M263-bodyC-1080p60-evidence.zip",
+      "bytes": 78627,
+      "sha256": "82468358273c3c3df0e280a1b98fb2e50a9ad0ec4e5c04f26930dd087d27260d"
+    },
+    "lossless_geometry": {
+      "parts": [
+        {
+          "file": "geometry-01.mkv",
+          "bytes": 11555092,
+          "sha256": "3bfa0c1cd9e248625f614ab1dcf1da73aa65b91fe90bc98b60d4f06ed47e0d0a",
+          "frames": 24,
+          "global_frames": [
+            1680,
+            1704
+          ]
+        },
+        {
+          "file": "geometry-02.mkv",
+          "bytes": 11492682,
+          "sha256": "b961ed664212fa4538b89ac01925f37baf2d01f4db8fa92eecc0631261e189c6",
+          "frames": 24,
+          "global_frames": [
+            1704,
+            1728
+          ]
+        },
+        {
+          "file": "geometry-03.mkv",
+          "bytes": 11373721,
+          "sha256": "68cec9a46c707c611b08c35d32453a62799e68389aa379cd52ce0562bc5e876f",
+          "frames": 24,
+          "global_frames": [
+            1728,
+            1752
+          ]
+        },
+        {
+          "file": "geometry-04.mkv",
+          "bytes": 11362358,
+          "sha256": "7ef9f89815da4762c327766c7720ef151dae98d7b54864bf365d1abdcf46eb23",
+          "frames": 24,
+          "global_frames": [
+            1752,
+            1776
+          ]
+        },
+        {
+          "file": "geometry-05.mkv",
+          "bytes": 11358087,
+          "sha256": "576fe4c89c1950c6baa11427bf1219856551e985b9d8bb401466ae8a9bda4b4e",
+          "frames": 24,
+          "global_frames": [
+            1776,
+            1800
+          ]
+        },
+        {
+          "file": "geometry-06.mkv",
+          "bytes": 11301543,
+          "sha256": "9e9359334ccb861b61e559a58ac9938f477abe1c1fe72e7b533fe0adfce9998a",
+          "frames": 24,
+          "global_frames": [
+            1800,
+            1824
+          ]
+        },
+        {
+          "file": "geometry-07.mkv",
+          "bytes": 11278201,
+          "sha256": "76da38f3813179082a2666862f9f2aac4315d393b214036d1af256254ccc899c",
+          "frames": 24,
+          "global_frames": [
+            1824,
+            1848
+          ]
+        },
+        {
+          "file": "geometry-08.mkv",
+          "bytes": 11263898,
+          "sha256": "899f8bf942aa3e764900f305881fdc8a0c416296d6b896ad8af5688af59ea122",
+          "frames": 24,
+          "global_frames": [
+            1848,
+            1872
+          ]
+        },
+        {
+          "file": "geometry-09.mkv",
+          "bytes": 11240886,
+          "sha256": "7dc7fc73b8496ee21a88927a8b23787a24472d7443f42b90c80b81146e5482f3",
+          "frames": 24,
+          "global_frames": [
+            1872,
+            1896
+          ]
+        },
+        {
+          "file": "geometry-10.mkv",
+          "bytes": 11179671,
+          "sha256": "503be61b7a4ee4a4886bb461d9152d9eec1b47ee0210d5aaa81c8caec53ae0fd",
+          "frames": 24,
+          "global_frames": [
+            1896,
+            1920
+          ]
+        },
+        {
+          "file": "geometry-11.mkv",
+          "bytes": 11191358,
+          "sha256": "009ae24c1dcaf594b435f3faf3a52e987a48fae18fd3e5087930393315bf2c1f",
+          "frames": 24,
+          "global_frames": [
+            1920,
+            1944
+          ]
+        },
+        {
+          "file": "geometry-12.mkv",
+          "bytes": 11119889,
+          "sha256": "0c88d8681e870ab8980b5f4c42680d1e26d2237d50dcab79a1f5f2428a261201",
+          "frames": 24,
+          "global_frames": [
+            1944,
+            1968
+          ]
+        },
+        {
+          "file": "geometry-13.mkv",
+          "bytes": 11033641,
+          "sha256": "e479121e88d431e572f32048b33b91e343a5030d640c9a518187520dd5cc69c1",
+          "frames": 24,
+          "global_frames": [
+            1968,
+            1992
+          ]
+        },
+        {
+          "file": "geometry-14.mkv",
+          "bytes": 11039837,
+          "sha256": "d9f008ab581b04e51dda6c35df0832c164ff666bcad7ed01f99fe43928592473",
+          "frames": 24,
+          "global_frames": [
+            1992,
+            2016
+          ]
+        },
+        {
+          "file": "geometry-15.mkv",
+          "bytes": 11007628,
+          "sha256": "1a01373b9905f97d71b7a78cf7d53c6c75f4f41108f4e654bcf8904990b04ea6",
+          "frames": 24,
+          "global_frames": [
+            2016,
+            2040
+          ]
+        },
+        {
+          "file": "geometry-16.mkv",
+          "bytes": 11031959,
+          "sha256": "413d360b0ca8e0b8e8bc7d8b62cd98c7742bc9dc537f007e26ff1c9a1e9d22d1",
+          "frames": 24,
+          "global_frames": [
+            2040,
+            2064
+          ]
+        },
+        {
+          "file": "geometry-17.mkv",
+          "bytes": 11077629,
+          "sha256": "6625de62047a68bbd0824e9a3868d46e371c9fddb165938964a46043913027e4",
+          "frames": 24,
+          "global_frames": [
+            2064,
+            2088
+          ]
+        },
+        {
+          "file": "geometry-18.mkv",
+          "bytes": 11154720,
+          "sha256": "3025b5a636b70fa16d1c77a4faa5e037a333f0b460d3116eeba96518bc76d043",
+          "frames": 24,
+          "global_frames": [
+            2088,
+            2112
+          ]
+        },
+        {
+          "file": "geometry-19.mkv",
+          "bytes": 11212577,
+          "sha256": "73eef9dbbba3425be8b3967d00c4d793fc763173e12b80686e80aca2ec14e534",
+          "frames": 24,
+          "global_frames": [
+            2112,
+            2136
+          ]
+        },
+        {
+          "file": "geometry-20.mkv",
+          "bytes": 11162303,
+          "sha256": "ef6979fe2cabf153458a6b80b995c440e162764e273c59ceaea56aeca3b5923d",
+          "frames": 24,
+          "global_frames": [
+            2136,
+            2160
+          ]
+        },
+        {
+          "file": "geometry-21.mkv",
+          "bytes": 11228728,
+          "sha256": "0ed070443e596a682d41d9fbb70975c3d43fa2fc96da53b01f93485a145b5e22",
+          "frames": 24,
+          "global_frames": [
+            2160,
+            2184
+          ]
+        },
+        {
+          "file": "geometry-22.mkv",
+          "bytes": 11207823,
+          "sha256": "b496b05567b7da8b2177caa5e8f19cfedbe7e55ddbc42d3ca14d974390508bb8",
+          "frames": 24,
+          "global_frames": [
+            2184,
+            2208
+          ]
+        },
+        {
+          "file": "geometry-23.mkv",
+          "bytes": 11251053,
+          "sha256": "3c7655da49f57af43b924f4657de542da7fd87c5bd7baee5c375ef43d6ae9225",
+          "frames": 24,
+          "global_frames": [
+            2208,
+            2232
+          ]
+        },
+        {
+          "file": "geometry-24.mkv",
+          "bytes": 11315057,
+          "sha256": "a980d9380f0025f2227f73306f77d1d3e21453c54b17bedb87b476b0d038ebcb",
+          "frames": 24,
+          "global_frames": [
+            2232,
+            2256
+          ]
+        },
+        {
+          "file": "geometry-25.mkv",
+          "bytes": 11397531,
+          "sha256": "2db2dbefd5ed859329c7dda7a3ce4ab60a47545d97fd83182cdc5470d0215cc7",
+          "frames": 24,
+          "global_frames": [
+            2256,
+            2280
+          ]
+        },
+        {
+          "file": "geometry-26.mkv",
+          "bytes": 11456404,
+          "sha256": "728ece56a0737932d6bdfc878601dac09b7f4aa990ef209c7070ac944a4ff36f",
+          "frames": 24,
+          "global_frames": [
+            2280,
+            2304
+          ]
+        },
+        {
+          "file": "geometry-27.mkv",
+          "bytes": 11440147,
+          "sha256": "e4dc0b15bc3064a14eb3050a32c7188b679e1f81e6ecae18f24290a651d3f24f",
+          "frames": 24,
+          "global_frames": [
+            2304,
+            2328
+          ]
+        },
+        {
+          "file": "geometry-28.mkv",
+          "bytes": 11514338,
+          "sha256": "4bf494d281ef421f5c7e24c36fb382532570f6624a1a0aae5099008f5308d6bd",
+          "frames": 24,
+          "global_frames": [
+            2328,
+            2352
+          ]
+        },
+        {
+          "file": "geometry-29.mkv",
+          "bytes": 11596564,
+          "sha256": "79afeb64a0e83fc31c6ad81f8fa2902519505417924438133e958cba2f1b016a",
+          "frames": 24,
+          "global_frames": [
+            2352,
+            2376
+          ]
+        },
+        {
+          "file": "geometry-30.mkv",
+          "bytes": 11690415,
+          "sha256": "a6a650bad809c13e3a4b866eeebbbf415bc7566154c71ae27d9cee961b8d4837",
+          "frames": 24,
+          "global_frames": [
+            2376,
+            2400
+          ]
+        },
+        {
+          "file": "geometry-31.mkv",
+          "bytes": 11676962,
+          "sha256": "63102d5d5e08d19851bf76d73588c08ef17ce9e073ccef58d40c4f7fe7198be8",
+          "frames": 24,
+          "global_frames": [
+            2400,
+            2424
+          ]
+        },
+        {
+          "file": "geometry-32.mkv",
+          "bytes": 11753606,
+          "sha256": "e73f50f4f7e6595542e4ab801dbfeaa852e41151b3c6fd9559a5f9c0c4500f84",
+          "frames": 24,
+          "global_frames": [
+            2424,
+            2448
+          ]
+        },
+        {
+          "file": "geometry-33.mkv",
+          "bytes": 11826388,
+          "sha256": "a5a0967e3450edb21735438448522f7be2a54567e4cfb9e1944071bf9d965a4e",
+          "frames": 24,
+          "global_frames": [
+            2448,
+            2472
+          ]
+        },
+        {
+          "file": "geometry-34.mkv",
+          "bytes": 11919783,
+          "sha256": "9ed119b1e5c158ab6c304b14e7e7647f0b285ab37eda7912fe94f45c94005bbd",
+          "frames": 24,
+          "global_frames": [
+            2472,
+            2496
+          ]
+        },
+        {
+          "file": "geometry-35.mkv",
+          "bytes": 12018034,
+          "sha256": "5ceb17c416ef90905707f239104b0c2194d27913619a57b654865e604d471410",
+          "frames": 24,
+          "global_frames": [
+            2496,
+            2520
+          ]
+        },
+        {
+          "file": "geometry-36.mkv",
+          "bytes": 12121119,
+          "sha256": "406d25a18cca4635dfe55ed68d8ee1cb8ac1a82cc6caf30af73d85beaad6426e",
+          "frames": 24,
+          "global_frames": [
+            2520,
+            2544
+          ]
+        },
+        {
+          "file": "geometry-37.mkv",
+          "bytes": 12184208,
+          "sha256": "f82b50e5c57c35b200a1c9cff345e19ff075326f168e85a761b8e075e1dfff85",
+          "frames": 24,
+          "global_frames": [
+            2544,
+            2568
+          ]
+        },
+        {
+          "file": "geometry-38.mkv",
+          "bytes": 6104256,
+          "sha256": "e4f095f7cac55c7902aad2b2d578e0f7ec0a99b5c1a13ba4746781e23cd40133",
+          "frames": 12,
+          "global_frames": [
+            2568,
+            2580
+          ]
+        }
+      ],
+      "canonical_pixel_format": "BGRA",
+      "original_png_bytes_restored": false
+    },
+    "delivery_bundles": [
+      {
+        "filename": "EP021-M263-bodyC-1080p60-FFV1.zip",
+        "bytes": 428233202,
+        "sha256": "16ad14031fc72599c912c901f7107c1414a36b4af60be788a90eaedd1cb861a1",
+        "global_frames": [
+          1680,
+          2580
+        ]
+      }
+    ]
   }
 }

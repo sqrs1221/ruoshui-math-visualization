@@ -7,11 +7,11 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from engine.color_pipeline import COLOR_ARGS, MATRIX_FILTER, encode_rgb709
+from engine.color_pipeline import COLOR_ARGS, MATRIX_FILTER, LUT
 from engine.frame_checkpoint import atomic_json
 from engine.join_preview import check_video, check_audio
 from engine.lorenz import DT, verify
-from engine.lorenz_graphics import FONT, LorenzGraphics
+from engine.lorenz_graphics import FONT, LorenzGraphics, annotation, place_graph_probe
 from engine.lorenz_timeline import frame_state
 from engine.score import make_score
 from engine.recover_lorenz_geometry import ORIGIN, read_evidence, pixel_md5_bgra
@@ -132,7 +132,14 @@ def geometry_spans(geometry, trajectory_hash, samples, video=False):
     return reference,sources,frame_items
 
 
-def compose(geometry, trajectory, out, video=False, formula_backend='latex',formula_motion='static',crf=18,score_preset='legacy',audio_tail=0):
+def validate_episode_inputs(w,h,fps,frames,job_identity,video,formula_backend,formula_motion,score_preset,audio_tail):
+    if (w,h,fps)!=(1080,1920,60) or frames!=list(range(2700)) or not job_identity:
+        raise ValueError('full EP021 requires a homogeneous native 1080x1920/60 Blender job set spanning all 2700 frames')
+    if not video or (formula_backend,formula_motion,score_preset,audio_tail)!=('manim','fade','kinetic',0):
+        raise ValueError('full EP021 requires video, real Manim FadeIn and untrimmed kinetic score')
+
+
+def compose(geometry, trajectory, out, video=False, formula_backend='latex',formula_motion='static',crf=18,score_preset='legacy',audio_tail=0,*,release_check=False,glb=None,probe=None):
     if type(crf) is not int or not 12<=crf<=18:
         raise ValueError('delivery CRF must be an integer between 12 and 18')
     if score_preset not in ('legacy','kinetic') or not 0<=audio_tail<=.25:
@@ -148,12 +155,20 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
             raise ValueError('trajectory does not match verified mathematical model')
     (w,h,fps,job_identity),sources,items=geometry_spans(roots,digest(trajectory),len(paths),video)
     frames=[r['frame'] for _,r,_,_ in items]
+    if release_check:
+        validate_episode_inputs(w,h,fps,frames,job_identity,video,formula_backend,formula_motion,score_preset,audio_tail)
+        if not glb or not probe:
+            raise ValueError('full EP021 requires a Sculta GLB and matching Blender probe')
+        bead,probe_receipt=annotation(Path(glb),Path(probe),w)
     start,end=frames[0]/fps,(frames[-1]+1)/fps
     out.mkdir(parents=True,exist_ok=True)
     (out/'report.json').unlink(missing_ok=True)
-    graphics=LorenzGraphics(w,out,dist,formula_backend,formula_motion,fps)
+    graphics=LorenzGraphics(w,out,dist,formula_backend,formula_motion,fps,sampled_label=release_check)
     reference_frames={frames[0],frames[len(frames)//2],frames[-1]}
+    if release_check:
+        reference_frames.update((525,540,552,564,689,1593,1594,1595,1713,1714))
     pending=out/'preview.pending.mp4'
+    rgb709_table=LUT.tolist()*3  # Pillow applies the same 256-entry 8-bit lookup to R, G and B.
     proc=None
     rows=[]
     try:
@@ -164,6 +179,11 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                 score,score_report=make_lorenz_score(out/'score.wav',dist)
             else:
                 score=make_score(out/'score.wav')
+            if release_check:
+                pinned=json.loads((Path(__file__).resolve().parents[1]/'episodes/EP021/manifest_m257.json').read_text())
+                if (digest(score)!=pinned['render_identity']['score_sha256'] or
+                    (score_report['cue_frame'],score_report['cue_pcm_sample'])!=(1594,1275200)):
+                    raise ValueError('full EP021 requires the exact prior 144 BPM PCM master and reveal cue')
             audio_filter=f'atrim=start_sample={frames[0]*48000//fps}:end_sample={(frames[-1]+1)*48000//fps},asetpts=PTS-STARTPTS'
             if score_preset=='legacy':
                 audio_filter+=',volume=10.4dB'
@@ -176,7 +196,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                 '-i',str(score),
                 '-filter_threads','1','-vf',MATRIX_FILTER,'-c:v','libx264','-threads','2',
                 '-preset','veryfast','-crf',str(crf),'-pix_fmt','yuv420p',*COLOR_ARGS,
-                '-af',audio_filter,'-c:a','aac','-b:a','192k','-movflags','+faststart',str(pending)],
+                '-af',audio_filter,'-c:a','aac','-b:a','320k' if release_check else '192k','-movflags','+faststart',str(pending)],
                 stdin=subprocess.PIPE)
         try:
             for root,record,use_border,expected_pixels in items:
@@ -198,6 +218,8 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                         clearance=border_clearance(bbox,record.get('render_border_pixels'),w,h)
                     image=graphics.compose(np.asarray(im),record['shot'],record['sample'],f)
                 row={'frame':f,'sample':record['sample'],'alpha_bbox':list(bbox),'geometry_sha256':actual_sha}
+                if release_check:
+                    row.update(shot=record['shot'],graph_probe_xy=place_graph_probe(image,bead,graphics,k,record['sample'],dist))
                 if graphics.last_layout is not None:
                     row['overlay_ink']=graphics.last_layout
                 if expected_pixels is not None:
@@ -208,7 +230,7 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
                     ref=out/f'frame_{f:04}.png'; image.save(ref)
                     row['composite_sha256']=digest(ref)
                 if proc:
-                    proc.stdin.write(encode_rgb709(np.asarray(image.convert('RGB'))).tobytes())
+                    proc.stdin.write(image.convert('RGB').point(rgb709_table).tobytes())
                 rows.append(row)
         finally:
             if proc:
@@ -239,6 +261,13 @@ def compose(geometry, trajectory, out, video=False, formula_backend='latex',form
             if score_preset=='kinetic':
                 identity['composite_sources']['engine/lorenz_score.py']=digest(root/'engine/lorenz_score.py')
                 result['score']=score_report
+            if release_check:
+                for key in ('engine/blender_probe.py','engine/sculta_smoke.py','episodes/EP001/vertex.sculta',
+                            'episodes/EP021/manifest_m257.json'):
+                    identity['composite_sources'][key]=digest(root/key)
+                identity.update(sampled_threshold_caption=True,aac_bitrate=320000,
+                                geometry_native_canvas_xyxy=[0,0,w,h],blender_graph_probe=probe_receipt)
+                result['status']='FULL_BLENDER_COMPATIBILITY_ENCODED_AWAITING_INDEPENDENT_QA'
             if audio_tail:
                 result['audio_tail_seconds']=audio_tail
             if formula_backend=='manim':
@@ -267,5 +296,8 @@ if __name__=='__main__':
     p.add_argument('--crf',type=int,choices=range(12,19),default=18)
     p.add_argument('--score-preset',choices=('legacy','kinetic'),default='legacy')
     p.add_argument('--audio-tail',type=float,default=0,help='Preview-only tail fade in seconds')
+    p.add_argument('--glb',type=Path,help='Sculta GLB for the sampled-distance node')
+    p.add_argument('--probe',type=Path,help='Blender RGBA probe with matching sibling JSON')
+    p.add_argument('--release-check',action='store_true',help='Require the complete native EP021 compatibility edition and pinned PCM master')
     a=p.parse_args()
-    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend,a.formula_motion,a.crf,a.score_preset,a.audio_tail)
+    compose(a.geometry,a.trajectory,a.out,a.video,a.formula_backend,a.formula_motion,a.crf,a.score_preset,a.audio_tail,release_check=a.release_check,glb=a.glb,probe=a.probe)

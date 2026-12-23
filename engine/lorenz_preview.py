@@ -11,7 +11,7 @@ import vtk
 from vtk.util.numpy_support import vtk_to_numpy
 from engine.lorenz import verify,DT,T
 from engine.lorenz_timeline import SHOTS,frame_state
-from engine.lorenz_graphics import LorenzGraphics
+from engine.lorenz_graphics import LorenzGraphics, annotation, place_graph_probe
 from engine.score import make_score
 from engine.vtk_preview import actor,set_path,tube,transparent_scene,native_window
 from engine.color_pipeline import LUT,MATRIX_FILTER,COLOR_ARGS,assert_metadata
@@ -20,19 +20,6 @@ from engine.join_preview import check_video,check_audio
 
 def digest(path):
     with Path(path).open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
-
-
-def annotation(glb,probe,w):
-    receipt=json.loads(probe.with_suffix('.json').read_text())
-    if (receipt['source_glb_sha256']!=digest(glb) or receipt['probe_png_sha256']!=digest(probe)
-            or receipt['backend']!='Cycles CPU'):
-        raise ValueError('Blender marker does not match the Sculta GLB')
-    with Image.open(probe) as im:
-        if im.mode!='RGBA' or not (box:=im.getchannel('A').getbbox()):
-            raise ValueError('empty or opaque-only probe source')
-        size=round(w/1080*16)
-        mark=im.crop(box).resize((size,size),Image.Resampling.LANCZOS)
-    return mark,receipt
 
 
 def render(width=540,fps=30,out='renders/EP021_lorenz',first=0,last=45,*,native=False,glb=None,probe=None):
@@ -111,9 +98,7 @@ def render(width=540,fps=30,out='renders/EP021_lorenz',first=0,last=45,*,native=
                 if native:
                     # This is a graph reading aid (not a third orbit). Its y-coordinate is the
                     # log of the actual current sample, not the decimated line's interpolation.
-                    gx,gy,gw,gh=graphics.graph_box; lo,hi=graphics.log_limits
-                    mx,my=round(k*(gx+gw*n*DT/T)),round(k*(gy+gh*(hi-np.log10(dist[n]))/(hi-lo)))
-                    im.alpha_composite(bead,(mx-bead.width//2,my-bead.height//2))
+                    mx,my=place_graph_probe(im,bead,graphics,k,n,dist)
                     row={'frame':f,'sample':n,'shot':j,'alpha_bbox':box,'graph_probe_xy':[mx,my],
                          'overlay_ink':graphics.last_layout}
                     rows.append(row)

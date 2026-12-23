@@ -89,3 +89,22 @@ class BorderClearanceTests(unittest.TestCase):
                             ((12,74,28,101),None)):
             with self.subTest(bbox=bbox,region=region), self.assertRaises(ValueError):
                 border_clearance(bbox,region,80,140)
+
+
+class FullBlenderCompatibilityTests(unittest.TestCase):
+    def test_full_clock_and_nonnegotiable_components(self):
+        from engine.compose_lorenz_blender import validate_episode_inputs as validate
+        settings=[1080,1920,60,list(range(2700)),{'backend':'Blender Cycles'},True,'manim','fade','kinetic',0]
+        validate(*settings)
+        for index,replacement in enumerate([540,960,30,list(range(2699)),None,False,'latex','static','legacy',.25]):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                candidate=list(settings); candidate[index]=replacement
+                validate(*candidate)
+
+    def test_pillow_encoder_transfer_matches_original_all_codes_each_channel(self):
+        import numpy as np
+        from PIL import Image
+        from engine.color_pipeline import LUT, encode_rgb709
+        codes=np.arange(256,dtype=np.uint8)
+        rgb=np.stack([codes,codes[::-1],np.roll(codes,97)],axis=1).reshape((16,16,3))
+        self.assertEqual(Image.fromarray(rgb).point(LUT.tolist()*3).tobytes(),encode_rgb709(rgb).tobytes())
