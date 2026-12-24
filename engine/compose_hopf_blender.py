@@ -7,7 +7,6 @@ publication requires all 2700 decoded frames and a matching final receipt.
 """
 import argparse
 import hashlib
-import io
 import json
 from pathlib import Path
 import subprocess
@@ -20,6 +19,7 @@ from engine.hopf_preview import SHOTS, markers_at
 from engine.color_pipeline import COLOR_ARGS, LUT, MATRIX_FILTER, assert_metadata
 from engine.episode_formula import compile_layer
 from engine.frame_checkpoint import atomic_json, digest
+from engine.native_plates import NativePlates
 from engine.hopf import verify, hopf
 from engine.join_preview import check_audio, check_video, video_info
 from engine.lorenz_score import make_cued_score
@@ -57,55 +57,11 @@ def validate_job(job):
             raise ValueError('geometry source changed: '+name)
 
 
-class Plates:
-    """Read atomic job-bound receipts; never mistake a visible PNG for a checkpoint."""
-    def __init__(self, folder, wait):
-        self.folder=Path(folder); self.wait=wait
-        self.job=json.loads((self.folder/'job.json').read_bytes())
-        validate_job(self.job)
-        self.identity=digest(self.folder/'job.json')
-        self.rows=[]; self.loaded={}
-
-    def refresh(self):
-        cp=json.loads((self.folder/'checkpoint.json').read_bytes())
-        rows=cp['records']
-        if cp['job_sha256']!=self.identity or rows[:len(self.rows)]!=self.rows:
-            raise ValueError('checkpoint identities changed')
-        for f,r in enumerate(rows[len(self.rows):],len(self.rows)):
-            if (r['frame'],r['shot'],r['model_time'],r['sample'],r['path'])!=(
-                    f,shot(f),f/FPS,f,f'geometry_{f:04}.png'):
-                raise ValueError('wrong frame state or path')
-        self.rows=rows
-
-    def load(self,f):
-        deadline=time.monotonic()+60*self.wait
-        while len(self.rows)<=f:
-            self.refresh()
-            if len(self.rows)>f: break
-            if time.monotonic()>=deadline: raise ValueError(f'frame {f} not committed')
-            time.sleep(2)
-        row=self.rows[f]; raw=(self.folder/row['path']).read_bytes()
-        h=hashlib.sha256(raw).hexdigest()
-        if h!=row['sha256']: raise ValueError(f'plate {f} hash mismatch')
-        with Image.open(io.BytesIO(raw)) as im:
-            if im.format!='PNG' or im.size!=(W,H) or im.mode!='RGBA' or raw[24:26]!=b'\x08\x06':
-                raise ValueError('not native RGBA8 geometry')
-            im.load(); im=im.copy()
-        box=im.getchannel('A').getbbox()
-        if not box or not (86<=box[0]<box[2]<=865 and 580<=box[1]<box[3]<=1321):
-            raise ValueError(f'geometry outside safe region: frame={f}, box={box}')
-        self.loaded[f]=h
-        return im,box
-
-    def seal(self):
-        path=self.folder/'report.json'; deadline=time.monotonic()+60*self.wait
-        while not path.exists() and time.monotonic()<deadline: time.sleep(1)
-        r=json.loads(path.read_bytes()); self.refresh()
-        if (r['job_sha256']!=self.identity or digest(self.folder/'job.json')!=self.identity or
-            not r['native'] or r['sculta_sha256']!=GLB or r['frames']!=self.rows or
-            self.loaded!={i:row['sha256'] for i,row in enumerate(self.rows)} or len(self.loaded)!=N):
-            raise ValueError('incomplete or changed geometry release')
-        return digest(path)
+class Plates(NativePlates):
+    """EP008 gate; the same durable PNG reader is also used by EP050."""
+    def __init__(self,folder,wait):
+        super().__init__(folder,wait,validate_job=validate_job,shot=shot,
+                         bounds=(86,580,865,1321),glb=GLB)
 
 
 def graphics(out):

@@ -1,3 +1,31 @@
+# EP050 · M2.66 原生 1080p60 全程 Blender 工程片
+
+基于 `28c81320ccd419effa33af81a3e911c8e1090e9d`。渲染 0–45 秒共 2700 帧，1080×1920、60 fps，无旧视频几何、无放大和插帧。使用 Blender 4.3.2 Cycles CPU，每帧 8 样本；开放圆线和折线从数学坐标直接建模，笔尖为 Sculta 0.4.7 严格导出的 GLB。公式、文字和背景是独立合成层。
+
+| 质量门 | 实测结果 |
+|---|---|
+| 数学 | 独立重建样条和近似等弧长采样，1024 个频率都以直接求和核对，验过各项数的 RMS、逐点非单调反例、圆链末端、描线闭合及 64 根残差线。修正“每个频率都转一圈”的说明。 |
+| 渲染与媒体 | 2700 张原生 RGBA8 几何帧逐帧解码、验散列、验版心；最终实测 H.264/yuv420p、BT.709、45.000 秒，2700 帧 PTS 精确为 1/60 秒网格。 |
+| 排版 | 4 条 LaTeX 均实际编译为 PDF，经 SVG 转换及 Manim Cairo 输出透明图层。核对解码后的公式、题名、说明、品牌及金色笔尖。 |
+| 移动画幅 | 本轮验证 360×640 解码画幅和本地 Chromium 触屏视口，非实体手机。结果及关键帧见证据包。 |
+| 声音 | 复用本集 144 BPM 原声 PCM，不重新作曲；第 37 秒画面第 2220 帧对应 48 kHz 原音第 1776000 采样。成片测得 -15.03 LUFS-I、-2.96 dBTP；音轨与亮点核验详见清单。 |
+| 测试与归档 | Python 回归 187 项通过。6 份无损原生几何分卷独立归档，不混入 Git。视频 SHA-256 `b99f20d1e5d831764dae74acbe9cdac06ec4607b8598ec2729e7670cf6487bbd`。 |
+| 未签收 | 本轮未做全 Blender 原生 4K 正式母版、实体手机和 90 分艺术终审，也未发布抖音。仍不计正式标杆。 |
+
+首轮终检在 F04 把透明度掩膜与解码亮度直接相比，误拒了细笔画。以同一背景、颜色传递和亮度判据修正比较基准后，用同一 MP4 从头复验，不修改成片或降低门槛；另核验长根号的横线。测量数据及复现所需的波形、几何和成片身份见 [M2.66 清单](manifest_m266.json)。在仓库根目录，用现有渲染工具链与已验 SHA-256 的本集 PCM 复现（不要合成替代曲）：
+
+```sh
+blender -b -t 6 --python-exit-code 1 -P engine/blender_fourier.py -- \
+  --glb renders/sculta_smoke/sphere.glb --out renders/EP050_blender_geometry
+python -m engine.compose_fourier_blender renders/EP050_blender_geometry renders/EP050_blender \
+  --audio /path/to/EP050-original-score.wav
+python -m engine.qa_fourier_blender renders/EP050_blender renders/EP050_blender_geometry \
+  renders/sculta_smoke/sphere.glb renders/EP050_blender_QA \
+  --score /path/to/EP050-original-score.wav --chromium /path/to/chromium-headless-shell
+```
+
+---
+
 ## M2.58 45 秒原生 4K60 工程版
 
 基于 `b38b09efe5afc67eff8d98b87a277472a52168cb`。原生 2160×3840、60 fps，45.000 秒、2700 帧完整渲染，用时 474.35 秒。复用已核实的数学轨迹、四条公式及原创母轨，不读取旧 1080p 视频作为图像输入。沿用原有 1080p 兼容版本，不覆盖。首轮终检在读取残差点时因系数路径与 PCM 局部变量重名中止；修正检查脚本后，从第一帧重验同一 SHA-256 的视频，未重渲或调低门槛。

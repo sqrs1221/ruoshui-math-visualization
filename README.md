@@ -18,7 +18,7 @@
 | EP008 | [45 秒原生 4K60 工程版与 1080p60 全程 Blender 版](episodes/EP008/qa.md) |
 | EP011 | [40 秒原生 4K60 工程全片、1080p60 兼容版与验收](episodes/EP011/qa.md) |
 | EP021 | [45 秒原生 4K60 工程版与 1080p60 全程 Blender 版](episodes/EP021/qa.md) |
-| EP050 | [45 秒原生 4K60 工程全片、1080p60 兼容版及质检](episodes/EP050/qa.md) |
+| EP050 | [45 秒原生 4K60 工程版与全程 Blender 1080p60 版](episodes/EP050/qa.md) |
 
 原生 4K60 全长工程版 **5/5**。表内为各集最新实测入口；历史分段和恢复记录见[研发与渲染历史](docs/production-history.md)。
 

@@ -4,20 +4,16 @@ from pathlib import Path
 import numpy as np
 import vtk
 from vtk.util.numpy_support import vtk_to_numpy
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image
 from engine.fourier import verify,reconstruct
 from engine.vtk_preview import actor,set_lines,transparent_scene
 from engine.color_pipeline import LUT,MATRIX_FILTER,COLOR_ARGS
-from engine.episode_formula import compile_layer
+from engine.fourier_layout import layout
 from engine.fourier_story import SHOTS,DURATION,REVEAL,GAIN,state,chain_at,growing_trace,residual_vectors
 from engine.frame_checkpoint import digest
 from engine.join_preview import check_audio,check_video
 from engine.sculta_asset import load_node
 from engine.score import make_score
-
-FONT='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
-FADE=.4
-
 
 def xyz(z):
     return np.column_stack((np.real(z),np.imag(z),np.zeros(len(z))))
@@ -27,36 +23,6 @@ def line_actor(poly,color,width):
     mapper=vtk.vtkPolyDataMapper(); mapper.SetInputData(poly); obj=vtk.vtkActor(); obj.SetMapper(mapper)
     p=obj.GetProperty(); p.SetColor(*color); p.SetLineWidth(width); p.LightingOff()
     return obj
-
-
-def layout(out,w,h,fps,backend,math):
-    k=w/540; eqs=[]; motion=[]; formulas=[]; boxes=[]
-    for i,source in enumerate(Path('episodes/EP050/formulas.tex').read_text().splitlines()):
-        eq,masks,record=compile_layer(source,source,out/f'F{i+1:02}.png',(359*k,89*k),backend,round(FADE*fps))
-        eqs.append(eq); motion.append(masks); formulas.append(record)
-    yy,xx=np.ogrid[:h,:w]; glow=np.exp(-(((xx-210*k)/(218*k))**2+((yy-458*k)/(278*k))**2))
-    warm=np.exp(-(((xx-384*k)/(125*k))**2+((yy-524*k)/(250*k))**2))
-    bg=Image.fromarray(np.stack([6+glow*11+warm*8,12+glow*20+warm*2,23+glow*27],-1).astype(np.uint8)).convert('RGBA')
-    layers=[]; fades={}
-    for j,(a,b,m,idx,title,caption) in enumerate(SHOTS):
-        layer=Image.new('RGBA',(w,h)); d=ImageDraw.Draw(layer)
-        for text,y,size,col in [('MATHEMATICAL WONDERS   /   050',122,13,(148,185,194)),
-                (title,152,28,(248,243,225)),(f'{m} 个旋转项   ·   离散误差 {math["rms_errors"][math["terms"].index(m)]:.5f}',648,18,(172,238,213)),
-                (caption,687,20,(225,233,237)),('三千弱水杂谈',730,16,(166,193,205))]:
-            pos=(round(238*k),round(y*k)); font=ImageFont.truetype(FONT,round(size*k))
-            while True:
-                box=d.textbbox(pos,text,font=font,anchor='mt')
-                if box[0]>=.08*w and box[2]<=.8*w: break
-                size-=1; font=ImageFont.truetype(FONT,round(size*k))
-            d.text(pos,text,font=font,anchor='mt',fill=col); boxes.append(list(box))
-        eq=eqs[idx]; pos=(round(238*k-eq.width/2),round(195*k))
-        if j and SHOTS[j-1][3]!=idx and motion[idx]:
-            fades[j]=(Image.alpha_composite(bg,layer),pos,motion[idx])
-        layer.alpha_composite(eq,pos)
-        x0,y0,x1,y1=layer.getbbox()
-        if not (.08*w<=x0<=x1<=.8*w and .12*h<=y0<=y1<=.78*h): raise ValueError((j,layer.getbbox()))
-        layers.append(Image.alpha_composite(bg,layer))
-    return layers,fades,formulas,boxes
 
 
 def render(width=540,fps=30,out='renders/EP050_fourier',glb=None,formula_backend='latex',score_preset='legacy',first=0,last=45,*,probe=None):
