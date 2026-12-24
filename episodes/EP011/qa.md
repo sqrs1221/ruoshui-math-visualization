@@ -1,3 +1,27 @@
+# M2.67 · EP011 原生 1080p60 Blender 三维工程片
+
+基于 `9e6ac33f1f804eea89cabd890aba6e89dbbe92bb`。本轮实渲 **40.000 秒、原生 1080×1920、60 fps、2400 帧**。三个三维镜头共有 540 帧，由 Blender 4.3.2 Cycles CPU 重新渲染（每帧 8 样本）；其余 1860 帧为原生绘制的参数平面、离散轨道与数值缩放。二维面板不称 Blender 三维渲染；旧 VTK 视频未用作输入。
+
+| 质量门 | 实测结果 |
+|---|---|
+| 数学 | 15–33 秒共 1080 个数值窗，每帧 672×672 个原生像素中心，共 487,710,720 个参数样本。用严格 `>4` 的模平方判据、C long double 递推及独立有向区间/高精度复核。筛查全片长双精度与 binary64 的步数或着色分歧，独立复核 33,594 个候选点，校正 1,294 处（289 处改判有限步是否已逃逸）。实际 882 处像素颜色变化。对两种精度结果都相同的点不宣称有逐像素证明。 |
+| 三维与 Sculta | 独立复算两块 193×193 高度网格；74,498 个网格顶点的首逃步数一致，Blender 存储顶点的高度误差上界为 3.77×10⁻⁶ 世界坐标单位。核对 540 帧相机与剪裁。复用 Sculta 0.4.7 严格导出的球体，Blender 实际导入渲染金色标记；实际几何入片溯源通过。高度和颜色是有限迭代的展示编码，不把未逃逸写成集合归属。 |
+| 公式和画幅 | 3 条 LaTeX 实编为 PDF，经矢量字形和 Manim Cairo 合成；修正版本回用相同 PDF、SVG 与稳态公式图层。全 2400 帧按 360×640 解码检查，零高亮越界；Chromium 触屏视口回读 9 个分镜。此项非实体手机验收。 |
+| 音画 | 仅复用原始 144 BPM 项目 PCM。第 33 秒（第 1980 帧）揭晓对应 48 kHz 原 PCM 第 1584000 个采样；六处波形对齐零采样偏移。成片 -15.02 LUFS-I、-3.05 dBTP。 |
+| 测试、归档 | 208 项 Python 单元测试通过；真实 PTS 逐帧核对。无损三维分卷、基础数值窗和精度校正材料独立于普通 Git 保存。 |
+| 未签收 | 未做实体手机、正式艺术终审、原生 4K 全 Blender 正式母版；未发抖音。工程片不计正式标杆。 |
+
+MP4 SHA-256：`7c53942ab29e79dde5f3b08608f3f3914eba812d7a33a348a501af92bf36ff6c`。详见 [M2.67 实测清单](manifest_m267.json)。从仓库根目录运行：准备 Sculta 严格导出球体及 Blender 探针，解压基础数值窗和验收包。校正清单哈希来自提交的实测清单，48 kHz PCM 使用本集原声。
+
+```sh
+blender -b -t 5 --python-exit-code 1 -P engine/blender_fractal_relief.py -- --glb assets/sphere.glb --probe assets/probe.png --out relief
+python -m engine.fractal_certified_cache base-panels precision/manifest.json --mode replay --manifest-sha256 b67d731f20f6611799fb862aa0be14c4099ed4a70ec9aea665d8e30e246e1806 --repaired repaired
+python -m engine.compose_fractal_blender relief out --glb assets/sphere.glb --probe assets/probe.png --audio score.wav --zoom-cache repaired --precision-manifest precision/manifest.json
+python -m engine.qa_fractal_blender --film out/preview.mp4 --geom relief --cache repaired/672-extended --probe assets/probe.png --glb assets/sphere.glb --score score.wav --out qa --intervals intervals672.json --chromium /path/to/chromium-headless-shell --base-cache base-panels/672-extended --manifest precision/manifest.json
+```
+
+---
+
 # M2.61 40 秒原生 4K60 工程全片
 
 基线 efa50347b1a76e16d6cd7c570e28e87e98c15f5d。实际渲染 **2160×3840、60 fps、40.000 秒、2400 帧**，无放大和插帧，既有 1080p60 兼容版不覆盖。见[本轮实测清单](manifest_m261.json)。

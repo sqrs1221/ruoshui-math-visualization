@@ -30,20 +30,20 @@ def sentinel_pixels(k):
 
 
 @lru_cache(None)
-def signature(size):
-    return {'extended':kernel()[1] if size==1344 else None, 'engine_sha256': hashlib.sha256(Path(fractal_zoom.__file__).read_bytes()).hexdigest(),
+def signature(size, extended=False):
+    return {'extended':kernel()[1] if (size==1344 or extended) else None, 'engine_sha256': hashlib.sha256(Path(fractal_zoom.__file__).read_bytes()).hexdigest(),
             'numpy':np.__version__, 'numba':numba.__version__, 'schema':2}
 
 
-def panel(j,size,cache=None):
+def panel(j,size,cache=None,*,extended=False):
     if size not in (672,1344) or not 0<=j<1080:
         raise ValueError('unsupported native field or time')
     c,span,n,dtype=native_window(j/1079)
-    wide=size==1344
+    wide=size==1344 or extended
     sent=sentinel_pixels(size//672)
     key=dict(frame=j+900,center=[c.real,c.imag],span=span,limit=n,precision='longdouble' if wide else dtype)
-    contract=dict(**key,pixel_size=size,signature=signature(size),xy=[list(pair) for pair in sent])
-    target=None if cache is None else Path(cache)/str(size)/f'{j:04}.panel'
+    contract=dict(**key,pixel_size=size,signature=signature(size,extended),xy=[list(pair) for pair in sent])
+    target=None if cache is None else Path(cache)/(f'{size}-extended' if extended and size!=1344 else str(size))/f'{j:04}.panel'
     if target is not None and target.is_file():
         with target.open('rb') as f:
             h=struct.unpack('<I',f.read(4))[0]
@@ -84,7 +84,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--size',type=int,choices=(672,1344),default=1344)
+    p.add_argument('--extended',action='store_true',help='use long-double iteration even on the 672px native field')
     a=p.parse_args()
     for i in range(1080):
-        panel(i,a.size,a.out)
+        panel(i,a.size,a.out,extended=a.extended)
         if i%60==0 or i==1079:print(f'native zoom fields: {i+1}/1080',flush=True)

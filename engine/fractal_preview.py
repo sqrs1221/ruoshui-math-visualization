@@ -5,32 +5,25 @@ import numpy as np
 import vtk
 from vtk.util.numpy_support import numpy_to_vtk,numpy_to_vtkIdTypeArray,vtk_to_numpy
 from PIL import Image,ImageDraw,ImageFont
-from engine.fractal import field,selftest
+from engine.fractal import selftest
+from engine.fractal_relief import RES,LIMIT,mesh_arrays
 from engine.latex import compile_formula
 from engine.score import make_score
 from engine.vtk_preview import transparent_scene
 
 W,H,FPS=540,960,30
-RES,LIMIT=193,256
 SHOTS=[(-.55+0j,3.25,'一条公式，藏着无限宇宙','整体视图 · 有限迭代256次'),(-.743643887+.131825904j,.06,'潜入边界','高度编码逃逸时间（示意）'),(-.743643887+.131825904j,.008,'边界还能继续放大','未逃逸不等于已证明属于集合')]
 
 def mesh(center,span):
-    count,height=field(center,span,RES,LIMIT)
-    x,y=np.meshgrid(np.linspace(-2,2,RES),np.linspace(-2,2,RES))
-    xyz=np.column_stack((x.ravel(),y.ravel(),(.75*height).ravel()))
-    i=np.arange(RES*RES).reshape(RES,RES); a=i[:-1,:-1].ravel(); b=i[:-1,1:].ravel(); c=i[1:,1:].ravel(); d=i[1:,:-1].ravel()
-    tri=np.concatenate((np.column_stack((a,b,c)),np.column_stack((a,c,d))))
+    xyz,tri,rgb,meta=mesh_arrays(center,span)
     pts=vtk.vtkPoints(); pts.SetData(numpy_to_vtk(xyz,deep=True))
     cells=vtk.vtkCellArray(); cells.SetData(numpy_to_vtkIdTypeArray(np.arange(0,3*(len(tri)+1),3,dtype=np.int64),deep=True),numpy_to_vtkIdTypeArray(tri.astype(np.int64).ravel(),deep=True))
     poly=vtk.vtkPolyData(); poly.SetPoints(pts); poly.SetPolys(cells)
-    assert len(tri)==2*(RES-1)**2 and np.isfinite(xyz).all()
-    t=height.ravel(); stops=[0,.28,.45,.62,.8,1]; palette=np.array([[5,16,33],[8,44,74],[16,111,140],[48,194,182],[248,191,90],[255,238,177]])
-    rgb=np.stack([np.interp(t,stops,palette[:,k]) for k in range(3)],axis=1); rgb[count.ravel()==0]=[7,18,32]
     poly.GetPointData().SetScalars(numpy_to_vtk(rgb.astype(np.uint8),deep=True))
     normals=vtk.vtkPolyDataNormals(); normals.SetInputData(poly); normals.SplittingOff(); normals.ConsistencyOn(); normals.Update()
     mapper=vtk.vtkPolyDataMapper(); mapper.SetInputConnection(normals.GetOutputPort()); mapper.SetColorModeToDirectScalars()
     actor=vtk.vtkActor(); actor.SetMapper(mapper); prop=actor.GetProperty(); prop.SetInterpolationToPhong(); prop.SetAmbient(.55); prop.SetDiffuse(.6); prop.SetSpecular(.22); prop.SetSpecularPower(28)
-    return actor,xyz,{'center':[center.real,center.imag],'span':span,'vertices':len(xyz),'triangles':len(tri),'escaped':int(np.count_nonzero(count)),'not_escaped_at_limit':int(np.count_nonzero(count==0))}
+    return actor,xyz,meta
 
 def main():
     start=time.monotonic(); selftest(); out=Path('renders/EP011_relief'); out.mkdir(parents=True,exist_ok=True); (out/'report.json').unlink(missing_ok=True)

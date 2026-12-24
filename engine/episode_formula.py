@@ -5,14 +5,28 @@ from engine.frame_checkpoint import digest
 from engine.latex import compile_formula
 
 
-def compile_layer(source, display, path, box, backend, fade_frames):
+def compile_layer(source, display, path, box, backend, fade_frames, *, previous=None):
     path=Path(path)
-    eq=compile_formula(display,path)
+    # Optional resume: reuse only authenticated TeX/PDF and Manim vectors; FadeIn
+    # masks are runtime-only. Verify the stable Manim raster again after animation.
+    if previous is None:
+        eq=compile_formula(display,path)
+    else:
+        if backend!='manim' or previous['tex']!=source or previous['display_tex']!=display:
+            raise ValueError('wrong compiled formula')
+        required={exts:digest(path.parent/(path.stem+exts)) for exts in
+                  ('.tex','.log','.pdf','.png','-manim.png','-manim.svg','-manim.poppler.svg')}
+        if previous['files']!=required or ('\\sbox{\\FormulaBox}{$\\displaystyle '+display+'$}') not in path.with_suffix('.tex').read_text():
+            raise ValueError('compiled formula receipt mismatch')
+        with Image.open(path) as im:eq=im.convert('RGBA')
+
     fade=[]; evidence={}
     if backend=='manim':
         from engine.manim_formula_asset import render_formula
         raster=path.with_name(path.stem+'-manim.png')
-        eq,evidence,fade=render_formula(path.with_suffix('.pdf'),eq,raster,fade_frames)
+        eq,evidence,fade=render_formula(path.with_suffix('.pdf'),eq,raster,fade_frames,reuse_svg=previous is not None)
+        if previous is not None and digest(raster)!=previous['files']['-manim.png']:
+            raise ValueError('reused formula alpha differs')
         evidence.update(manim_sha256=digest(raster),svg_sha256=digest(raster.with_suffix('.svg')))
     elif backend!='latex':
         raise ValueError('unknown formula backend')

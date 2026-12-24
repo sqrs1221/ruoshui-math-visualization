@@ -46,11 +46,12 @@ def native_layout(receipt):
         raise ValueError('native viewport size or placement differs')
     return scale
 
-def trace_audit(path, expected_size=672, enclosure_table=None):
+def trace_audit(path, expected_size=672, enclosure_table=None, *, extended=False):
+    wide=expected_size==1344 or extended
     source=json.loads(path.read_text()); rows=source['rows']; size=source['size']; xy=source['sentinel_xy']
     if (size,len(rows),len(xy))!=(expected_size,1080,7) or [r['frame'] for r in rows]!=list(range(900,1980)):
         raise ValueError('zoom parameters must bind to each displayed frame in [900,1980)')
-    if not all(0.05<=r['escape_fraction']<=.95 and r['precision']==('longdouble' if expected_size==1344 else 'float64')
+    if not all(0.05<=r['escape_fraction']<=.95 and r['precision']==('longdouble' if wide else 'float64')
                and 256<=r['limit']<=512 and math.isfinite(r['span']) for r in rows):
         raise ValueError('zoom source parameters outside declared mathematical bounds')
     if not (rows[0]['span']==3.25 and abs(rows[-1]['span']-.008)<1e-15
@@ -63,7 +64,7 @@ def trace_audit(path, expected_size=672, enclosure_table=None):
     if xy!=[[scale*x+scale-1,scale*y+scale-1] for x,y in fixed]:raise ValueError('fixed audit pixels changed')
     certified=None
     if enclosure_table is not None:
-        if size!=1344 or digest(enclosure_table)!=INTERVAL_SHA:raise ValueError('wrong independent enclosure-table digest')
+        if not wide or digest(enclosure_table)!=INTERVAL_HASHES.get(size):raise ValueError('wrong independent enclosure-table digest')
         certified=json.loads(enclosure_table.read_text());cert_rows=certified['rows']
         if certified['xy']!=xy or len(cert_rows)!=1080:raise ValueError('enclosure table dimensions')
     for i,r in enumerate(rows):
@@ -86,7 +87,7 @@ def trace_audit(path, expected_size=672, enclosure_table=None):
                 cr=Decimal.from_float(a+span*((x+.5)/size-.5))
                 ci=Decimal.from_float(b-span*((y+.5)/size-.5))
                 c=exact_input_escape(cr,ci,cap)
-                if expected_size==1344:
+                if wide:
                     if certified is None:
                         try:cert=interval_pixel(r,size,x,y,160)
                         except ValueError:
@@ -105,7 +106,7 @@ def trace_audit(path, expected_size=672, enclosure_table=None):
     return {'span_endpoints':[rows[0]['span'],rows[-1]['span']],'zoom_ratio':rows[0]['span']/rows[-1]['span'],
             'frame_count':len(rows),'computed_pixel_samples':len(rows)*size**2,'lattice_precision':'binary64','orbit_precision':rows[0]['precision'],
             'sentinels_checked_with_directed_intervals':interval_checks,'interval_320_digit_retries':interval_retries if certified is None else certified['retries'],
-            'enclosure_table_sha256':INTERVAL_SHA if certified is not None else None,
+            'enclosure_table_sha256':INTERVAL_HASHES[size] if certified is not None else None,
             'sentinels_checked_with_80_decimal_digits':len(rows)*len(xy),'disagreements':len(failures),
             'min_max_escaped_fraction':[min(rates),max(rates)],'escape_of_c_0_2501':late,
             'scope':'All frames sampled at seven fixed pixels; not an enclosure of all raster points or a proof for dark areas.'}
@@ -132,9 +133,13 @@ def interval_pixel(row,size,x,y,dps=160):
 # SHA-256 of canonical independently computed directed-interval certificate table.
 INTERVAL_SHA='af49cff1260f656dac64c32383f9f98d95e16ea44670dc2f8bdfe6296cd2cb74'
 
-def prepare_intervals(path):
+INTERVAL_HASHES={1344:INTERVAL_SHA,672:'7e84a7c69a7cb3fcd6ffd7cfb94224f4f2058490b00a219ac2c76bd071c7d6de'}
+
+def prepare_intervals(path, size=1344):
     """Generate a portable certificate table before video production; no renderer dependencies."""
-    xy=[(47,115),(283,739),(669,423),(671,671),(859,67),(1001,1001),(1267,1217)]
+    if size not in (672,1344):raise ValueError("unsupported certificate grid")
+    scale=size//672
+    xy=[(scale*x+scale-1,scale*y+scale-1) for x,y in [(23,57),(141,369),(334,211),(335,335),(429,33),(500,500),(633,608)]]
     records=[];retries=0
     for i in range(1080):
         t=i/1079;v=t*t*(3-2*t);k=min(1.,t/.22);q=k*k*(3-2*k)
@@ -142,9 +147,9 @@ def prepare_intervals(path):
         s=3.25*(.008/3.25)**v;n=256+int(256*v);counts=[]
         row=dict(frame=900+i,center=[a,b],span=s,limit=n)
         for x,y in xy:
-            try: counts.append(interval_pixel(row,1344,x,y,160))
+            try: counts.append(interval_pixel(row,size,x,y,160))
             except ValueError:
-                retries+=1;counts.append(interval_pixel(row,1344,x,y,320))
+                retries+=1;counts.append(interval_pixel(row,size,x,y,320))
         records.append([i+900,a.hex(),b.hex(),s.hex(),n,counts])
     data=dict(xy=xy,rows=records,retries=retries,method='mpmath outward interval, 160 digits then 320 on ambiguity; exact binary64 inputs')
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -242,7 +247,7 @@ def independent_rgb(row,size,x0,y0,side):
     return colour
 
 
-def panel_samples(video,folder,receipt,z):
+def panel_samples(video,folder,receipt,z,*,corrected=None):
     """Compare native computed samples to both pre-encode canvas and H.264 luma.
 
     Near-target seek followed by original-PTS selection and showinfo verification.
@@ -267,6 +272,9 @@ def panel_samples(video,folder,receipt,z):
         decoded=exact_luma_crop(video,f,x,y,p,p)
         for i,j in patches:
             expected=independent_rgb(rows[f],p,i,j,side)
+            if corrected:
+                for x0,y0,rgb in corrected.get(f,[]):
+                    if i<=x0<i+side and j<=y0<j+side:expected[y0-j,x0-i]=rgb
             sample=np.asarray(source.crop((i,j,i+side,j+side)))
             bad=int(np.any(sample!=expected,axis=-1).sum())
             if bad:raise ValueError(f'pre-encode {f}: {bad} sampled native pixel colours differ from independent recurrence')
@@ -305,15 +313,14 @@ def template_matches(receipt, folder, decoded, scale):
     return results
 
 
-def text_templates(decoded, scale):
-    """Check actual Chinese titles, explanatory line and public-account mark in all six shots."""
-    from engine.fractal_native import SHOTS
+def caption_masks(scale):
+    """Expected title, explanatory line and brand glyphs at native-to-phone scale."""
+    from engine.fractal_layers import SHOTS
     face='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
-    output=[]
-    for j,f in enumerate((0,240,690,1500,2060,2310)):
-        with Image.open(decoded/f'decoded_mobile_{f:04}.png') as image:rgb=np.asarray(image.convert('RGB'))
-        row=dict(frame=f)
-        for key,t,y,sz,top,bot in [('title',SHOTS[j][3],299,51,98,122),('caption',SHOTS[j][4],1380,38,456,481),
+    masks=[]
+    for j,shot in enumerate(SHOTS):
+        items=[]
+        for key,t,y,sz,top,bot in [('title',shot[3],299,51,98,122),('caption',shot[4],1380,38,456,481),
                                   ('brand','三千弱水杂谈',1463,29,485,500)]:
             w=1080*scale;ratio=3*scale
             im=Image.new('L',(w,(bot-top)*ratio));d=ImageDraw.Draw(im);at=(476*scale,y*scale-top*ratio)
@@ -323,17 +330,32 @@ def text_templates(decoded, scale):
                 b=d.textbbox(at,t,font=font,anchor='mt')
                 if b[2]-b[0]<=750*scale:break
                 size-=1
-            d.text(at,t,anchor='mt',font=font,fill=255)
+            d.text(at,t,font=font,anchor='mt',fill=255)
             expected=np.asarray(im.resize((360,bot-top),Image.Resampling.LANCZOS))>125
-            actual=rgb[top:bot].max(2)>115
-            iou=float(np.count_nonzero(expected&actual)/max(1,np.count_nonzero(expected|actual)))
-            if np.count_nonzero(expected)<20 or iou<.60:raise ValueError(f'Chinese text template mismatch on shot {j}: {key}, IoU {iou}')
-            row[key]=dict(text=t,decoded_mask_iou=iou)
-        output.append(row)
+            if expected.sum()<20:raise ValueError('reference caption has too little ink')
+            items.append((key,t,top,bot,size/ratio,expected))
+        masks.append(items)
+    return masks
+
+def caption_scores(rgb,masks):
+    out={}
+    for key,t,top,bot,em,expected in masks:
+        actual=rgb[top:bot].max(2)>115
+        iou=float(np.count_nonzero(expected&actual)/np.count_nonzero(expected|actual))
+        if iou<.60:raise ValueError(f'Chinese text template mismatch: {key}, {t}, IoU {iou}')
+        out[key]=dict(text=t,decoded_mask_iou=iou,proxy_font_em_pixels=em)
+    return out
+
+def text_templates(decoded, scale):
+    """Check actual Chinese titles, explanatory line and public-account mark in all six shots."""
+    masks=caption_masks(scale);output=[]
+    for j,f in enumerate((0,240,690,1500,2060,2310)):
+        with Image.open(decoded/f'decoded_mobile_{f:04}.png') as im:
+            output.append(dict(frame=f,**caption_scores(np.asarray(im.convert('RGB')),masks[j])))
     return output
 
 
-def audit(video, receipt, score, out, enclosure_table=None):
+def audit(video, receipt, score, out, enclosure_table=None, *, extended=False, inspect_frame=None, corrected=None):
     r=json.loads(receipt.read_text())
     scale=native_layout(r); width=r['width']; height=r['height']
     adjacent=receipt.parent/'enclosures.json'
@@ -342,7 +364,7 @@ def audit(video, receipt, score, out, enclosure_table=None):
         raise ValueError('video/PCM identity or source formula backend does not match receipt')
     if r['score_sha256']!='3e867c943d4c93d22e55206f230abd68b1ced23f799f445a8ed62bec18a378b5' or r['score']['bpm']!=144 or r['score']['external_samples'] is not False:
         raise ValueError('score differs from original EP011 144 BPM PCM')
-    if scale==2:
+    if scale==2 or extended:
         k=r['field_kernel']
         if (k['source_sha256']!=digest(Path('engine/fractal_extended.c')) or k['significand_bits']<64 or
                 k['coordinate_inputs']!='binary64' or k['recurrence']!='C long double' or '-ffp-contract=off' not in k['flags'] or '-fno-fast-math' not in k['flags']):
@@ -350,16 +372,16 @@ def audit(video, receipt, score, out, enclosure_table=None):
     z=receipt.parent/'zoom.json'
     if digest(z)!=r['zoom_trace_sha256']:
         raise ValueError('zoom trace bytes do not match render intake')
-    math_qc=trace_audit(z,672*scale,enclosure_table)
+    math_qc=trace_audit(z,672*scale,enclosure_table,extended=extended)
     check_video(video,width,FPS,FRAMES)
     math_qc['certified_boundary_corrections']=audited_escape_pixels(video,receipt.parent,r,z)
-    math_qc['native_visible_pixel_check']=panel_samples(video,receipt.parent,r,z)
+    math_qc['native_visible_pixel_check']=panel_samples(video,receipt.parent,r,z,corrected=corrected)
     sound=check_audio(video,40*RATE)
     levels=loudness(video)
     if not -16<=levels['lufs_i']<=-14 or levels['dbtp']>-1:
         raise ValueError(f'decoded audio violates limits: {levels}')
     out.mkdir(parents=True,exist_ok=True)
-    mobile=portrait_frames(video,out,frame_count=FRAMES,fps=FPS,holds=HOLDS,samples=SAMPLES,chosen=CHOSEN,formula_roi=(28,128,289,188))
+    mobile=portrait_frames(video,out,frame_count=FRAMES,fps=FPS,holds=HOLDS,samples=SAMPLES,chosen=CHOSEN,formula_roi=(28,128,289,188),inspect_frame=inspect_frame)
     mobile['glyph_identity']=template_matches(r,receipt.parent,out,scale)
     mobile['text_identity']=text_templates(out,scale)
     sample=REVEAL*RATE//FPS
@@ -398,9 +420,10 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('video','receipt','score','out'):
         p.add_argument('--'+k,type=Path)
-    p.add_argument('--prepare-intervals',type=Path,help='generate canonical 4K numerical witness table independently of a film')
+    p.add_argument('--prepare-intervals',type=Path,help='generate canonical numerical witness table independently of a film')
+    p.add_argument('--interval-size',type=int,choices=(672,1344),default=1344,help='panel pixel width for --prepare-intervals')
     p.add_argument('--intervals',type=Path,help='reuse a digest-pinned table; defaults to adjacent enclosures.json if present, otherwise recomputes')
     a=p.parse_args()
-    if a.prepare_intervals:print(prepare_intervals(a.prepare_intervals))
+    if a.prepare_intervals:print(prepare_intervals(a.prepare_intervals,a.interval_size))
     elif not all((a.video,a.receipt,a.score,a.out)):p.error('supply --video --receipt --score --out for a film audit')
     else:print(json.dumps(audit(a.video,a.receipt,a.score,a.out,a.intervals),indent=2))

@@ -32,20 +32,21 @@ def brand_formula_ink(alpha):
     return layer
 
 
-def render_formula(pdf, reference, output, fade_steps=0):
+def render_formula(pdf, reference, output, fade_steps=0, *, reuse_svg=False):
     """Render one tight LaTeX PDF through real Manim, failing on clipped or lost glyphs."""
     from manim import FadeIn, Scene, SVGMobject, tempconfig, __version__
 
     pdf, output = Path(pdf), Path(output)
     svg = output.with_suffix('.svg')
     source_svg = svg.with_suffix('.poppler.svg')
-    subprocess.run(['pdftocairo','-svg',str(pdf),str(source_svg)],check=True)
-    # Preserve the thickness of TeX rules through Manim scaling by converting
-    # SVG strokes (fractions, radicals, overbars) to filled vector outlines.
-    svg.unlink(missing_ok=True)
-    subprocess.run(['inkscape',str(source_svg),'--batch-process',f'--export-filename={svg}',
-                    '--actions=select-all:all;object-stroke-to-path;export-do'],check=True,
-                   stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if not reuse_svg:
+        subprocess.run(['pdftocairo','-svg',str(pdf),str(source_svg)],check=True)
+        # Preserve the thickness of TeX rules through Manim scaling by converting
+        # SVG strokes (fractions, radicals, overbars) to filled vector outlines.
+        svg.unlink(missing_ok=True)
+        subprocess.run(['inkscape',str(source_svg),'--batch-process',f'--export-filename={svg}',
+                        '--actions=select-all:all;object-stroke-to-path;export-do'],check=True,
+                       stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     config = dict(renderer='cairo', pixel_width=1920, pixel_height=1080,
                   frame_width=19.2, frame_height=10.8, background_opacity=0,
                   write_to_movie=False, save_last_frame=False, disable_caching=True)
@@ -81,7 +82,12 @@ def render_formula(pdf, reference, output, fade_steps=0):
             frames=[]
     layer=brand_formula_ink(alpha.crop(box))
     agreement,ratio,coverage=check_glyph_masks(reference.getchannel('A'),layer.getchannel('A'))
-    layer.save(output)
+    if reuse_svg:
+        with Image.open(output) as old:
+            if old.mode!=layer.mode or old.size!=layer.size or old.tobytes()!=layer.tobytes():
+                raise ValueError('Manim resume did not recreate the recorded stable raster')
+    else:
+        layer.save(output)
     masses=[int(np.asarray(f).sum()) for f in frames]
     fade={}
     if frames:

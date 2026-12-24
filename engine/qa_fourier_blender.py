@@ -280,13 +280,13 @@ def captions(out,report,px):
     return checks
 
 
-def container_gate(video):
+def container_gate(video, *, frames_expected=N, fps=60):
     """Read exact presentation timestamps in presentation order and check MP4 fast start."""
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_frames','-show_streams',
          '-show_entries','frame=pts:stream=time_base,start_pts,duration_ts','-of','json',str(video)]))
     stream,=probe['streams']; tick=Fraction(stream['time_base']); frames=probe['frames']
-    if not (len(frames)==N and int(stream['start_pts'])==0 and int(stream['duration_ts'])*tick==45 and
-            all('pts' in row and int(row['pts'])*tick==Fraction(i,60) for i,row in enumerate(frames))):
+    if not (len(frames)==frames_expected and int(stream['start_pts'])==0 and int(stream['duration_ts'])*tick==Fraction(frames_expected,fps) and
+            all('pts' in row and int(row['pts'])*tick==Fraction(i,fps) for i,row in enumerate(frames))):
         raise ValueError('missing, non-monotone or off-grid raw PTS')
     atoms=[]; end=video.stat().st_size
     with video.open('rb') as blob:
